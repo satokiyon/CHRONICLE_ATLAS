@@ -740,7 +740,7 @@ const RAW_AIVIS_USER_DICT: ReadonlyArray<RawEntry> = [
   ['荒野', 'コウヤ', 1, 'COMMON_NOUN', 8],
 
   // ---- 個別追加・難読表現 ----
-  ['三日三晩', 'ミッカミバン', 4, 'COMMON_NOUN', 9],
+  ['三日三晩', 'ミッカミバン', 4, 'COMMON_NOUN', 10],
   ['多声', 'タセイ', 0, 'COMMON_NOUN', 8],
 
   // ---- 「端（たん）」の活用形・複合語の再整理・補完 ----

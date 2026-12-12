@@ -693,7 +693,7 @@
     ["\u661F\u6D77", "\u30BB\u30A4\u30AB\u30A4", 0, "COMMON_NOUN", 8],
     ["\u8352\u91CE", "\u30B3\u30A6\u30E4", 1, "COMMON_NOUN", 8],
     // ---- 個別追加・難読表現 ----
-    ["\u4E09\u65E5\u4E09\u6669", "\u30DF\u30C3\u30AB\u30DF\u30D0\u30F3", 4, "COMMON_NOUN", 9],
+    ["\u4E09\u65E5\u4E09\u6669", "\u30DF\u30C3\u30AB\u30DF\u30D0\u30F3", 4, "COMMON_NOUN", 10],
     ["\u591A\u58F0", "\u30BF\u30BB\u30A4", 0, "COMMON_NOUN", 8],
     // ---- 「端（たん）」の活用形・複合語の再整理・補完 ----
     ["\u7AEF\u3092\u767A\u3057\u305F", "\u30BF\u30F3\u30F2\u30CF\u30C3\u30B7\u30BF", 4, "COMMON_NOUN", 9],
