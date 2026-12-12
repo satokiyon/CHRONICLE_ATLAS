@@ -3743,5 +3743,516 @@
     "accent_type": 1,
     "word_type": "COMMON_NOUN",
     "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000218": {
+    "surface": "三日三晩",
+    "pronunciation": "ミッカミバン",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-000000000219": {
+    "surface": "多声",
+    "pronunciation": "タセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000021a": {
+    "surface": "端を発した",
+    "pronunciation": "タンヲハッシタ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000021b": {
+    "surface": "端を発して",
+    "pronunciation": "タンヲハッシテ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000021c": {
+    "surface": "端を発す",
+    "pronunciation": "タンヲハッス",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000021d": {
+    "surface": "端を開き",
+    "pronunciation": "タンヲヒラキ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000021e": {
+    "surface": "端が開かれ",
+    "pronunciation": "タンガヒラカレ",
+    "accent_type": 5,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000021f": {
+    "surface": "異端審問官",
+    "pronunciation": "イタンシンモンカン",
+    "accent_type": 6,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000220": {
+    "surface": "異端審問局",
+    "pronunciation": "イタンシンモンキョク",
+    "accent_type": 6,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000221": {
+    "surface": "異端討伐",
+    "pronunciation": "イタントウバツ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000222": {
+    "surface": "異端認定",
+    "pronunciation": "イタンニンテイ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000223": {
+    "surface": "異端弾圧",
+    "pronunciation": "イタンダンアツ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000224": {
+    "surface": "異端教義",
+    "pronunciation": "イタンキョウギ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000225": {
+    "surface": "異端理学",
+    "pronunciation": "イタンリガク",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000226": {
+    "surface": "異端学術",
+    "pronunciation": "イタンガクジュツ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000227": {
+    "surface": "星導き",
+    "pronunciation": "ホシミチビキ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-000000000228": {
+    "surface": "星々",
+    "pronunciation": "ホシボシ",
+    "accent_type": 2,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-000000000229": {
+    "surface": "星空",
+    "pronunciation": "ホシゾラ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000022a": {
+    "surface": "星明かり",
+    "pronunciation": "ホシアカリ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000022b": {
+    "surface": "星落ち",
+    "pronunciation": "ホシオチ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000022c": {
+    "surface": "星降る",
+    "pronunciation": "ホシフル",
+    "accent_type": 3,
+    "word_type": "VERB",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000022d": {
+    "surface": "星見官",
+    "pronunciation": "ホシミカン",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000022e": {
+    "surface": "星見祭司",
+    "pronunciation": "ホシミサイシ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000022f": {
+    "surface": "星喰い",
+    "pronunciation": "ホシクイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000230": {
+    "surface": "星付き",
+    "pronunciation": "ホシツキ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000231": {
+    "surface": "流れ星",
+    "pronunciation": "ナガレボシ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000232": {
+    "surface": "ほうき星",
+    "pronunciation": "ホウキボシ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000233": {
+    "surface": "大金星",
+    "pronunciation": "ダイキンボシ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000234": {
+    "surface": "火種星",
+    "pronunciation": "ヒダネボシ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000235": {
+    "surface": "星図",
+    "pronunciation": "セイズ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-000000000236": {
+    "surface": "星光",
+    "pronunciation": "セイコウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000237": {
+    "surface": "星夜",
+    "pronunciation": "セイヤ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000238": {
+    "surface": "星界",
+    "pronunciation": "セイカイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000239": {
+    "surface": "星間",
+    "pronunciation": "セイカン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000023a": {
+    "surface": "星官",
+    "pronunciation": "セイカン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000023b": {
+    "surface": "星環",
+    "pronunciation": "セイカン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000023c": {
+    "surface": "星港",
+    "pronunciation": "セイコウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000023d": {
+    "surface": "星門",
+    "pronunciation": "セイモン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000023e": {
+    "surface": "星糸",
+    "pronunciation": "セイシ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000023f": {
+    "surface": "星神",
+    "pronunciation": "セイシン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000240": {
+    "surface": "星船",
+    "pronunciation": "セイセン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000241": {
+    "surface": "星測器",
+    "pronunciation": "セイソクキ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000242": {
+    "surface": "星帯",
+    "pronunciation": "セイタイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000243": {
+    "surface": "星帆",
+    "pronunciation": "セイハン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000244": {
+    "surface": "星盤",
+    "pronunciation": "セイバン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000245": {
+    "surface": "星霊",
+    "pronunciation": "セイレイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000246": {
+    "surface": "星列",
+    "pronunciation": "セイレツ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000247": {
+    "surface": "星雲",
+    "pronunciation": "セイウン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000248": {
+    "surface": "星座",
+    "pronunciation": "セイザ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000249": {
+    "surface": "異星",
+    "pronunciation": "イセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000024a": {
+    "surface": "母星",
+    "pronunciation": "ボセイ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000024b": {
+    "surface": "巨星",
+    "pronunciation": "キョセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000024c": {
+    "surface": "凶星",
+    "pronunciation": "キョウセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000024d": {
+    "surface": "暁星",
+    "pronunciation": "ギョウセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000024e": {
+    "surface": "蒼星",
+    "pronunciation": "ソウセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000024f": {
+    "surface": "天星",
+    "pronunciation": "テンセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000250": {
+    "surface": "星鐘",
+    "pronunciation": "セイショウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000251": {
+    "surface": "新星系",
+    "pronunciation": "シンセイケイ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000252": {
+    "surface": "彗星",
+    "pronunciation": "スイセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000253": {
+    "surface": "大彗星",
+    "pronunciation": "ダイスイセイ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000254": {
+    "surface": "流星",
+    "pronunciation": "リュウセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000255": {
+    "surface": "大流星",
+    "pronunciation": "ダイリュウセイ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000256": {
+    "surface": "惑星",
+    "pronunciation": "ワクセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000257": {
+    "surface": "小惑星",
+    "pronunciation": "ショウワクセイ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000258": {
+    "surface": "外惑星",
+    "pronunciation": "ガイワクセイ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000259": {
+    "surface": "衛星",
+    "pronunciation": "エイセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000025a": {
+    "surface": "占星",
+    "pronunciation": "センセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000025b": {
+    "surface": "占星術師",
+    "pronunciation": "センセイジュツシ",
+    "accent_type": 5,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000025c": {
+    "surface": "金星周期",
+    "pronunciation": "キンセイシュウキ",
+    "accent_type": 5,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000025d": {
+    "surface": "黒星石",
+    "pronunciation": "コクセイセキ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000025e": {
+    "surface": "星海鳴り",
+    "pronunciation": "セイカイナリ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000025f": {
+    "surface": "架空世界歴程",
+    "pronunciation": "カクウセカイレキテイ",
+    "accent_type": 6,
+    "word_type": "PROPER_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-000000000260": {
+    "surface": "歴程",
+    "pronunciation": "レキテイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
   }
 }

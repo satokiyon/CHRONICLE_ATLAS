@@ -187,7 +187,7 @@ export const NARRATION_VOICE_PRESETS: Record<NarrationVoicePresetId, NarrationVo
     rate: 1.05,
     volume: 0.82,
     bgmDuckRatio: 0.44,
-    previewText: '深夜ラジオDJ風にお届けします。今夜もクロニクルアトラスへようこそ。',
+    previewText: '深夜ラジオDJ風にお届けします。今夜も架空世界歴程へようこそ。',
   },
 };
 

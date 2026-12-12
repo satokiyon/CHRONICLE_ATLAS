@@ -1,4 +1,4 @@
-# クロニクルアトラス — 五千年の世界史観測 (CHRONICLE ATLAS)
+# 架空世界歴程 — 五千年の世界史観測 (CHRONICLE ATLAS)
 
 大河のほとりに芽生えた文明が、興隆と戦争、科学と魔法、世界的脅威との共闘や天変地異を経て五千年の歴史を紡ぐ、架空世界地図シミュレーション＆年代記観測 Web アプリです。  
 チルな時代別 BGM と音声朗読（TTS）により、ラジオ感覚で世界の歴史を見守ることもできます。
@@ -29,7 +29,7 @@
 - **音声朗読（TTS）＆字幕同期**
   - ブラウザ標準 TTS に加え、ローカル PC で動作する **AivisSpeech Engine**（および VOICEVOX 互換 API）に対応しています。
   - 文単位の先読み合成パイプラインにより低遅延で朗読し、イベント単位で音声と字幕が同期します。
-  - **522語** の難読語・歴史用語・架空名称向けユーザー辞書を内蔵し、起動時に AivisSpeech へ自動同期されます。
+  - **608語** の難読語・歴史用語・架空名称向けユーザー辞書を内蔵し、起動時に AivisSpeech へ自動同期されます。
 
 ---
 
@@ -84,7 +84,7 @@ npx serve . -l 8787
 AivisSpeech 選択時は、以下の8パラメータをリアルタイムに微調整できます（設定はブラウザに自動保存されます）。
 - 話速 / テンポの緩急（抑揚） / 声高 / 声量 / 発話前後の無音 / 句読点ポーズ倍率 / 再生時の語尾ノイズ軽減フェード
 
-### 難読語ユーザー辞書（522語）
+### 難読語ユーザー辞書（608語）
 - AivisSpeech 接続時、内蔵の難読語辞書（`src/aivisUserDict.ts`）が自動で同期されます（既存のユーザー登録語は上書きしません）。
 - AivisSpeech Engine の設定画面（`http://127.0.0.1:10101/setting`）から手動で一括インポートしたい場合は、同梱の `tools/aivis-user-dict.json` を読み込んでください。
 
@@ -118,7 +118,7 @@ CHRONICLE_ATLAS/
 │   ├── ui.ts                   # HUD・モーダル・年表・設定 UI
 │   ├── audio.ts                # BGM・TTS 再生パイプライン・字幕同期
 │   ├── ttsProviders.ts         # ブラウザ TTS / VOICEVOX / AivisSpeech 連携
-│   ├── aivisUserDict.ts        # AivisSpeech 用 522語ユーザー辞書定義
+│   ├── aivisUserDict.ts        # AivisSpeech 用 608語ユーザー辞書定義
 │   ├── jaPronunciation.ts      # 日本語読み正規化・記号除去
 │   ├── diplomacyEvents.ts      # 外交系イベント（120パターン）
 │   ├── warEvents.ts            # 戦争系イベント（90パターン）
