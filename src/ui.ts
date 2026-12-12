@@ -15,11 +15,13 @@ import {
   EVENT_CATEGORY_LABELS,
   EVENT_FILTER_GROUPS,
   EVENT_FILTER_PRESETS,
+  FONT_SIZE_SCALE_MAP,
   GENRE_LABELS,
   GRAPH_METRICS_ORDER,
   HERO_ROLE_CATEGORY_LABELS,
   NATION_STAT_MAX,
   categoriesForFilterGroups,
+  computeWideSubtitleFontPx,
   formatHistoricalYear,
   getNationStatRank,
   matchesEventFilter,
@@ -493,12 +495,7 @@ export class AtlasUI {
     const subtitleWidth = Math.min(maxCapWidth, availWidth);
     const subtitleCenterX = Math.round(zoneLeft + availWidth / 2);
 
-    const fontPx =
-      this.fontSize === 'xlarge'
-        ? Math.min(30, Math.max(23, vw * 0.0225))
-        : this.fontSize === 'large'
-          ? Math.min(25, Math.max(20, vw * 0.019))
-          : Math.min(21, Math.max(17, vw * 0.0155));
+    const fontPx = computeWideSubtitleFontPx(this.fontSize, vw);
     const desiredLines = isShortLandscape ? 2 : 4;
     const verticalPad = Math.round(26 * (0.85 + 0.15 * fontScale));
     const desiredMaxHeight = Math.ceil(fontPx * 1.5 * desiredLines + verticalPad);
@@ -1416,9 +1413,7 @@ export class AtlasUI {
   }
 
   private getFontScale(): number {
-    if (this.fontSize === 'xlarge') return 1.42;
-    if (this.fontSize === 'large') return 1.2;
-    return 1;
+    return FONT_SIZE_SCALE_MAP[this.fontSize] ?? 1;
   }
 
   public getCompactFocusLabel(): string | null {
@@ -3405,7 +3400,7 @@ export class AtlasUI {
     ctx.clearRect(0, 0, cssW, cssH);
 
     const isMini = cssW < 280 || cssH < 96;
-    const fontScale = this.getFontScale();
+    const fontScale = Math.min(1.65, this.getFontScale());
     const padL = Math.round((isMini ? 30 : 40) * fontScale);
     const padR = 8;
     const padT = Math.max(10, Math.round(9 * fontScale));
@@ -3671,7 +3666,7 @@ export class AtlasUI {
     ctx.clearRect(0, 0, cssW, cssH);
 
     const compact = cssW < 460;
-    const fontScale = Math.min(1.35, this.getFontScale());
+    const fontScale = Math.min(1.85, this.getFontScale());
     const padL = Math.round((compact ? 52 : 68) * fontScale);
     const padR = compact ? 14 : 24;
     const padT = Math.round(24 * fontScale);
@@ -3861,7 +3856,7 @@ export class AtlasUI {
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
     const compact = rect.width < 460;
-    const fontScale = Math.min(1.35, this.getFontScale());
+    const fontScale = Math.min(1.85, this.getFontScale());
     const padL = Math.round((compact ? 52 : 68) * fontScale);
     const padR = compact ? 14 : 24;
     const plotW = Math.max(40, rect.width - padL - padR);

@@ -7,8 +7,11 @@ import {
   ALL_EVENT_CATEGORIES,
   EVENT_CATEGORY_COLORS,
   EVENT_FILTER_GROUPS,
+  FONT_SIZE_SCALED_VALUES,
+  FONT_SIZE_SCALE_MAP,
   GRAPH_METRICS_ORDER,
   categoriesForFilterGroups,
+  isValidFontSizeSetting,
   matchesEventFilter,
   type AivisSpeechSpeakerSelection,
   type AivisSpeechUserAdjustments,
@@ -501,10 +504,13 @@ async function boot(): Promise<void> {
   }
 
   function applyFontSize(size: FontSizeSetting, persist = true): void {
-    const valid: FontSizeSetting = size === 'large' || size === 'xlarge' ? size : 'normal';
+    const valid: FontSizeSetting = isValidFontSizeSetting(size) ? size : 'normal';
     fontSize = valid;
-    document.body.classList.toggle('font-size-large', valid === 'large');
-    document.body.classList.toggle('font-size-xlarge', valid === 'xlarge');
+    document.body.classList.toggle('font-size-scaled', valid !== 'normal');
+    for (const key of FONT_SIZE_SCALED_VALUES) {
+      document.body.classList.toggle(`font-size-${key}`, valid === key);
+    }
+    renderer.setUiFontScale(FONT_SIZE_SCALE_MAP[valid]);
     ui.setFontSizeState(valid);
     if (persist) {
       saveSetting('ui_font_size', valid).catch(() => {});
@@ -2110,7 +2116,7 @@ async function boot(): Promise<void> {
 
   loadSetting('ui_font_size')
     .then((saved) => {
-      if (saved === 'normal' || saved === 'large' || saved === 'xlarge') {
+      if (saved && isValidFontSizeSetting(saved)) {
         applyFontSize(saved, false);
       }
     })

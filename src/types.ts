@@ -670,6 +670,19 @@ export type ExpeditionOutcomeKind =
   | 'ancient_curse'
   | 'forgotten_lore';
 
+export interface SealedRuinThreat {
+  /** 封印された脅威の種別 */
+  kind: GlobalThreatKind | 'cursed_blade' | 'ancient_miasma' | 'forbidden_magic';
+  /** 封印されている存在の名前（例: 魔王名・呪われし魔剣名など） */
+  threatName: string;
+  /** 封印された年 */
+  sealedYear: number;
+  /** 封印の経緯・要約 */
+  originSummary: string;
+  /** 世界的危機として再臨し得るか */
+  canReigniteGlobalCrisis: boolean;
+}
+
 export interface AncientRuin {
   id: string;
   siteKind: RuinSiteKind;
@@ -694,6 +707,8 @@ export interface AncientRuin {
   bonusSummary: string | null;
   excavationProgress: number;
   color: string;
+  /** 過去に悪いものを封印した遺跡の場合、その封印対象を記録（発掘時に整合性ある復活を起こす） */
+  sealedThreat?: SealedRuinThreat;
   legendCategoryLabel?: string;
   legendEraName?: string;
   legendOriginStory?: string;
@@ -906,7 +921,52 @@ export interface WorldEraPhaseBoundaries {
 
 export type SpeedSetting = number | 'full_narration';
 
-export type FontSizeSetting = 'normal' | 'large' | 'xlarge';
+export type FontSizeSetting =
+  | 'normal'
+  | 'large'
+  | 'xlarge'
+  | 'xxlarge'
+  | 'xxxlarge'
+  | 'max';
+
+export const FONT_SIZE_SCALE_MAP: Record<FontSizeSetting, number> = {
+  normal: 1.0,
+  large: 1.2,
+  xlarge: 1.42,
+  xxlarge: 1.75,
+  xxxlarge: 2.15,
+  max: 2.6,
+};
+
+export const FONT_SIZE_SCALED_VALUES: ReadonlyArray<Exclude<FontSizeSetting, 'normal'>> = [
+  'large',
+  'xlarge',
+  'xxlarge',
+  'xxxlarge',
+  'max',
+];
+
+export function isValidFontSizeSetting(val: string): val is FontSizeSetting {
+  return val in FONT_SIZE_SCALE_MAP;
+}
+
+/** ワイド横画面での朗読字幕フォントサイズ（px）を文字サイズ設定に応じて算出する */
+export function computeWideSubtitleFontPx(size: FontSizeSetting, viewportWidth: number): number {
+  switch (size) {
+    case 'max':
+      return Math.min(54, Math.max(38, viewportWidth * 0.04));
+    case 'xxxlarge':
+      return Math.min(44, Math.max(32, viewportWidth * 0.0335));
+    case 'xxlarge':
+      return Math.min(36, Math.max(27, viewportWidth * 0.0275));
+    case 'xlarge':
+      return Math.min(30, Math.max(23, viewportWidth * 0.0225));
+    case 'large':
+      return Math.min(25, Math.max(20, viewportWidth * 0.019));
+    default:
+      return Math.min(21, Math.max(17, viewportWidth * 0.0155));
+  }
+}
 
 export type GraphMetric =
   | 'power'

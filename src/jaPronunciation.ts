@@ -1197,13 +1197,48 @@ interface TokenMatch {
   replacement: string;
 }
 
+const DECORATIVE_SYMBOLS_AND_EMOJI_RE =
+  /(?:\p{Extended_Pictographic}\uFE0F?|[【】★✦⚔☢☄⚡♪♫◈◆◇●○■□▲△▼▽※→←↑↓\uFE0F\uFFFD])+/gu;
+
+// 孤立サロゲート（上位・下位がペアになっていない破損文字）を安全に除去する
+function stripLoneSurrogates(text: string): string {
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    const code = text.charCodeAt(i);
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = i + 1 < text.length ? text.charCodeAt(i + 1) : 0;
+      if (next >= 0xdc00 && next <= 0xdfff) {
+        out += text[i] + text[i + 1];
+        i++;
+      }
+      continue;
+    }
+    if (code >= 0xdc00 && code <= 0xdfff) {
+      continue;
+    }
+    out += text[i];
+  }
+  return out;
+}
+
+/**
+ * 絵文字・装飾記号・置換文字（U+FFFD）・孤立サロゲートを安全に取り除く。
+ * 字幕表示（formatEventForPreset）および TTS 前処理の両方で共通利用する。
+ */
+export function stripDecorativeSymbolsAndBrokenSurrogates(text: string, replacement = ' '): string {
+  if (!text) return '';
+  return stripLoneSurrogates(text)
+    .replace(DECORATIVE_SYMBOLS_AND_EMOJI_RE, replacement)
+    .replace(/\uFFFD/g, '');
+}
+
 const PATTERN_RULES: ReadonlyArray<{
   re: RegExp;
   replace: (m: RegExpExecArray) => string;
 }> = [
-  // Decorative icons/symbols & nakaguro that some TTS engines read aloud as symbol names
+  // 装飾絵文字・記号・中黒・置換文字はTTSで誤読/文字化けしないよう確実に除去・読点化
   {
-    re: /[【】★✦⚔☢☄🌊🌋⚡♪♫🕊◈🏛🗝🧭◆◇●○■□▲△▼▽※→←↑↓・]+/g,
+    re: /(?:\p{Extended_Pictographic}\uFE0F?|[【】★✦⚔☢☄⚡♪♫◈◆◇●○■□▲△▼▽※→←↑↓・\uFE0F\uFFFD])+/gu,
     replace: () => '、',
   },
   // Half-width space(s) -> brief pause so Japanese TTS does not read words continuously without a breath
@@ -1290,6 +1325,11 @@ const PATTERN_RULES: ReadonlyArray<{
   {
     re: /([0-9０-９]{1,4})\s*[%％]/g,
     replace: (m) => `${numberToJaKana(parseInt(toAsciiDigits(m[1]), 10))}ぱーせんと`,
+  },
+  // 国名に付く「〜朝」（例: スルタン朝・インドラ朝・白夜朝）を「あさ」ではなく「ちょう」と読む
+  {
+    re: /([ァ-ヶー]{2,}|[一-龥]{2,})朝(?![鮮陽日夕飯])/g,
+    replace: (m) => `${m[1]}ちょう`,
   },
 ];
 
@@ -1392,6 +1432,9 @@ export function toJapaneseSpeechReading(
     };
   }
 
+  // 孤立サロゲート・置換文字が混入していた場合は事前に除去してTTSへ渡らないようにする
+  const safeDisplay = stripLoneSurrogates(displayText).replace(/\uFFFD/g, '');
+
   const preserveSpaces = Boolean(options?.preserveHalfWidthSpaces);
   const dictMatcher =
     options?.mode === 'neural_with_user_dict'
@@ -1405,7 +1448,7 @@ export function toJapaneseSpeechReading(
 
   PARENTHETICAL_RE.lastIndex = 0;
   let pm: RegExpExecArray | null;
-  while ((pm = PARENTHETICAL_RE.exec(displayText)) !== null) {
+  while ((pm = PARENTHETICAL_RE.exec(safeDisplay)) !== null) {
     if (pm[0].length === 0) break;
     if (isStatDeltaParenthetical(pm[2])) {
       candidates.push({
@@ -1420,9 +1463,13 @@ export function toJapaneseSpeechReading(
     if (preserveSpaces && (rule.re.source === ' +(?![。、，,！？!?…])' || rule.re.source === ' +(?=[。、，,！？!?…])')) {
       continue;
     }
+    if (options?.mode === 'neural_with_user_dict' && rule.re.source.includes('朝(?![鮮陽日夕飯])')) {
+      // ユーザー辞書同期済み時はエンジン側の「〜朝」辞書へ任せる
+      continue;
+    }
     rule.re.lastIndex = 0;
     let m: RegExpExecArray | null;
-    while ((m = rule.re.exec(displayText)) !== null) {
+    while ((m = rule.re.exec(safeDisplay)) !== null) {
       if (m[0].length === 0) break;
       candidates.push({
         start: m.index,
@@ -1435,7 +1482,7 @@ export function toJapaneseSpeechReading(
   if (dictMatcher) {
     dictMatcher.re.lastIndex = 0;
     let dm: RegExpExecArray | null;
-    while ((dm = dictMatcher.re.exec(displayText)) !== null) {
+    while ((dm = dictMatcher.re.exec(safeDisplay)) !== null) {
       const reading = dictMatcher.map.get(dm[0]);
       if (reading !== undefined) {
         candidates.push({
@@ -1489,13 +1536,13 @@ export function toJapaneseSpeechReading(
 
   for (const match of chosen) {
     if (match.start > pos) {
-      appendSegment(displayText.slice(pos, match.start), pos, match.start);
+      appendSegment(safeDisplay.slice(pos, match.start), pos, match.start);
     }
     appendSegment(match.replacement, match.start, match.end);
     pos = match.end;
   }
-  if (pos < displayText.length) {
-    appendSegment(displayText.slice(pos), pos, displayText.length);
+  if (pos < safeDisplay.length) {
+    appendSegment(safeDisplay.slice(pos), pos, safeDisplay.length);
   }
 
   const spokenText = spoken.replace(/\s{2,}/g, ' ').replace(/、+$/g, '').trim();

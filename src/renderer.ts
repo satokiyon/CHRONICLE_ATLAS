@@ -77,6 +77,7 @@ export class AtlasRenderer {
   private viewH = 720;
   private animTime = 0;
   private nightMode = false;
+  private uiFontScale = 1.0;
   private screenEffects: ActiveScreenFX[] = [];
 
   private readonly onTerrainContextLost = (e: Event): void => {
@@ -212,6 +213,10 @@ export class AtlasRenderer {
 
   public setNightMode(enabled: boolean): void {
     this.nightMode = enabled;
+  }
+
+  public setUiFontScale(scale: number): void {
+    this.uiFontScale = Math.max(1.0, Math.min(3.0, scale));
   }
 
   public isNightMode(): boolean {
@@ -2340,13 +2345,11 @@ export class AtlasRenderer {
             const cRect = crisisBannerEl.getBoundingClientRect();
             if (cRect.height > 0) safeTop = Math.max(safeTop, cRect.bottom);
           }
-          const isPortrait = H > W;
-          const preferredY = isPortrait ? Math.max(safeTop + 42, H * 0.42) : Math.max(safeTop + 38, Math.min(H * 0.32, 240));
-          const bannerY = Math.min(H * 0.64, preferredY);
-
           ctx.save();
           ctx.globalAlpha = env * (this.nightMode ? 0.78 : 0.92);
-          let fontSize = Math.min(22, Math.max(14, Math.round(W * 0.045)));
+          // 時代開始・終焉バナーの文字サイズをUIの文字サイズ倍率に連動させる
+          const baseFontSize = Math.min(22, Math.max(14, Math.round(W * 0.045)));
+          let fontSize = Math.round(baseFontSize * this.uiFontScale);
           const fontFamily = '"Spectral", "Hiragino Mincho ProN", "Yu Mincho", serif';
           ctx.font = `700 ${fontSize}px ${fontFamily}`;
           const maxTextW = Math.max(180, W - 32);
@@ -2355,6 +2358,12 @@ export class AtlasRenderer {
             fontSize = Math.max(12, Math.floor(fontSize * (maxTextW / measured)));
             ctx.font = `700 ${fontSize}px ${fontFamily}`;
           }
+          const isPortrait = H > W;
+          const minMargin = Math.max(38, Math.round(fontSize * 0.85));
+          const preferredY = isPortrait
+            ? Math.max(safeTop + minMargin, H * 0.42)
+            : Math.max(safeTop + minMargin, Math.min(H * 0.32, 240));
+          const bannerY = Math.min(H * 0.64, preferredY);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.lineWidth = Math.max(3.5, fontSize * 0.22);

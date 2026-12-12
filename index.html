@@ -4033,6 +4033,8 @@
 
     .title-font-size-group {
       display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 4px;
     }
 
@@ -4372,7 +4374,7 @@
     }
 
     /* =====================================================================
-       UI Font Size Scaling (文字サイズ設定: 標準 / 大 / 特大)
+       UI Font Size Scaling (文字サイズ設定: 100% / 120% / 142% / 175% / 215% / 260%)
        ===================================================================== */
     body.font-size-large {
       --ui-font-scale: 1.2;
@@ -4382,137 +4384,127 @@
       --ui-font-scale: 1.42;
     }
 
-    body.font-size-large .title-plaque,
-    body.font-size-xlarge .title-plaque {
-      max-width: min(620px, calc(100vw - 24px));
+    body.font-size-xxlarge {
+      --ui-font-scale: 1.75;
     }
 
-    body.font-size-large .title-desc,
-    body.font-size-xlarge .title-desc {
+    body.font-size-xxxlarge {
+      --ui-font-scale: 2.15;
+    }
+
+    body.font-size-max {
+      --ui-font-scale: 2.6;
+    }
+
+    body.font-size-scaled .title-plaque {
+      max-width: min(calc(540px * (0.65 + 0.35 * var(--ui-font-scale))), calc(100vw - 24px));
+      max-height: calc(100dvh - 28px);
+      overflow-y: auto;
+    }
+
+    body.font-size-scaled .title-desc {
       font-size: calc(13.5px * var(--ui-font-scale));
-      max-width: 540px;
+      max-width: min(calc(460px * (0.65 + 0.35 * var(--ui-font-scale))), 100%);
     }
 
-    body.font-size-large .title-hints,
-    body.font-size-xlarge .title-hints {
+    body.font-size-scaled .title-hints {
       font-size: calc(11.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .title-font-size-label,
-    body.font-size-xlarge .title-font-size-label,
-    body.font-size-large .title-font-size-btn,
-    body.font-size-xlarge .title-font-size-btn {
+    body.font-size-scaled .title-font-size-label,
+    body.font-size-scaled .title-font-size-btn {
       font-size: calc(12.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .atlas-btn,
-    body.font-size-xlarge .atlas-btn {
+    body.font-size-scaled .atlas-btn {
       font-size: calc(12px * var(--ui-font-scale));
     }
 
-    body.font-size-large .atlas-btn.primary,
-    body.font-size-xlarge .atlas-btn.primary {
+    body.font-size-scaled .atlas-btn.primary {
       font-size: calc(15px * var(--ui-font-scale));
     }
 
-    body.font-size-large .speed-group .atlas-btn,
-    body.font-size-xlarge .speed-group .atlas-btn {
+    body.font-size-scaled .speed-group .atlas-btn {
       font-size: calc(11.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .hud-voice-select,
-    body.font-size-xlarge .hud-voice-select {
+    body.font-size-scaled .hud-voice-select {
       font-size: calc(11.5px * var(--ui-font-scale));
-      max-width: calc(160px * var(--ui-font-scale));
+      max-width: min(calc(160px * var(--ui-font-scale)), calc(100vw - 48px));
     }
 
-    body.font-size-large .bgm-vol-wrap,
-    body.font-size-xlarge .bgm-vol-wrap {
+    body.font-size-scaled .bgm-vol-wrap {
       font-size: calc(11px * var(--ui-font-scale));
     }
 
-    body.font-size-large .time-panel,
-    body.font-size-xlarge .time-panel {
-      max-width: min(460px, calc(100vw - 28px));
+    body.font-size-scaled:not(.compact-ui) .action-bar {
+      max-height: 36dvh;
+      overflow-y: auto;
     }
 
-    body.font-size-large .year-display,
-    body.font-size-xlarge .year-display {
+    body.font-size-scaled .time-panel {
+      max-width: min(calc(380px * (0.68 + 0.32 * var(--ui-font-scale))), calc(100vw - 28px));
+    }
+
+    body.font-size-scaled .year-display {
       font-size: calc(20px * var(--ui-font-scale));
     }
 
-    body.font-size-large .era-tag,
-    body.font-size-xlarge .era-tag {
+    body.font-size-scaled .era-tag {
       font-size: calc(12px * var(--ui-font-scale));
     }
 
-    body.font-size-large .world-mini-stats,
-    body.font-size-xlarge .world-mini-stats {
+    body.font-size-scaled .world-mini-stats {
       font-size: calc(11px * var(--ui-font-scale));
       flex-wrap: wrap;
     }
 
-    body.font-size-large .status-pill-bar,
-    body.font-size-xlarge .status-pill-bar {
+    body.font-size-scaled .status-pill-bar {
       font-size: calc(11.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .crisis-banner-head,
-    body.font-size-xlarge .crisis-banner-head {
+    body.font-size-scaled .crisis-banner-head {
       font-size: calc(12.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .crisis-banner-sub,
-    body.font-size-xlarge .crisis-banner-sub {
+    body.font-size-scaled .crisis-banner-sub {
       font-size: calc(11px * var(--ui-font-scale));
     }
 
-    body.font-size-large .ticker-panel {
-      width: min(410px, calc(100vw - 28px));
+    body.font-size-scaled .ticker-panel {
+      width: min(calc(340px * (0.62 + 0.38 * var(--ui-font-scale))), calc(100vw - 28px));
     }
 
-    body.font-size-xlarge .ticker-panel {
-      width: min(470px, calc(100vw - 28px));
+    body.font-size-scaled .ticker-list {
+      max-height: min(calc(170px * (0.65 + 0.35 * var(--ui-font-scale))), 34dvh);
     }
 
-    body.font-size-large .ticker-list,
-    body.font-size-xlarge .ticker-list {
-      max-height: 210px;
-    }
-
-    body.font-size-large .ticker-header,
-    body.font-size-xlarge .ticker-header {
+    body.font-size-scaled .ticker-header {
       font-size: calc(11px * var(--ui-font-scale));
     }
 
-    body.font-size-large .ticker-meta,
-    body.font-size-xlarge .ticker-meta {
+    body.font-size-scaled .ticker-meta {
       font-size: calc(10.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .ticker-title,
-    body.font-size-xlarge .ticker-title {
+    body.font-size-scaled .ticker-title {
       font-size: calc(12.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .cat-badge,
-    body.font-size-xlarge .cat-badge {
+    body.font-size-scaled .cat-badge {
       font-size: calc(10px * var(--ui-font-scale));
     }
 
-    body.font-size-large .ticker-filter-btn,
-    body.font-size-xlarge .ticker-filter-btn {
+    body.font-size-scaled .ticker-filter-btn {
       font-size: calc(10.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .narration-subtitle-overlay,
-    body.font-size-xlarge .narration-subtitle-overlay {
-      width: min(520px, calc(100vw - 20px));
+    body.font-size-scaled .narration-subtitle-overlay {
+      width: min(calc(460px * (0.65 + 0.35 * var(--ui-font-scale))), calc(100vw - 20px));
     }
 
-    body.compact-ui.font-size-large .narration-subtitle-overlay,
-    body.compact-ui.font-size-xlarge .narration-subtitle-overlay {
-      width: min(680px, calc(100vw - 20px));
+    body.compact-ui.font-size-scaled .narration-subtitle-overlay {
+      width: min(calc(600px * (0.65 + 0.35 * var(--ui-font-scale))), calc(100vw - 20px));
     }
 
     body.font-size-large .narration-subtitle-text {
@@ -4525,281 +4517,206 @@
       max-height: calc(1.48em * 2 + 28px);
     }
 
-    body.font-size-large .focus-card {
-      width: min(360px, calc(100vw - 28px));
+    body.font-size-xxlarge .narration-subtitle-text {
+      font-size: clamp(26px, 6.2vw, 33px);
+      max-height: calc(1.48em * 2 + 32px);
     }
 
-    body.font-size-xlarge .focus-card {
-      width: min(410px, calc(100vw - 28px));
+    body.font-size-xxxlarge .narration-subtitle-text {
+      font-size: clamp(30px, 7.2vw, 39px);
+      max-height: calc(1.48em * 2 + 36px);
     }
 
-    body.font-size-large .focus-title,
-    body.font-size-xlarge .focus-title {
+    body.font-size-max .narration-subtitle-text {
+      font-size: clamp(34px, 8.2vw, 46px);
+      max-height: calc(1.48em * 2 + 40px);
+    }
+
+    body.font-size-scaled .focus-card {
+      width: min(calc(310px * (0.62 + 0.38 * var(--ui-font-scale))), calc(100vw - 28px));
+    }
+
+    body.font-size-scaled .focus-title {
       font-size: calc(17px * var(--ui-font-scale));
     }
 
-    body.font-size-large .focus-subtitle,
-    body.font-size-xlarge .focus-subtitle {
+    body.font-size-scaled .focus-subtitle {
       font-size: calc(11.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .genre-pill,
-    body.font-size-xlarge .genre-pill {
+    body.font-size-scaled .genre-pill {
       font-size: calc(10.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .stat-grid,
-    body.font-size-xlarge .stat-grid,
-    body.font-size-large .focus-events,
-    body.font-size-xlarge .focus-events {
+    body.font-size-scaled .stat-grid,
+    body.font-size-scaled .focus-events {
       font-size: calc(11.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .stat-label-row,
-    body.font-size-xlarge .stat-label-row,
-    body.font-size-large .focus-section-title,
-    body.font-size-xlarge .focus-section-title,
-    body.font-size-large .focus-chip,
-    body.font-size-xlarge .focus-chip {
+    body.font-size-scaled .stat-label-row,
+    body.font-size-scaled .focus-section-title,
+    body.font-size-scaled .focus-chip {
       font-size: calc(11px * var(--ui-font-scale));
     }
 
-    body.font-size-large .stat-rank-badge,
-    body.font-size-xlarge .stat-rank-badge,
-    body.font-size-large .stat-max-hint,
-    body.font-size-xlarge .stat-max-hint,
-    body.font-size-large .stat-rank-legend,
-    body.font-size-xlarge .stat-rank-legend {
+    body.font-size-scaled .stat-rank-badge,
+    body.font-size-scaled .stat-max-hint,
+    body.font-size-scaled .stat-rank-legend {
       font-size: calc(10px * var(--ui-font-scale));
     }
 
-    body.font-size-large .compact-focus-pill,
-    body.font-size-xlarge .compact-focus-pill {
+    body.font-size-scaled .compact-focus-pill {
       font-size: calc(12.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .focus-subtitle-former,
-    body.font-size-xlarge .focus-subtitle-former {
+    body.font-size-scaled .focus-subtitle-former {
       font-size: calc(10.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .focus-meta-block,
-    body.font-size-xlarge .focus-meta-block,
-    body.font-size-large .focus-quote-block,
-    body.font-size-xlarge .focus-quote-block {
+    body.font-size-scaled .focus-meta-block,
+    body.font-size-scaled .focus-quote-block {
       font-size: calc(11.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .focus-graph-btn,
-    body.font-size-xlarge .focus-graph-btn {
+    body.font-size-scaled .focus-graph-btn {
       font-size: calc(12px * var(--ui-font-scale));
     }
 
-    body.font-size-large .focus-book-btn,
-    body.font-size-xlarge .focus-book-btn {
+    body.font-size-scaled .focus-book-btn {
       font-size: calc(13px * var(--ui-font-scale));
     }
 
-    body.font-size-large .focus-inline-jump-btn,
-    body.font-size-xlarge .focus-inline-jump-btn {
+    body.font-size-scaled .focus-inline-jump-btn {
       font-size: calc(10px * var(--ui-font-scale));
     }
 
-    body.font-size-large .perspective-box,
-    body.font-size-xlarge .perspective-box,
-    body.font-size-large .prohibition-banner,
-    body.font-size-xlarge .prohibition-banner {
+    body.font-size-scaled .perspective-box,
+    body.font-size-scaled .prohibition-banner {
       font-size: calc(11px * var(--ui-font-scale));
     }
 
-    body.font-size-large .perspective-head,
-    body.font-size-xlarge .perspective-head,
-    body.font-size-large .prohibition-banner-sub,
-    body.font-size-xlarge .prohibition-banner-sub {
+    body.font-size-scaled .perspective-head,
+    body.font-size-scaled .prohibition-banner-sub {
       font-size: calc(10.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .prohibition-banner-head,
-    body.font-size-xlarge .prohibition-banner-head {
+    body.font-size-scaled .prohibition-banner-head {
       font-size: calc(11.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .prohibition-banner-rem,
-    body.font-size-xlarge .prohibition-banner-rem,
-    body.font-size-large .stat-banned-tag,
-    body.font-size-xlarge .stat-banned-tag {
+    body.font-size-scaled .prohibition-banner-rem,
+    body.font-size-scaled .stat-banned-tag {
       font-size: calc(10px * var(--ui-font-scale));
     }
 
-    body.font-size-large .graph-widget:not(.compact-force) {
-      width: min(410px, calc(100vw - 28px));
+    body.font-size-scaled .graph-widget:not(.compact-force) {
+      width: min(calc(340px * (0.62 + 0.38 * var(--ui-font-scale))), calc(100vw - 28px));
     }
 
-    body.font-size-xlarge .graph-widget:not(.compact-force) {
-      width: min(470px, calc(100vw - 28px));
-    }
-
-    body.font-size-large .graph-widget-title,
-    body.font-size-xlarge .graph-widget-title,
-    body.font-size-large .graph-widget-metric-pill,
-    body.font-size-xlarge .graph-widget-metric-pill {
+    body.font-size-scaled .graph-widget-title,
+    body.font-size-scaled .graph-widget-metric-pill {
       font-size: calc(11px * var(--ui-font-scale));
     }
 
-    body.font-size-large .graph-widget-icon-btn,
-    body.font-size-xlarge .graph-widget-icon-btn,
-    body.font-size-large .graph-widget-interval-select,
-    body.font-size-xlarge .graph-widget-interval-select,
-    body.font-size-large .graph-widget-legend,
-    body.font-size-xlarge .graph-widget-legend {
+    body.font-size-scaled .graph-widget-icon-btn,
+    body.font-size-scaled .graph-widget-interval-select,
+    body.font-size-scaled .graph-widget-legend {
       font-size: calc(10.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .graph-widget-legend-item,
-    body.font-size-xlarge .graph-widget-legend-item {
-      max-width: calc(138px * var(--ui-font-scale));
+    body.font-size-scaled .graph-widget-legend-item {
+      max-width: min(calc(138px * var(--ui-font-scale)), 60vw);
     }
 
-    body.compact-ui.font-size-large .graph-widget,
-    body.compact-ui.font-size-xlarge .graph-widget {
+    body.compact-ui.font-size-scaled .graph-widget {
       width: min(calc(240px * var(--ui-font-scale)), 48vw);
     }
 
-    body.font-size-large .map-tooltip,
-    body.font-size-xlarge .map-tooltip {
+    body.font-size-scaled .map-tooltip {
       font-size: calc(11.5px * var(--ui-font-scale));
-      max-width: 320px;
+      max-width: min(calc(280px * (0.65 + 0.35 * var(--ui-font-scale))), calc(100vw - 28px));
     }
 
-    body.font-size-large .map-tooltip-title,
-    body.font-size-xlarge .map-tooltip-title {
+    body.font-size-scaled .map-tooltip-title {
       font-size: calc(13px * var(--ui-font-scale));
     }
 
-    body.font-size-large .map-tooltip-meta,
-    body.font-size-xlarge .map-tooltip-meta {
+    body.font-size-scaled .map-tooltip-meta {
       font-size: calc(11px * var(--ui-font-scale));
     }
 
     /* Modals Font Size Scaling */
-    body.font-size-large .archive-header h2,
-    body.font-size-xlarge .archive-header h2,
-    body.font-size-large .graph-header h2,
-    body.font-size-xlarge .graph-header h2,
-    body.font-size-large .hero-codex-header h2,
-    body.font-size-xlarge .hero-codex-header h2,
-    body.font-size-large .miracle-header-title h2,
-    body.font-size-xlarge .miracle-header-title h2,
-    body.font-size-large .book-title,
-    body.font-size-xlarge .book-title {
+    body.font-size-scaled .archive-header h2,
+    body.font-size-scaled .graph-header h2,
+    body.font-size-scaled .hero-codex-header h2,
+    body.font-size-scaled .miracle-header-title h2,
+    body.font-size-scaled .book-title {
       font-size: calc(20px * var(--ui-font-scale));
     }
 
-    body.font-size-large .archive-tab-btn,
-    body.font-size-xlarge .archive-tab-btn,
-    body.font-size-large .atlas-input,
-    body.font-size-xlarge .atlas-input,
-    body.font-size-large .atlas-select,
-    body.font-size-xlarge .atlas-select,
-    body.font-size-large .cat-pill,
-    body.font-size-xlarge .cat-pill,
-    body.font-size-large .archive-footer,
-    body.font-size-xlarge .archive-footer,
-    body.font-size-large .graph-footer,
-    body.font-size-xlarge .graph-footer,
-    body.font-size-large .graph-legend-chip,
-    body.font-size-xlarge .graph-legend-chip,
-    body.font-size-large .graph-tooltip,
-    body.font-size-xlarge .graph-tooltip,
-    body.font-size-large .hero-codex-sub,
-    body.font-size-xlarge .hero-codex-sub,
-    body.font-size-large .hero-codex-footer,
-    body.font-size-xlarge .hero-codex-footer,
-    body.font-size-large .miracle-target-bar,
-    body.font-size-xlarge .miracle-target-bar,
-    body.font-size-large .miracle-footer,
-    body.font-size-xlarge .miracle-footer,
-    body.font-size-large .book-toolbar,
-    body.font-size-xlarge .book-toolbar {
+    body.font-size-scaled .archive-tab-btn,
+    body.font-size-scaled .atlas-input,
+    body.font-size-scaled .atlas-select,
+    body.font-size-scaled .cat-pill,
+    body.font-size-scaled .archive-footer,
+    body.font-size-scaled .graph-footer,
+    body.font-size-scaled .graph-legend-chip,
+    body.font-size-scaled .graph-tooltip,
+    body.font-size-scaled .hero-codex-sub,
+    body.font-size-scaled .hero-codex-footer,
+    body.font-size-scaled .miracle-target-bar,
+    body.font-size-scaled .miracle-footer,
+    body.font-size-scaled .book-toolbar {
       font-size: calc(12px * var(--ui-font-scale));
     }
 
-    body.font-size-large .archive-entry,
-    body.font-size-xlarge .archive-entry,
-    body.font-size-large .archive-entry-desc,
-    body.font-size-xlarge .archive-entry-desc,
-    body.font-size-large .archive-dual-cell,
-    body.font-size-xlarge .archive-dual-cell,
-    body.font-size-large .miracle-card-desc,
-    body.font-size-xlarge .miracle-card-desc,
-    body.font-size-large .confirm-body,
-    body.font-size-xlarge .confirm-body,
-    body.font-size-large .past-world-box,
-    body.font-size-xlarge .past-world-box,
-    body.font-size-large .past-world-meta,
-    body.font-size-xlarge .past-world-meta,
-    body.font-size-large .hero-episode,
-    body.font-size-xlarge .hero-episode,
-    body.font-size-large .hero-quote-box,
-    body.font-size-xlarge .hero-quote-box,
-    body.font-size-large .book-chapter-prose,
-    body.font-size-xlarge .book-chapter-prose,
-    body.font-size-large .book-epigraph,
-    body.font-size-xlarge .book-epigraph {
+    body.font-size-scaled .archive-entry,
+    body.font-size-scaled .archive-entry-desc,
+    body.font-size-scaled .archive-dual-cell,
+    body.font-size-scaled .miracle-card-desc,
+    body.font-size-scaled .confirm-body,
+    body.font-size-scaled .past-world-box,
+    body.font-size-scaled .past-world-meta,
+    body.font-size-scaled .hero-episode,
+    body.font-size-scaled .hero-quote-box,
+    body.font-size-scaled .book-chapter-prose,
+    body.font-size-scaled .book-epigraph {
       font-size: calc(13px * var(--ui-font-scale));
     }
 
-    body.font-size-large .archive-entry-title,
-    body.font-size-xlarge .archive-entry-title,
-    body.font-size-large .hero-card-name,
-    body.font-size-xlarge .hero-card-name,
-    body.font-size-large .miracle-card-title,
-    body.font-size-xlarge .miracle-card-title,
-    body.font-size-large .past-world-title,
-    body.font-size-xlarge .past-world-title,
-    body.font-size-large .book-chapter-head,
-    body.font-size-xlarge .book-chapter-head,
-    body.font-size-large .confirm-sheet h3,
-    body.font-size-xlarge .confirm-sheet h3 {
+    body.font-size-scaled .archive-entry-title,
+    body.font-size-scaled .hero-card-name,
+    body.font-size-scaled .miracle-card-title,
+    body.font-size-scaled .past-world-title,
+    body.font-size-scaled .book-chapter-head,
+    body.font-size-scaled .confirm-sheet h3 {
       font-size: calc(16px * var(--ui-font-scale));
     }
 
-    body.font-size-large .event-filter-title,
-    body.font-size-xlarge .event-filter-title {
+    body.font-size-scaled .event-filter-title {
       font-size: calc(14.5px * var(--ui-font-scale));
     }
 
-    body.font-size-large .event-filter-note,
-    body.font-size-xlarge .event-filter-note,
-    body.font-size-large .tts-local-notice,
-    body.font-size-xlarge .tts-local-notice,
-    body.font-size-large .event-filter-section-label,
-    body.font-size-xlarge .event-filter-section-label,
-    body.font-size-large .event-filter-preset-btn,
-    body.font-size-xlarge .event-filter-preset-btn,
-    body.font-size-large .event-filter-group-top,
-    body.font-size-xlarge .event-filter-group-top,
-    body.font-size-large .event-filter-group-desc,
-    body.font-size-xlarge .event-filter-group-desc,
-    body.font-size-large .event-filter-subcat-pill,
-    body.font-size-xlarge .event-filter-subcat-pill,
-    body.font-size-large .event-filter-footer,
-    body.font-size-xlarge .event-filter-footer {
+    body.font-size-scaled .event-filter-note,
+    body.font-size-scaled .tts-local-notice,
+    body.font-size-scaled .event-filter-section-label,
+    body.font-size-scaled .event-filter-preset-btn,
+    body.font-size-scaled .event-filter-group-top,
+    body.font-size-scaled .event-filter-group-desc,
+    body.font-size-scaled .event-filter-subcat-pill,
+    body.font-size-scaled .event-filter-footer {
       font-size: calc(11.5px * var(--ui-font-scale));
     }
 
-    body.compact-ui.font-size-large .time-panel .year-display,
-    body.compact-ui.font-size-xlarge .time-panel .year-display {
+    body.compact-ui.font-size-scaled .time-panel .year-display {
       font-size: calc(15px * var(--ui-font-scale));
     }
 
-    body.compact-ui.font-size-large .time-panel .era-tag,
-    body.compact-ui.font-size-xlarge .time-panel .era-tag {
+    body.compact-ui.font-size-scaled .time-panel .era-tag {
       font-size: calc(11px * var(--ui-font-scale));
     }
 
-    body.compact-ui.font-size-large .ticker-title,
-    body.compact-ui.font-size-xlarge .ticker-title {
+    body.compact-ui.font-size-scaled .ticker-title {
       font-size: calc(12.5px * var(--ui-font-scale));
     }
 
@@ -4859,8 +4776,7 @@
       }
 
       body.compact-ui .graph-widget,
-      body.compact-ui.font-size-large .graph-widget,
-      body.compact-ui.font-size-xlarge .graph-widget {
+      body.compact-ui.font-size-scaled .graph-widget {
         width: 100%;
         max-width: 100%;
       }
@@ -4895,8 +4811,7 @@
         bottom: calc(162px + env(safe-area-inset-bottom, 0px));
       }
 
-      body.compact-ui.graph-widget-open.font-size-large .narration-subtitle-overlay,
-      body.compact-ui.graph-widget-open.font-size-xlarge .narration-subtitle-overlay {
+      body.compact-ui.graph-widget-open.font-size-scaled .narration-subtitle-overlay {
         bottom: calc(226px + env(safe-area-inset-bottom, 0px));
       }
     }
@@ -4933,14 +4848,9 @@
       overflow-y: auto;
     }
 
-    body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock .focus-card {
-      width: min(340px, 46vw);
-      max-height: 204px;
-    }
-
-    body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock .focus-card {
-      width: min(370px, 48vw);
-      max-height: 220px;
+    body.compact-ui.compact-focus-card-on.font-size-scaled .hud-bottom-right-dock .focus-card {
+      width: min(calc(304px * (0.65 + 0.35 * var(--ui-font-scale))), 48vw);
+      max-height: min(calc(186px * (0.72 + 0.28 * var(--ui-font-scale))), 38dvh);
     }
 
     /* Helper classes for focus-card sub-elements so --ui-font-scale applies cleanly */
@@ -5059,19 +4969,14 @@
       }
 
       body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card,
-      body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock .focus-card,
-      body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock .focus-card {
+      body.compact-ui.compact-focus-card-on.font-size-scaled .hud-bottom-right-dock .focus-card {
         width: 100%;
         max-width: 100%;
         max-height: 186px;
       }
 
-      body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock .focus-card {
-        max-height: 200px;
-      }
-
-      body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock .focus-card {
-        max-height: 214px;
+      body.compact-ui.compact-focus-card-on.font-size-scaled .hud-bottom-right-dock .focus-card {
+        max-height: min(calc(186px * (0.72 + 0.28 * var(--ui-font-scale))), 240px);
       }
 
       /* Both Always-On Graph AND Always-On Info Widget visible -> 50% / 50% side-by-side */
@@ -5092,16 +4997,10 @@
         max-height: 178px;
       }
 
-      body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget,
-      body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-card {
-        height: 192px;
-        max-height: 192px;
-      }
-
-      body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget,
-      body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-card {
-        height: 204px;
-        max-height: 204px;
+      body.compact-ui.compact-focus-card-on.font-size-scaled .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget,
+      body.compact-ui.compact-focus-card-on.font-size-scaled .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-card {
+        height: min(calc(178px * (0.75 + 0.25 * var(--ui-font-scale))), 224px);
+        max-height: min(calc(178px * (0.75 + 0.25 * var(--ui-font-scale))), 224px);
       }
 
       /* Side-by-side 50% Graph Widget refinements */
@@ -5208,8 +5107,7 @@
         bottom: calc(198px + env(safe-area-inset-bottom, 0px));
       }
 
-      body.compact-ui.compact-focus-card-on.font-size-large:has(.focus-card.visible) .narration-subtitle-overlay,
-      body.compact-ui.compact-focus-card-on.font-size-xlarge:has(.focus-card.visible) .narration-subtitle-overlay {
+      body.compact-ui.compact-focus-card-on.font-size-scaled:has(.focus-card.visible) .narration-subtitle-overlay {
         bottom: calc(254px + env(safe-area-inset-bottom, 0px));
       }
     }
@@ -5236,7 +5134,7 @@
         align-items: flex-end;
         justify-content: flex-start;
         gap: 10px;
-        max-width: min(520px, 46vw);
+        max-width: min(calc(460px * (0.7 + 0.3 * var(--ui-font-scale))), 48vw);
       }
 
       body.compact-ui .hud-bottom-right-dock {
@@ -5247,12 +5145,10 @@
       /* Always-on graph widget: pinned at top of right column so it never jumps */
       .hud-bottom-right-dock .graph-widget,
       body.compact-ui .hud-bottom-right-dock .graph-widget,
-      body.font-size-large .hud-bottom-right-dock .graph-widget,
-      body.font-size-xlarge .hud-bottom-right-dock .graph-widget,
-      body.compact-ui.font-size-large .hud-bottom-right-dock .graph-widget,
-      body.compact-ui.font-size-xlarge .hud-bottom-right-dock .graph-widget {
+      body.font-size-scaled .hud-bottom-right-dock .graph-widget,
+      body.compact-ui.font-size-scaled .hud-bottom-right-dock .graph-widget {
         flex: 0 0 auto;
-        width: min(calc(340px * var(--ui-font-scale)), 36vw);
+        width: min(calc(340px * (0.62 + 0.38 * var(--ui-font-scale))), 40vw);
         max-width: 100%;
         opacity: 0.96;
       }
@@ -5267,11 +5163,9 @@
       /* Wide/landscape narration caption: dynamically sized & positioned in open map space
          clear of bottom-left ticker/cookie area, right-side widgets, and top HUD */
       .narration-subtitle-overlay,
-      body.font-size-large .narration-subtitle-overlay,
-      body.font-size-xlarge .narration-subtitle-overlay,
+      body.font-size-scaled .narration-subtitle-overlay,
       body.compact-ui .narration-subtitle-overlay,
-      body.compact-ui.font-size-large .narration-subtitle-overlay,
-      body.compact-ui.font-size-xlarge .narration-subtitle-overlay {
+      body.compact-ui.font-size-scaled .narration-subtitle-overlay {
         left: var(--subtitle-left, calc((100vw - var(--hud-right-col-width, 0px)) / 2));
         width: var(--subtitle-width, min(960px, calc(100vw - var(--hud-right-col-width, 0px) - 36px)));
         bottom: var(--subtitle-bottom, calc(18px + env(safe-area-inset-bottom, 0px)));
@@ -5299,6 +5193,30 @@
         line-height: 1.5;
         -webkit-line-clamp: 4;
         max-height: var(--subtitle-max-height, calc(1.5em * 4 + 36px));
+      }
+
+      body.font-size-xxlarge .narration-subtitle-text {
+        padding: 15px 28px;
+        font-size: clamp(27px, 2.75vw, 36px);
+        line-height: 1.48;
+        -webkit-line-clamp: 4;
+        max-height: var(--subtitle-max-height, calc(1.48em * 4 + 38px));
+      }
+
+      body.font-size-xxxlarge .narration-subtitle-text {
+        padding: 16px 30px;
+        font-size: clamp(32px, 3.35vw, 44px);
+        line-height: 1.46;
+        -webkit-line-clamp: 4;
+        max-height: var(--subtitle-max-height, calc(1.46em * 4 + 40px));
+      }
+
+      body.font-size-max .narration-subtitle-text {
+        padding: 18px 32px;
+        font-size: clamp(38px, 4.0vw, 54px);
+        line-height: 1.44;
+        -webkit-line-clamp: 4;
+        max-height: var(--subtitle-max-height, calc(1.44em * 4 + 44px));
       }
 
       body.compact-ui .hud-bottom-right-dock .graph-widget-header {
@@ -5348,17 +5266,15 @@
       .hud-bottom-right-dock .focus-card,
       .hud-bottom-right-dock:has(.graph-widget.visible) .focus-card,
       body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card,
-      body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock .focus-card,
-      body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock .focus-card,
-      body.font-size-large .hud-bottom-right-dock .focus-card,
-      body.font-size-xlarge .hud-bottom-right-dock .focus-card {
+      body.compact-ui.compact-focus-card-on.font-size-scaled .hud-bottom-right-dock .focus-card,
+      body.font-size-scaled .hud-bottom-right-dock .focus-card {
         flex: 0 1 auto;
         min-height: 0;
         height: auto;
         max-height: 100%;
         margin-top: auto;
         overflow-y: auto;
-        width: min(calc(324px * var(--ui-font-scale)), 36vw);
+        width: min(calc(324px * (0.62 + 0.38 * var(--ui-font-scale))), 40vw);
         max-width: 100%;
         padding: 10px 12px;
         gap: 7px;
@@ -5471,8 +5387,7 @@
         margin-bottom: 0;
       }
       .narration-subtitle-text,
-      body.font-size-large .narration-subtitle-text,
-      body.font-size-xlarge .narration-subtitle-text {
+      body.font-size-scaled .narration-subtitle-text {
         padding: 8px 16px;
         -webkit-line-clamp: 2;
       }
@@ -5592,9 +5507,12 @@
         <button class="atlas-btn" id="btn-new-world">新しい世界</button>
         <button class="atlas-btn" id="btn-return-title" title="現在の世界を保存してタイトル画面に戻ります">🏠 タイトルに戻る</button>
         <select id="hud-font-size-select" class="hud-voice-select" aria-label="文字サイズ" title="画面全体の文字サイズを切り替えます">
-          <option value="normal">文字: 標準</option>
-          <option value="large">文字: 大</option>
-          <option value="xlarge">文字: 特大</option>
+          <option value="normal">文字: 100%</option>
+          <option value="large">文字: 120%</option>
+          <option value="xlarge">文字: 142%</option>
+          <option value="xxlarge">文字: 175%</option>
+          <option value="xxxlarge">文字: 215%</option>
+          <option value="max">文字: 260%</option>
         </select>
         <button class="atlas-btn night-mode-btn" id="btn-night-mode" aria-pressed="false" title="画面の眩しさを抑え、眠る前にも快適な暗色テーマに切り替えます">🌙 ナイトモード</button>
         <div class="narration-control-group">
@@ -5760,9 +5678,12 @@
       <div class="title-font-size-bar" id="title-font-size-bar" role="group" aria-label="文字サイズ設定">
         <span class="title-font-size-label">文字サイズ：</span>
         <div class="title-font-size-group">
-          <button type="button" class="atlas-btn title-font-size-btn active" data-font-size="normal" aria-pressed="true">標準</button>
-          <button type="button" class="atlas-btn title-font-size-btn" data-font-size="large" aria-pressed="false">大</button>
-          <button type="button" class="atlas-btn title-font-size-btn" data-font-size="xlarge" aria-pressed="false">特大</button>
+          <button type="button" class="atlas-btn title-font-size-btn active" data-font-size="normal" aria-pressed="true">100%</button>
+          <button type="button" class="atlas-btn title-font-size-btn" data-font-size="large" aria-pressed="false">120%</button>
+          <button type="button" class="atlas-btn title-font-size-btn" data-font-size="xlarge" aria-pressed="false">142%</button>
+          <button type="button" class="atlas-btn title-font-size-btn" data-font-size="xxlarge" aria-pressed="false">175%</button>
+          <button type="button" class="atlas-btn title-font-size-btn" data-font-size="xxxlarge" aria-pressed="false">215%</button>
+          <button type="button" class="atlas-btn title-font-size-btn" data-font-size="max" aria-pressed="false">260%</button>
         </div>
       </div>
       <div class="title-actions">

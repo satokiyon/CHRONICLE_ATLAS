@@ -572,6 +572,33 @@ export function pick<T>(arr: readonly T[], rng: () => number): T {
 
 export const EARLY_SETTLEMENT_SUFFIXES = ['集落', '村', '都市', '文明'] as const;
 
+// シンプルで覚えやすい国名（約75%）を作るための語幹・短い政体サフィックス
+const SIMPLE_NATION_STEMS = [
+  'インドラ', 'マヤ', 'アウレ', 'ヴァル', 'セレナ', 'カルド', 'ミスト', 'ソル', 'ルミア', 'オリオン',
+  'エルダ', 'ノヴァ', 'ゼフィ', 'クロノ', 'アルカ', 'フェリ', 'ヴェス', 'レムリ',
+  '瑞龍', '翠嵐', '朱雀', '玄武', '蓬莱', '天翔', '青蓮', '白鳳', '蒼穹', '飛鳥', '福知山',
+  'クスコ', 'インティ', 'パチャ', 'ネレイ', 'トリト', 'シレン', '潮音', '海淵',
+  'ヴォルガ', 'タイガ', '白夜', '極光', 'サマル', 'バグダ', 'シラズ', '星砂', 'ラホール', 'ガンジ', 'シンド', '星辰',
+] as const;
+
+const SIMPLE_NATION_SUFFIXES = ['国', '領', '朝', '王国', '帝国', '公国', '連邦', '共和国'] as const;
+
+const STANDALONE_SIMPLE_NATIONS: ReadonlyArray<{ stem: string; fullName: string }> = [
+  { stem: 'スルタン', fullName: 'スルタン朝' },
+  { stem: 'カリフ', fullName: 'カリフ領' },
+  { stem: 'マハラジャ', fullName: 'マハラジャ国' },
+  { stem: 'ツァーリ', fullName: 'ツァーリ国' },
+  { stem: '大汗', fullName: '大汗国' },
+  { stem: 'オアシス', fullName: 'オアシス領' },
+  { stem: '星辰', fullName: '星辰朝' },
+  { stem: '白夜', fullName: '白夜朝' },
+  { stem: '飛鳥', fullName: '飛鳥朝' },
+  { stem: '瑞龍', fullName: '瑞龍朝' },
+  { stem: '蓬莱', fullName: '蓬莱朝' },
+  { stem: 'インドラ', fullName: 'インドラ国' },
+  { stem: 'マヤ', fullName: 'マヤ領' },
+];
+
 export interface GeneratedNationIdentity {
   stem: string;
   name: string;
@@ -584,10 +611,29 @@ export function generateNationIdentity(
   rng: () => number,
   isEarlySettlement: boolean
 ): GeneratedNationIdentity {
-  for (let i = 0; i < 50; i++) {
-    const stem = pick(NATION_PREFIXES, rng) + pick(NATION_ROOTS, rng);
-    const fullSuffix = pick(archetype.nameSuffixes, rng);
-    const fullName = `${stem}${fullSuffix}`;
+  // 約75%の確率でシンプルな国名（インドラ国・スルタン朝・マヤ領等）を生成し、残り25%で重厚な複合国名を生成
+  const preferSimple = rng() < 0.75;
+
+  for (let i = 0; i < 60; i++) {
+    let stem: string;
+    let fullName: string;
+
+    if (preferSimple && i < 40) {
+      if (rng() < 0.14) {
+        const picked = pick(STANDALONE_SIMPLE_NATIONS, rng);
+        stem = picked.stem;
+        fullName = picked.fullName;
+      } else {
+        stem = pick(SIMPLE_NATION_STEMS, rng);
+        const simpleSuffix = pick(SIMPLE_NATION_SUFFIXES, rng);
+        fullName = `${stem}${simpleSuffix}`;
+      }
+    } else {
+      stem = pick(NATION_PREFIXES, rng) + pick(NATION_ROOTS, rng);
+      const fullSuffix = pick(archetype.nameSuffixes, rng);
+      fullName = `${stem}${fullSuffix}`;
+    }
+
     if (isEarlySettlement) {
       const earlyPool = stem.endsWith('ポリス')
         ? (['集落', '村', '文明'] as const)
@@ -604,8 +650,8 @@ export function generateNationIdentity(
       return { stem, name: fullName, plannedNationName: fullName };
     }
   }
-  const stem = `新${pick(NATION_PREFIXES, rng)}`;
-  const fullName = `${stem}${pick(archetype.nameSuffixes, rng)}`;
+  const stem = `新${pick(SIMPLE_NATION_STEMS, rng)}`;
+  const fullName = `${stem}${pick(SIMPLE_NATION_SUFFIXES, rng)}`;
   usedNames.add(fullName);
   if (isEarlySettlement) {
     const earlyName = `${stem}${pick(EARLY_SETTLEMENT_SUFFIXES, rng)}`;

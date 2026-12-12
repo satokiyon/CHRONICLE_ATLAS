@@ -1,5 +1,9 @@
 import { EraBgmEngine } from './eraBgm';
-import { stripStatDeltaParentheticals, toJapaneseSpeechReading } from './jaPronunciation';
+import {
+  stripDecorativeSymbolsAndBrokenSurrogates,
+  stripStatDeltaParentheticals,
+  toJapaneseSpeechReading,
+} from './jaPronunciation';
 import {
   DEFAULT_AIVISSPEECH_BASE_URL,
   DEFAULT_AIVISSPEECH_USER_ADJUSTMENTS,
@@ -29,11 +33,13 @@ import {
 } from './ttsProviders';
 import {
   ERA_BGM_STYLE_LABELS,
+  computeWideSubtitleFontPx,
   type AivisSpeechSpeakerSelection,
   type AivisSpeechStyleOption,
   type AivisSpeechUserAdjustments,
   type ChronicleEvent,
   type EraBgmStyle,
+  type FontSizeSetting,
   type GoogleCloudVoiceSelection,
   type NarrationVoicePresetId,
   type TerrainCataclysmKind,
@@ -1896,13 +1902,18 @@ export class AtlasAudio {
 
     // Wide landscape (PC / tablet): adapt chunk length to actual caption width & font size
     const bodyClass = typeof document !== 'undefined' ? document.body.classList : null;
-    const isXLarge = bodyClass?.contains('font-size-xlarge') ?? false;
-    const isLarge = bodyClass?.contains('font-size-large') ?? false;
-    const fontPx = isXLarge
-      ? Math.min(30, Math.max(23, w * 0.0225))
-      : isLarge
-        ? Math.min(25, Math.max(20, w * 0.019))
-        : Math.min(21, Math.max(17, w * 0.0155));
+    const currentSize: FontSizeSetting = bodyClass?.contains('font-size-max')
+      ? 'max'
+      : bodyClass?.contains('font-size-xxxlarge')
+        ? 'xxxlarge'
+        : bodyClass?.contains('font-size-xxlarge')
+          ? 'xxlarge'
+          : bodyClass?.contains('font-size-xlarge')
+            ? 'xlarge'
+            : bodyClass?.contains('font-size-large')
+              ? 'large'
+              : 'normal';
+    const fontPx = computeWideSubtitleFontPx(currentSize, w);
 
     let boxWidth = Math.min(960, Math.max(480, w * 0.62));
     if (typeof document !== 'undefined') {
@@ -1914,9 +1925,9 @@ export class AtlasAudio {
     }
 
     const innerWidth = Math.max(220, boxWidth - 48);
-    const charsPerLine = Math.max(12, Math.floor(innerWidth / (fontPx * 1.05)));
+    const charsPerLine = Math.max(8, Math.floor(innerWidth / (fontPx * 1.05)));
     const targetLines = h <= 480 ? 2 : 2.6;
-    return Math.max(36, Math.min(96, Math.round(charsPerLine * targetLines)));
+    return Math.max(18, Math.min(96, Math.round(charsPerLine * targetLines)));
   }
 
   private estimateChunkWeight(chunkText: string): number {
@@ -2125,26 +2136,33 @@ export class AtlasAudio {
 
   private formatEventForPreset(ev: ChronicleEvent): string {
     const cleanTitle = stripStatDeltaParentheticals(
-      ev.title
-        .replace(/[【】★✦⚔☢☄🌊🌋⚡♪♫🕊◈🏛🗝🧭]/g, ' ')
+      stripDecorativeSymbolsAndBrokenSurrogates(ev.title, ' ')
         .replace(/\s+/g, ' ')
         .trim()
     );
     const cleanDesc = stripStatDeltaParentheticals(
-      ev.description.replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim()
+      stripDecorativeSymbolsAndBrokenSurrogates(ev.description, ' ')
+        .replace(/\r?\n+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
     );
+    // タイトル末尾がすでに「！」「？」「。」等で終わっている場合は余計な「。」を付けない
+    const hasEndPunct = /[。！？!?]$/.test(cleanTitle);
+    const titleEnd = hasEndPunct ? cleanTitle : `${cleanTitle}。`;
+    const whisperEnd = hasEndPunct ? `${cleanTitle}……` : `${cleanTitle}……。`;
+
     switch (this.narrationPresetId) {
       case 'calm_female':
-        return `紀元${ev.year}年、${cleanTitle}。${cleanDesc}`;
+        return `紀元${ev.year}年、${titleEnd}${cleanDesc}`;
       case 'sleep_whisper':
-        return `紀元${ev.year}年……、${cleanTitle}……。${cleanDesc}`;
+        return `紀元${ev.year}年……、${whisperEnd}${cleanDesc}`;
       case 'historian':
-        return `史料によれば、紀元${ev.year}年。${cleanTitle}。${cleanDesc}`;
+        return `史料によれば、紀元${ev.year}年。${titleEnd}${cleanDesc}`;
       case 'midnight_dj':
-        return `続いて、紀元${ev.year}年。${cleanTitle}。${cleanDesc}`;
+        return `続いて、紀元${ev.year}年。${titleEnd}${cleanDesc}`;
       case 'deep_male':
       default:
-        return `紀元${ev.year}年。${cleanTitle}。${cleanDesc}`;
+        return `紀元${ev.year}年。${titleEnd}${cleanDesc}`;
     }
   }
 

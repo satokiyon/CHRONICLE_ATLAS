@@ -1,3 +1,38 @@
+import { BETRAYAL_EVENT_TEMPLATES, type BetrayalStatDelta } from './betrayalEvents';
+import {
+  ALLIANCE_FORMED_TEMPLATES,
+  CEASEFIRE_TEMPLATES,
+  TRADE_PACT_TEMPLATES,
+  TRADE_TO_ALLIANCE_TEMPLATES,
+} from './diplomacyEvents';
+import {
+  BATTLE_COMEBACK_TEMPLATES,
+  RIVAL_TOTAL_WAR_TEMPLATES,
+  WAR_OUTBREAK_TEMPLATES,
+} from './warEvents';
+import {
+  CIVIL_REVOLUTION_TEMPLATES,
+  GOLDEN_AGE_TEMPLATES,
+  MILITARY_COUP_TEMPLATES,
+  NATION_COLLAPSE_TEMPLATES,
+  NATION_UNION_TEMPLATES,
+  NEW_CITY_TEMPLATES,
+  REMOTE_COLONY_TEMPLATES,
+  SECESSION_TEMPLATES,
+} from './nationLifecycleEvents';
+import {
+  ART_RENAISSANCE_TEMPLATES,
+  COMEDY_TEMPLATES,
+  EVOLUTION_TEMPLATES,
+  RELIGION_SPREAD_TEMPLATES,
+  TRAGEDY_TEMPLATES,
+} from './cultureNatureEvents';
+import {
+  EventShuffleBag,
+  applyEventStatDelta,
+  formatEventStatDeltaSummary,
+  renderEventTemplate,
+} from './eventVarietyUtils';
 import {
   CIV_ARCHETYPES,
   MYTHIC_PERSON_ROLES,
@@ -24,6 +59,7 @@ import {
   EXPEDITION_OUTCOMES,
   EXPEDITION_TEAM_PREFIXES,
   MYTHIC_DUNGEON_TEMPLATES,
+  pickExcavationDiscovery,
 } from './expeditionData';
 import {
   generateFinalChapter,
@@ -203,6 +239,7 @@ export class WorldSimulation {
   private usedLegendIds = new Set<string>();
   private usedSingularityNames = new Set<string>();
   private nextWorldEraStartYear = 0;
+  private eventBag = new EventShuffleBag();
   private recentExpandedEventIds: string[] = [];
   private recentCrisisKinds: GlobalThreatKind[] = [];
   private nextCrisisEarliestYear = 880;
@@ -884,18 +921,22 @@ export class WorldSimulation {
       if (claimedHere > 0) {
         colonized = true;
         if (this.rng() < 0.22) {
+          const tpl = this.eventBag.pick('remote_colony', REMOTE_COLONY_TEMPLATES, this.rng);
+          const vars = { n: bestNation.name };
+          applyEventStatDelta(bestNation, tpl.deltaA);
           this.addEvent({
             year: curYear,
             category: 'growth',
-            title: `${bestNation.name}、未踏の遠隔地へ入植`,
-            description: `${bestNation.name}の開拓船団が海と辺境を越えて未踏の地に到達し、新たな領土と拠点を築いた。`,
+            title: renderEventTemplate(tpl.title, vars),
+            description: renderEventTemplate(tpl.desc, vars),
             nationIds: [bestNation.id],
             nationNames: [bestNation.name],
             x: wx,
             y: wy,
             importance: 1,
+            tags: ['遠隔入植', tpl.tag, bestNation.name],
           });
-          this.spawnEffect(wx, wy, bestNation.color, `遠隔入植`, 'ripple', 38);
+          this.spawnEffect(wx, wy, bestNation.color, tpl.effectLabel ?? '遠隔入植', 'ripple', 38);
         }
       }
     }
@@ -1093,19 +1134,37 @@ export class WorldSimulation {
           };
           this.cities.push(newCity);
           nation.cityIds.push(cityId);
-          this.addEvent({
-            year: curYear,
-            category: 'growth',
-            title: isMythicDawn ? `${nation.name}の民が新集落「${cityName}」を開く` : `${nation.name}が新都市「${cityName}」を建設`,
-            description: isMythicDawn
-              ? `${nation.name}の狩人と採集民が${newCity.hasRiver ? '豊かな水辺に' : '新たな森と草原の境に'}焚き火を移し、新集落「${cityName}」が芽生えた。`
-              : `${nation.name}の版図拡大に伴い、${newCity.hasRiver ? '豊かな水流を望む地に' : '交易の要衝として'}新都市「${cityName}」が築かれた。`,
-            nationIds: [nation.id],
-            nationNames: [nation.name],
-            x: wx,
-            y: wy,
-            importance: 1,
-          });
+          if (isMythicDawn) {
+            this.addEvent({
+              year: curYear,
+              category: 'growth',
+              title: `${nation.name}の民が新集落「${cityName}」を開く`,
+              description: `${nation.name}の狩人と採集民が${newCity.hasRiver ? '豊かな水辺に' : '新たな森と草原の境に'}焚き火を移し、新集落「${cityName}」が芽生えた。`,
+              nationIds: [nation.id],
+              nationNames: [nation.name],
+              x: wx,
+              y: wy,
+              importance: 1,
+              tags: ['新集落', nation.name],
+            });
+          } else {
+            const tpl = this.eventBag.pick('new_city', NEW_CITY_TEMPLATES, this.rng);
+            const land = newCity.hasRiver ? '豊かな水流を望む地に' : '交易と開拓の要衝に';
+            const vars = { n: nation.name, city: cityName, land };
+            applyEventStatDelta(nation, tpl.deltaA);
+            this.addEvent({
+              year: curYear,
+              category: 'growth',
+              title: renderEventTemplate(tpl.title, vars),
+              description: renderEventTemplate(tpl.desc, vars),
+              nationIds: [nation.id],
+              nationNames: [nation.name],
+              x: wx,
+              y: wy,
+              importance: 1,
+              tags: ['新都市', tpl.tag, nation.name],
+            });
+          }
           break;
         }
       }
@@ -1130,18 +1189,22 @@ export class WorldSimulation {
         if (nation.stability > goldenThreshold && nation.eraStatus !== '黄金期') {
           nation.eraStatus = '黄金期';
           nation.goldenAges++;
+          const tpl = this.eventBag.pick('golden_age', GOLDEN_AGE_TEMPLATES, this.rng);
+          const vars = { n: nation.name };
+          applyEventStatDelta(nation, tpl.deltaA);
           this.addEvent({
             year: curYear,
             category: 'growth',
-            title: `${nation.name}、黄金時代へ突入`,
-            description: `平和と繁栄が極みに達し、${nation.name}は歴史に名を残す黄金期を迎えた。都には世界各地から学者と商人が集う。`,
+            title: renderEventTemplate(tpl.title, vars),
+            description: renderEventTemplate(tpl.desc, vars),
             nationIds: [nation.id],
             nationNames: [nation.name],
             x: nation.centroidX,
             y: nation.centroidY,
             importance: 2,
+            tags: ['黄金期', tpl.tag, nation.name],
           });
-          this.spawnEffect(nation.centroidX, nation.centroidY, '#d4a64a', `${nation.name} 黄金期`, 'golden', 65);
+          this.spawnEffect(nation.centroidX, nation.centroidY, '#d4a64a', `${nation.name} ${tpl.effectLabel ?? '黄金期'}`, 'golden', 65);
         } else if (nation.stability < declineThreshold) {
           nation.eraStatus = '衰退';
         } else {
@@ -1279,21 +1342,23 @@ export class WorldSimulation {
         const midY = (winner.centroidY + loser.centroidY) * 0.5;
 
         if (isComeback) {
-          winner.stability = Math.min(95, winner.stability + 12);
-          winner.militaryPower = Math.min(999, winner.militaryPower + 12);
-          winner.politicsLevel = Math.min(999, winner.politicsLevel + 6);
+          const tpl = this.eventBag.pick('battle_comeback', BATTLE_COMEBACK_TEMPLATES, this.rng);
+          const vars = { a: winner.name, b: loser.name };
+          applyEventStatDelta(winner, tpl.deltaA);
+          applyEventStatDelta(loser, tpl.deltaB);
           this.addEvent({
             year: curYear,
             category: 'war',
-            title: `【大逆転】${winner.name}、劣勢を覆し${loser.name}軍を撃破！`,
-            description: `圧倒的な戦力差で追い詰められていた${winner.name}だが、奇襲と地形を活かした決死の反撃が鮮やかに決まり、${loser.name}の大軍を総崩れに追い込んだ！`,
+            title: renderEventTemplate(tpl.title, vars),
+            description: renderEventTemplate(tpl.desc, vars),
             nationIds: [winner.id, loser.id],
             nationNames: [winner.name, loser.name],
             x: midX,
             y: midY,
             importance: 3,
+            tags: ['大逆転', tpl.tag, winner.name, loser.name],
           });
-          this.spawnEffect(midX, midY, '#d4a64a', `大逆転！ ${winner.name}`, 'battle', 72);
+          this.spawnEffect(midX, midY, '#d4a64a', `${tpl.effectLabel ?? '大逆転！'} ${winner.name}`, 'battle', 72);
         } else if (stolen > 0 && this.rng() < 0.35) {
           this.spawnEffect(midX, midY, '#a63429', `激戦`, 'battle', 46);
         }
@@ -1313,19 +1378,22 @@ export class WorldSimulation {
           // Peace treaty
           a.relations[b.id] = 'rival';
           b.relations[a.id] = 'rival';
-          a.politicsLevel = Math.min(999, a.politicsLevel + 4);
-          b.politicsLevel = Math.min(999, b.politicsLevel + 4);
           winner.warsWon++;
+          const tpl = this.eventBag.pick('ceasefire', CEASEFIRE_TEMPLATES, this.rng);
+          const vars = { a: a.name, b: b.name };
+          applyEventStatDelta(a, tpl.deltaA);
+          applyEventStatDelta(b, tpl.deltaB);
           this.addEvent({
             year: curYear,
             category: 'diplomacy',
-            title: `${a.name}と${b.name}が停戦条約を締結`,
-            description: `長きにわたる戦乱の末、${winner.name}優位の形で停戦が成立した。両国の国境にはなお深い遺恨と警戒が残っている。`,
+            title: renderEventTemplate(tpl.title, vars),
+            description: renderEventTemplate(tpl.desc, vars),
             nationIds: [a.id, b.id],
             nationNames: [a.name, b.name],
             x: midX,
             y: midY,
             importance: 2,
+            tags: ['停戦', tpl.tag, a.name, b.name],
           });
         }
       }
@@ -1364,24 +1432,62 @@ export class WorldSimulation {
         a.activeProhibition?.kind === 'ban_war' || b.activeProhibition?.kind === 'ban_war';
 
       if (curRel === 'ally' && !warBannedPair && this.rng() < betrayChance) {
-        // Betrayal! (裏切り)
+        // 裏切りイベント（30パターン：軍事10・外交経済10・奸臣/占い師等のそそのかしによる周辺被害10）
         a.relations[b.id] = 'war';
         b.relations[a.id] = 'war';
         a.eraStatus = '戦乱';
         b.eraStatus = '戦乱';
-        a.politicsLevel = Math.max(5, a.politicsLevel - 10);
+
+        const tpl = pick(BETRAYAL_EVENT_TEMPLATES, this.rng);
+        const applyBetrayalDelta = (target: Nation, d: BetrayalStatDelta | undefined) => {
+          if (!d) return;
+          if (d.military) target.militaryPower = Math.max(5, Math.min(999, target.militaryPower + d.military));
+          if (d.politics) target.politicsLevel = Math.max(5, Math.min(999, target.politicsLevel + d.politics));
+          if (d.economy) target.economyLevel = Math.max(5, Math.min(999, target.economyLevel + d.economy));
+          if (d.culture) target.cultureLevel = Math.max(5, Math.min(999, target.cultureLevel + d.culture));
+          if (d.stability) target.stability = Math.max(12, Math.min(98, target.stability + d.stability));
+        };
+
+        applyBetrayalDelta(a, tpl.betrayerDelta);
+        applyBetrayalDelta(b, tpl.victimDelta);
+
+        // そそのかし系など周辺波及がある場合は、近隣の生存国最大2か国にも被害を与える
+        const bystanders: Nation[] = [];
+        if (tpl.bystanderDelta) {
+          const candidates = this.nations
+            .filter((n) => n.alive && n.id !== a.id && n.id !== b.id)
+            .sort((n1, n2) => {
+              const d1 = (n1.centroidX - midX) ** 2 + (n1.centroidY - midY) ** 2;
+              const d2 = (n2.centroidX - midX) ** 2 + (n2.centroidY - midY) ** 2;
+              return d1 - d2;
+            })
+            .slice(0, 2);
+          for (const other of candidates) {
+            applyBetrayalDelta(other, tpl.bystanderDelta);
+            bystanders.push(other);
+          }
+        }
+
+        const bystanderNames = bystanders.map((n) => n.name);
         this.addEvent({
           year: curYear,
           category: 'hero_betrayal',
-          title: `【衝撃の裏切り】${a.name}が盟友${b.name}へ電撃侵攻！`,
-          description: `固い誓いを交わしていたはずの${a.name}が、突如として同盟を破棄し${b.name}の無防備な国境へ兵を進めた。「背信の年」として後世まで語られる衝撃の出来事となった。`,
-          nationIds: [a.id, b.id],
-          nationNames: [a.name, b.name],
+          title: tpl.title(a.name, b.name),
+          description: tpl.description(a.name, b.name, bystanderNames),
+          nationIds: [a.id, b.id, ...bystanders.map((n) => n.id)],
+          nationNames: [a.name, b.name, ...bystanderNames],
           x: midX,
           y: midY,
           importance: 3,
+          tags: [...tpl.tags, a.name, b.name],
+          dualNote: {
+            leftLabel: tpl.leftLabel(a.name),
+            leftText: tpl.leftText(a.name, b.name),
+            rightLabel: tpl.rightLabel(b.name),
+            rightText: tpl.rightText(a.name, b.name),
+          },
         });
-        this.spawnEffect(midX, midY, '#a63429', `裏切り開戦！`, 'battle', 66);
+        this.spawnEffect(midX, midY, '#a63429', tpl.effectLabel, 'battle', 66);
       } else if (curRel === 'neutral') {
         const roll = this.rng();
         const tradeCut = 0.34 + avgEconNorm * 0.08;
@@ -1390,45 +1496,48 @@ export class WorldSimulation {
         if (roll < tradeCut) {
           a.relations[b.id] = 'trade';
           b.relations[a.id] = 'trade';
-          a.cultureLevel = Math.min(999, a.cultureLevel + 4);
-          b.cultureLevel = Math.min(999, b.cultureLevel + 4);
-          a.economyLevel = Math.min(999, a.economyLevel + 6);
-          b.economyLevel = Math.min(999, b.economyLevel + 6);
+          const tpl = this.eventBag.pick('trade_pact', TRADE_PACT_TEMPLATES, this.rng);
+          const vars = { a: a.name, b: b.name };
+          applyEventStatDelta(a, tpl.deltaA);
+          applyEventStatDelta(b, tpl.deltaB);
+          const statNote = formatEventStatDeltaSummary(tpl.deltaA);
           this.addEvent({
             year: curYear,
             category: 'diplomacy',
-            title: `${a.name}と${b.name}、通商交易協定を締結`,
-            description: `両国を結ぶ隊商路と航路が開かれ、特産品とともに信仰・芸術・音楽が行き交う通商協定が結ばれた。（経済 +6、文化 +4）`,
+            title: renderEventTemplate(tpl.title, vars),
+            description: `${renderEventTemplate(tpl.desc, vars)}${statNote ? `（${statNote}）` : ''}`,
             nationIds: [a.id, b.id],
             nationNames: [a.name, b.name],
             x: midX,
             y: midY,
             importance: 1,
-            tags: ['交易', '通商', a.name, b.name],
+            tags: ['交易', '通商', tpl.tag, a.name, b.name],
           });
-          this.spawnEffect(midX, midY, '#2f7c78', `交易路開通`, 'ripple', 48);
+          this.spawnEffect(midX, midY, '#2f7c78', tpl.effectLabel ?? '交易路開通', 'ripple', 48);
           if (this.rng() < 0.55) {
             this.propagateCultureBetween(a, b, 'trade', curYear);
           }
         } else if (roll < allyCut || warBannedPair) {
           a.relations[b.id] = 'ally';
           b.relations[a.id] = 'ally';
-          a.politicsLevel = Math.min(999, a.politicsLevel + 6);
-          b.politicsLevel = Math.min(999, b.politicsLevel + 6);
-          a.economyLevel = Math.min(999, a.economyLevel + 3);
-          b.economyLevel = Math.min(999, b.economyLevel + 3);
+          const tpl = this.eventBag.pick('alliance_formed', ALLIANCE_FORMED_TEMPLATES, this.rng);
+          const vars = { a: a.name, b: b.name };
+          applyEventStatDelta(a, tpl.deltaA);
+          applyEventStatDelta(b, tpl.deltaB);
+          const statNote = formatEventStatDeltaSummary(tpl.deltaA);
           this.addEvent({
             year: curYear,
             category: 'diplomacy',
-            title: `${a.name}と${b.name}、友好同盟を締結`,
-            description: `両国の使節が国境の河畔で会談し、相互防衛と文化交流を約する同盟条約に調印した。（政治 +6、経済 +3）`,
+            title: renderEventTemplate(tpl.title, vars),
+            description: `${renderEventTemplate(tpl.desc, vars)}${statNote ? `（${statNote}）` : ''}`,
             nationIds: [a.id, b.id],
             nationNames: [a.name, b.name],
             x: midX,
             y: midY,
             importance: 2,
+            tags: ['同盟', tpl.tag, a.name, b.name],
           });
-          this.spawnEffect(midX, midY, '#2e6f4e', `同盟締結`, 'ripple', 50);
+          this.spawnEffect(midX, midY, '#2e6f4e', tpl.effectLabel ?? '同盟締結', 'ripple', 50);
         } else if (roll < rivalCut) {
           a.relations[b.id] = 'rival';
           b.relations[a.id] = 'rival';
@@ -1437,18 +1546,23 @@ export class WorldSimulation {
           b.relations[a.id] = 'war';
           a.eraStatus = '戦乱';
           b.eraStatus = '戦乱';
+          const tpl = this.eventBag.pick('war_outbreak', WAR_OUTBREAK_TEMPLATES, this.rng);
+          const vars = { a: a.name, b: b.name };
+          applyEventStatDelta(a, tpl.deltaA);
+          applyEventStatDelta(b, tpl.deltaB);
           this.addEvent({
             year: curYear,
             category: 'war',
-            title: `${a.name}・${b.name}戦争が勃発`,
-            description: `領土と交易路の覇権を巡る対立がついに爆発。${a.name}と${b.name}の軍勢が国境地帯で激突した。`,
+            title: renderEventTemplate(tpl.title, vars),
+            description: renderEventTemplate(tpl.desc, vars),
             nationIds: [a.id, b.id],
             nationNames: [a.name, b.name],
             x: midX,
             y: midY,
             importance: 2,
+            tags: ['開戦', tpl.tag, a.name, b.name],
           });
-          this.spawnEffect(midX, midY, '#a63429', `開戦！`, 'battle', 60);
+          this.spawnEffect(midX, midY, '#a63429', tpl.effectLabel ?? '開戦！', 'battle', 60);
         }
       } else if (curRel === 'trade') {
         const roll = this.rng();
@@ -1456,22 +1570,24 @@ export class WorldSimulation {
         if (roll < upgradeCut) {
           a.relations[b.id] = 'ally';
           b.relations[a.id] = 'ally';
-          a.politicsLevel = Math.min(999, a.politicsLevel + 6);
-          b.politicsLevel = Math.min(999, b.politicsLevel + 6);
-          a.economyLevel = Math.min(999, a.economyLevel + 4);
-          b.economyLevel = Math.min(999, b.economyLevel + 4);
+          const tpl = this.eventBag.pick('trade_to_alliance', TRADE_TO_ALLIANCE_TEMPLATES, this.rng);
+          const vars = { a: a.name, b: b.name };
+          applyEventStatDelta(a, tpl.deltaA);
+          applyEventStatDelta(b, tpl.deltaB);
+          const statNote = formatEventStatDeltaSummary(tpl.deltaA);
           this.addEvent({
             year: curYear,
             category: 'diplomacy',
-            title: `${a.name}と${b.name}、交易から友好同盟へ発展`,
-            description: `長年の通商と文化交流が実を結び、${a.name}と${b.name}は固い友好同盟を締結した。（政治 +6、経済 +4）`,
+            title: renderEventTemplate(tpl.title, vars),
+            description: `${renderEventTemplate(tpl.desc, vars)}${statNote ? `（${statNote}）` : ''}`,
             nationIds: [a.id, b.id],
             nationNames: [a.name, b.name],
             x: midX,
             y: midY,
             importance: 2,
+            tags: ['同盟', '交易発展', tpl.tag, a.name, b.name],
           });
-          this.spawnEffect(midX, midY, '#2e6f4e', `同盟締結`, 'ripple', 50);
+          this.spawnEffect(midX, midY, '#2e6f4e', tpl.effectLabel ?? '同盟締結', 'ripple', 50);
         } else if (roll < 0.78) {
           this.propagateCultureBetween(a, b, 'trade', curYear);
         } else if (!warBannedPair) {
@@ -1483,18 +1599,23 @@ export class WorldSimulation {
         b.relations[a.id] = 'war';
         a.eraStatus = '戦乱';
         b.eraStatus = '戦乱';
+        const tpl = this.eventBag.pick('rival_total_war', RIVAL_TOTAL_WAR_TEMPLATES, this.rng);
+        const vars = { a: a.name, b: b.name };
+        applyEventStatDelta(a, tpl.deltaA);
+        applyEventStatDelta(b, tpl.deltaB);
         this.addEvent({
           year: curYear,
           category: 'war',
-          title: `宿敵対決：${a.name}と${b.name}が全面戦争へ`,
-          description: `長年の好敵手であった${a.name}と${b.name}がついに干戈を交え、大陸の勢力図を大きく揺るがす戦役が始まった。`,
+          title: renderEventTemplate(tpl.title, vars),
+          description: renderEventTemplate(tpl.desc, vars),
           nationIds: [a.id, b.id],
           nationNames: [a.name, b.name],
           x: midX,
           y: midY,
           importance: 2,
+          tags: ['宿敵対決', '全面戦争', tpl.tag, a.name, b.name],
         });
-        this.spawnEffect(midX, midY, '#a63429', `宿敵激突`, 'battle', 60);
+        this.spawnEffect(midX, midY, '#a63429', tpl.effectLabel ?? '宿敵激突', 'battle', 60);
       }
     }
   }
@@ -1761,7 +1882,21 @@ export class WorldSimulation {
     }
   }
 
-  private completeRuinExcavation(ruin: AncientRuin, nation: Nation, curYear: number): void {
+  /**
+   * 過去に悪いものを封印した遺跡を発掘した際の整合性ある復活処理。
+   * 無関係な遺物を出さず、封印されていた存在そのものが復活して発掘国・周辺国へ被害を波及させる。
+   * 世界的脅威の封印跡かつ現在進行中の危機が無い場合は、一定確率で世界的危機として再臨させる。
+   */
+  private triggerSealedRuinRevival(
+    ruin: AncientRuin,
+    nation: Nation,
+    curYear: number,
+    teamName?: string,
+    leaderName?: string
+  ): void {
+    const sealed = ruin.sealedThreat;
+    if (!sealed) return;
+
     ruin.excavated = true;
     ruin.excavatedYear = curYear;
     ruin.excavatedByNationId = nation.id;
@@ -1769,73 +1904,199 @@ export class WorldSimulation {
     ruin.excavationProgress = 100;
     this.excavatedRuinsCount++;
 
-    let relicTitle = '';
-    let bonusSummary = '';
-    let relicDesc = '';
+    // 近隣の生存国（最大3か国）を波及対象として抽出
+    const neighbors = this.nations
+      .filter((n) => n.alive && n.id !== nation.id)
+      .sort((a, b) => {
+        const da = (a.centroidX - ruin.x) ** 2 + (a.centroidY - ruin.y) ** 2;
+        const db = (b.centroidX - ruin.x) ** 2 + (b.centroidY - ruin.y) ** 2;
+        return da - db;
+      })
+      .slice(0, 3);
+    const neighborNames = neighbors.map((n) => n.name);
+    const neighborText = neighborNames.length > 0 ? neighborNames.join('・') : '周辺諸国';
+    const teamIntro = teamName && leaderName ? `${nation.name}の${teamName}（隊長${leaderName}）` : `${nation.name}の発掘調査隊`;
 
-    if (ruin.formerGenre === 'scifi') {
-      relicTitle = pick(
-        ['超古代の軌道演算盤', '失われた光子炉の設計図', '星間航行の量子記録板', '古文明の重力制御コア'],
-        this.rng
-      );
-      nation.techLevel = Math.min(999, nation.techLevel + 24);
-      nation.militaryPower = Math.min(999, nation.militaryPower + 12);
-      nation.cultureLevel = Math.min(999, nation.cultureLevel + 10);
-      bonusSummary = '科学技術+24・軍事力+12・文化+10';
-      relicDesc = `失われた超技術「${relicTitle}」が解読され、${nation.name}の科学技術と軍事力が飛躍的に向上した。`;
-    } else if (ruin.formerGenre === 'fantasy') {
-      relicTitle = pick(
-        ['古代大魔導の禁書', '星霊結晶の祭壇', '竜脈共鳴の秘宝', '封じられた聖樹の魔導書'],
-        this.rng
-      );
-      nation.magicLevel = Math.min(999, nation.magicLevel + 26);
-      nation.cultureLevel = Math.min(999, nation.cultureLevel + 14);
-      nation.stability = Math.min(96, nation.stability + 6);
-      bonusSummary = '魔導・神秘+26・文化+14・安定+6';
-      relicDesc = `神秘の遺物「${relicTitle}」が蘇り、${nation.name}の魔導体系と芸術文化が黄金の輝きを放ち始めた。`;
+    let title = '';
+    let description = '';
+    let bonusSummary = '';
+    let fxLabel = '';
+    let leftText = '';
+    let rightText = '';
+    let reignitedCrisis = false;
+
+    if (sealed.kind === 'cursed_blade') {
+      // 呪われし魔剣の復活：強大な武力と引き換えに国内の安定・政治が急落し隣国と戦乱へ
+      nation.militaryPower = Math.min(999, nation.militaryPower + 22);
+      nation.magicLevel = Math.min(999, nation.magicLevel + 12);
+      nation.stability = Math.max(12, nation.stability - 18);
+      nation.politicsLevel = Math.max(5, nation.politicsLevel - 14);
+      nation.eraStatus = '戦乱';
+      for (const nb of neighbors) {
+        nb.stability = Math.max(12, nb.stability - 9);
+        nb.economyLevel = Math.max(5, nb.economyLevel - 8);
+      }
+      if (neighbors[0] && nation.relations[neighbors[0].id] !== 'war') {
+        nation.relations[neighbors[0].id] = 'war';
+        neighbors[0].relations[nation.id] = 'war';
+        neighbors[0].eraStatus = '戦乱';
+      }
+      bonusSummary = '軍事+22・魔導+12・安定-18・政治-14（周辺国へ戦乱波及）';
+      title = `【封印解除・魔剣復活】${nation.name}が「${ruin.name}」の封印を解き、呪われし魔剣「${sealed.threatName}」が復活！`;
+      description = `${teamIntro}が紀元${sealed.sealedYear}年に封じられた「${ruin.name}」の封印を破った瞬間、呪われし魔剣「${sealed.threatName}」が再び世に放たれた！ 魔剣の怨念は${nation.name}の将兵を狂暴な戦意へ駆り立て、国内の秩序を乱すとともに${neighborText}へ戦乱の火種を広げた。（${bonusSummary}）`;
+      fxLabel = `⚔ 魔剣復活：${sealed.threatName}`;
+      leftText = `「封印を解いた途端、刃から血のような冷気が噴き出した……あれは人の手に余る災いだ。」`;
+      rightText = `「かつて老鍛冶師が命懸けで封じた『${sealed.threatName}』が、ついに再び歴史へ牙を剥いたのだ。」`;
     } else {
-      relicTitle = pick(
-        ['失われた王朝の黄金法典', '古代大図書館の粘土板群', '古帝国の天文観測儀', '伝説王の玉璽と叙事詩'],
-        this.rng
-      );
-      nation.cultureLevel = Math.min(999, nation.cultureLevel + 24);
-      nation.techLevel = Math.min(999, nation.techLevel + 14);
-      nation.militaryPower = Math.min(999, nation.militaryPower + 8);
-      nation.stability = Math.min(96, nation.stability + 8);
-      bonusSummary = '文化+24・科学技術+14・軍事力+8・安定+8';
-      relicDesc = `歴史的至宝「${relicTitle}」の発見により、${nation.name}は古代の知恵と統治術を継承して国力を大きく伸ばした。`;
+      // 魔王・地底勢力・古竜・疫病など過去の災厄の復活
+      nation.stability = Math.max(12, nation.stability - 16);
+      nation.economyLevel = Math.max(5, nation.economyLevel - 14);
+      nation.militaryPower = Math.max(5, nation.militaryPower - 10);
+      nation.eraStatus = '戦乱';
+      for (const nb of neighbors) {
+        nb.stability = Math.max(12, nb.stability - 10);
+        nb.economyLevel = Math.max(5, nb.economyLevel - 10);
+        nb.militaryPower = Math.max(5, nb.militaryPower - 6);
+      }
+
+      // 世界的脅威の封印跡で、現在進行中の危機がなければ45%の確率で世界的危機として再臨
+      if (
+        sealed.canReigniteGlobalCrisis &&
+        !this.activeCrisis &&
+        this.rng() < 0.45 &&
+        sealed.kind !== 'ancient_miasma' &&
+        sealed.kind !== 'forbidden_magic'
+      ) {
+        const started = this.triggerGlobalCrisis(sealed.kind as GlobalThreatKind, curYear);
+        const revived = this.activeCrisis as { threatName: string } | null;
+        if (started && revived) {
+          revived.threatName = `${sealed.threatName}（再臨）`;
+          reignitedCrisis = true;
+        }
+      }
+
+      bonusSummary = reignitedCrisis
+        ? '安定-16・経済-14・軍事-10・世界的危機が再臨！'
+        : '安定-16・経済-14・軍事-10（周辺諸国へ災厄波及）';
+      title = reignitedCrisis
+        ? `【封印崩壊・災厄再臨】${nation.name}が「${ruin.name}」を発掘し、「${sealed.threatName}」が完全復活！`
+        : `【封印崩壊・災厄復活】${nation.name}が「${ruin.name}」の封印を破り、「${sealed.threatName}」の残滓が復活！`;
+      description = `${teamIntro}が紀元${sealed.sealedYear}年に封じられた「${ruin.name}」を開封してしまった結果、かつて大陸を震撼させた「${sealed.threatName}」が再び目覚めた！ 溢れ出した災厄は${nation.name}のみならず${neighborText}の領土と民を激しく襲い、${reignitedCrisis ? 'ついに新たな世界的危機として大陸全土を巻き込み始めた。' : '一帯に深い傷跡と戦慄を残した。'}（${bonusSummary}）`;
+      fxLabel = `☢ 封印崩壊：${sealed.threatName}`;
+      leftText = `「遺跡の奥に眠っていたのは宝ではなかった……かつて封じられた『${sealed.threatName}』そのものだったのだ！」`;
+      rightText = `「紀元${sealed.sealedYear}年の悪夢が蘇った。歴史の警告を忘れた代償はあまりにも大きい。」`;
     }
 
-    ruin.relicTitle = relicTitle;
+    ruin.relicTitle = `${sealed.threatName}（封印復活）`;
     ruin.bonusSummary = bonusSummary;
 
-    const isLegendRuin = ruin.siteKind === 'legend_ruin';
     this.addEvent({
       year: curYear,
-      category: 'academia_culture',
-      title: isLegendRuin
-        ? `【伝承遺跡調査】${nation.name}が「${ruin.name}」から「${relicTitle}」を発見！`
-        : `【遺跡発掘】${nation.name}が${ruin.name}から「${relicTitle}」を発掘！`,
-      description: isLegendRuin
-        ? `${nation.name}の調査隊が、伝説に語られてきた「${ruin.name}」の深部を踏査。${relicDesc}（${bonusSummary}）`
-        : `${nation.name}の調査隊が、紀元${ruin.fallenYear}年に滅亡した${ruin.formerNationName}の遺跡「${ruin.name}」の深部を発掘。${relicDesc}（${bonusSummary}）`,
+      category: reignitedCrisis ? 'global_crisis' : 'folklore_occult',
+      title,
+      description,
+      nationIds: [nation.id, ...neighbors.map((n) => n.id)],
+      nationNames: [nation.name, ...neighborNames],
+      x: ruin.x,
+      y: ruin.y,
+      importance: 3,
+      highlighted: true,
+      highlightReason: '封印遺跡の災厄復活',
+      tags: ['遺跡', '封印解除', '災厄復活', sealed.threatName, nation.name],
+      dualNote: {
+        leftLabel: teamName ? `${teamName}の緊急報告` : `${nation.name}発掘隊の緊急報告`,
+        leftText,
+        rightLabel: '年代記の語り部',
+        rightText,
+      },
+    });
+
+    this.spawnEffect(ruin.x, ruin.y, '#9e2e24', fxLabel, 'crisis', 92);
+    this.onRuinExcavated?.(ruin);
+  }
+
+  private completeRuinExcavation(ruin: AncientRuin, nation: Nation, curYear: number): void {
+    // 過去に悪いものを封印した遺跡の場合は、必ず封印対象の復活イベントを起こす
+    if (ruin.sealedThreat) {
+      this.triggerSealedRuinRevival(ruin, nation, curYear);
+      return;
+    }
+
+    ruin.excavated = true;
+    ruin.excavatedYear = curYear;
+    ruin.excavatedByNationId = nation.id;
+    ruin.excavatedByNationName = nation.name;
+    ruin.excavationProgress = 100;
+    this.excavatedRuinsCount++;
+
+    const discovery = pickExcavationDiscovery(ruin.formerGenre, this.rng);
+    nation.techLevel = Math.max(1, Math.min(999, nation.techLevel + discovery.techDelta));
+    nation.magicLevel = Math.max(1, Math.min(999, nation.magicLevel + discovery.magicDelta));
+    nation.cultureLevel = Math.max(1, Math.min(999, nation.cultureLevel + discovery.cultureDelta));
+    nation.militaryPower = Math.max(5, Math.min(999, nation.militaryPower + discovery.militaryDelta));
+    nation.economyLevel = Math.max(5, Math.min(999, nation.economyLevel + discovery.economyDelta));
+    nation.politicsLevel = Math.max(5, Math.min(999, nation.politicsLevel + discovery.politicsDelta));
+    nation.stability = Math.max(12, Math.min(98, nation.stability + discovery.stabilityDelta));
+
+    const parts: string[] = [];
+    if (discovery.techDelta !== 0) parts.push(`科学${discovery.techDelta > 0 ? '+' : ''}${discovery.techDelta}`);
+    if (discovery.magicDelta !== 0) parts.push(`魔導${discovery.magicDelta > 0 ? '+' : ''}${discovery.magicDelta}`);
+    if (discovery.cultureDelta !== 0) parts.push(`文化${discovery.cultureDelta > 0 ? '+' : ''}${discovery.cultureDelta}`);
+    if (discovery.militaryDelta !== 0) parts.push(`軍事${discovery.militaryDelta > 0 ? '+' : ''}${discovery.militaryDelta}`);
+    if (discovery.economyDelta !== 0) parts.push(`経済${discovery.economyDelta > 0 ? '+' : ''}${discovery.economyDelta}`);
+    if (discovery.politicsDelta !== 0) parts.push(`政治${discovery.politicsDelta > 0 ? '+' : ''}${discovery.politicsDelta}`);
+    if (discovery.stabilityDelta !== 0) parts.push(`安定${discovery.stabilityDelta > 0 ? '+' : ''}${discovery.stabilityDelta}`);
+    const bonusSummary = parts.join('・');
+
+    ruin.relicTitle = discovery.relicTitle;
+    ruin.bonusSummary = bonusSummary;
+
+    const teamName = pick(EXPEDITION_TEAM_PREFIXES, this.rng);
+    const leaderName = pick(EXPEDITION_LEADER_NAMES, this.rng);
+    const isLegendRuin = ruin.siteKind === 'legend_ruin';
+    const isNegative = discovery.polarity === 'negative';
+    const eventCategory: EventCategory =
+      isNegative || discovery.kind === 'ancient_curse'
+        ? 'folklore_occult'
+        : discovery.kind === 'lost_tech'
+          ? 'science_magic'
+          : discovery.kind === 'mythic_relic'
+            ? 'religion_art'
+            : 'academia_culture';
+
+    const descBody = discovery.descTemplate(teamName, leaderName, nation.name, ruin.name);
+    this.addEvent({
+      year: curYear,
+      category: eventCategory,
+      title: isNegative
+        ? `【遺跡異変・${discovery.headlineTag}】${nation.name}が「${ruin.name}」で「${discovery.relicTitle}」に遭遇！`
+        : isLegendRuin
+          ? `【伝承遺跡調査・${discovery.headlineTag}】${nation.name}が「${ruin.name}」から「${discovery.relicTitle}」を発見！`
+          : `【遺跡発掘・${discovery.headlineTag}】${nation.name}が${ruin.name}から「${discovery.relicTitle}」を発掘！`,
+      description: `${descBody}（${bonusSummary}）`,
       nationIds: [nation.id, ruin.formerNationId],
       nationNames: [nation.name, ruin.formerNationName],
       x: ruin.x,
       y: ruin.y,
       importance: 3,
-      tags: ['遺跡', '発掘', '考古学', ruin.formerNationName, nation.name],
+      tags: ['遺跡', '発掘', '考古学', discovery.headlineTag, ruin.formerNationName, nation.name],
       dualNote: {
-        leftLabel: `${nation.name}考古学調査団`,
-        leftText: `「${ruin.name}に眠っていた『${relicTitle}』は、我が国の未来を数百年押し進める大発見だ！」`,
+        leftLabel: `${nation.name}・${teamName}`,
+        leftText: discovery.leftNote(leaderName, discovery.relicTitle),
         rightLabel: '古代史の語り部',
-        rightText: isLegendRuin
-          ? `「ただの伝承と思われていた物語が、ついに確かな遺物として歴史の表舞台へ蘇ったのだ。」`
-          : `「滅びた${ruin.formerNationName}の夢は消えてはいなかった。時を超え、新たな文明の手の中で再び息を吹き返したのだ。」`,
+        rightText: discovery.rightNote(ruin.name),
       },
     });
 
-    this.spawnEffect(ruin.x, ruin.y, '#b5862e', `🏛 遺跡発掘：${relicTitle}`, 'golden', 76);
+    const fxColor = isNegative ? '#9e3a2e' : discovery.polarity === 'mixed' ? '#7d4b8a' : '#b5862e';
+    this.spawnEffect(
+      ruin.x,
+      ruin.y,
+      fxColor,
+      `${isNegative ? '⚠' : '🏛'} ${discovery.headlineTag}：${discovery.relicTitle}`,
+      isNegative ? 'ripple' : 'golden',
+      76
+    );
     this.onRuinExcavated?.(ruin);
   }
 
@@ -2051,35 +2312,31 @@ export class WorldSimulation {
 
     this.expeditionsCount++;
 
-    // Choose one of 4 diverse expedition outcomes (weighted by site genre & randomness)
-    let kind: ExpeditionOutcomeKind;
-    if (forcedKind) {
-      kind = forcedKind;
-    } else {
-      const roll = this.rng();
-      if (site.formerGenre === 'scifi') {
-        kind = roll < 0.42 ? 'lost_tech' : roll < 0.64 ? 'forgotten_lore' : roll < 0.84 ? 'mythic_relic' : 'ancient_curse';
-      } else if (site.formerGenre === 'fantasy') {
-        kind = roll < 0.42 ? 'mythic_relic' : roll < 0.68 ? 'ancient_curse' : roll < 0.86 ? 'forgotten_lore' : 'lost_tech';
-      } else {
-        kind = roll < 0.36 ? 'forgotten_lore' : roll < 0.62 ? 'mythic_relic' : roll < 0.82 ? 'lost_tech' : 'ancient_curse';
-      }
+    // 封印遺跡への遠征が完了した場合は、無関係な遺物ではなく封印対象の復活イベントを起こす
+    if (site.sealedThreat && !forcedKind) {
+      this.triggerSealedRuinRevival(site, nation, curYear, exp.teamName, exp.leaderName);
+      return;
     }
 
-    const template = pick(EXPEDITION_OUTCOMES[kind], this.rng);
+    const template = pickExcavationDiscovery(site.formerGenre, this.rng, forcedKind);
+    const kind = template.kind;
 
-    // Apply nation stat bonuses / curse effects
+    // 発見結果のパラメータ変動を適用（プラス・諸刃・純マイナス対応）
     nation.techLevel = Math.max(1, Math.min(999, nation.techLevel + template.techDelta));
     nation.magicLevel = Math.max(1, Math.min(999, nation.magicLevel + template.magicDelta));
     nation.cultureLevel = Math.max(1, Math.min(999, nation.cultureLevel + template.cultureDelta));
     nation.militaryPower = Math.max(5, Math.min(999, nation.militaryPower + template.militaryDelta));
-    nation.stability = Math.max(15, Math.min(98, nation.stability + template.stabilityDelta));
+    nation.economyLevel = Math.max(5, Math.min(999, nation.economyLevel + template.economyDelta));
+    nation.politicsLevel = Math.max(5, Math.min(999, nation.politicsLevel + template.politicsDelta));
+    nation.stability = Math.max(12, Math.min(98, nation.stability + template.stabilityDelta));
 
     const parts: string[] = [];
     if (template.techDelta !== 0) parts.push(`科学${template.techDelta > 0 ? '+' : ''}${template.techDelta}`);
     if (template.magicDelta !== 0) parts.push(`魔導${template.magicDelta > 0 ? '+' : ''}${template.magicDelta}`);
     if (template.cultureDelta !== 0) parts.push(`文化${template.cultureDelta > 0 ? '+' : ''}${template.cultureDelta}`);
     if (template.militaryDelta !== 0) parts.push(`軍事${template.militaryDelta > 0 ? '+' : ''}${template.militaryDelta}`);
+    if (template.economyDelta !== 0) parts.push(`経済${template.economyDelta > 0 ? '+' : ''}${template.economyDelta}`);
+    if (template.politicsDelta !== 0) parts.push(`政治${template.politicsDelta > 0 ? '+' : ''}${template.politicsDelta}`);
     if (template.stabilityDelta !== 0) parts.push(`安定${template.stabilityDelta > 0 ? '+' : ''}${template.stabilityDelta}`);
     const bonusSummary = parts.join('・');
 
@@ -2959,107 +3216,99 @@ export class WorldSimulation {
       if (this.rng() < 0.5) {
         const newRel = generateReligion(this.rng);
         nation.religion = newRel;
-        nation.cultureLevel += 14;
+        nation.cultureLevel = Math.min(999, nation.cultureLevel + 10);
+        const tpl = this.eventBag.pick('religion_spread', RELIGION_SPREAD_TEMPLATES, this.rng);
+        const vars = { n: nation.name, rel: newRel };
+        applyEventStatDelta(nation, tpl.deltaA);
         this.addEvent({
           year: curYear,
           category: 'religion_art',
-          title: `「${newRel}」が${nation.name}から大陸へ拡大`,
-          description: `${nation.name}の聖都で説かれた「${newRel}」が民衆の心を掴み、巡礼者たちの手によって周辺諸国へと広がり始めた。`,
+          title: renderEventTemplate(tpl.title, vars),
+          description: renderEventTemplate(tpl.desc, vars),
           nationIds: [nation.id],
           nationNames: [nation.name],
           x: nation.centroidX,
           y: nation.centroidY,
           importance: 2,
-          tags: ['宗教', newRel],
+          tags: ['宗教', tpl.tag, newRel],
         });
       } else {
         const newArt = generateArtStyle(this.rng);
         nation.artStyle = newArt;
-        nation.cultureLevel += 16;
+        nation.cultureLevel = Math.min(999, nation.cultureLevel + 10);
+        const tpl = this.eventBag.pick('art_renaissance', ART_RENAISSANCE_TEMPLATES, this.rng);
+        const vars = { n: nation.name, art: newArt };
+        applyEventStatDelta(nation, tpl.deltaA);
         this.addEvent({
           year: curYear,
           category: 'religion_art',
-          title: `芸術ルネサンス：${newArt}の開花`,
-          description: `${nation.name}の宮廷と街角で「${newArt}」が大流行。壮麗な建築と詩歌がこの時代を鮮やかに彩った。`,
+          title: renderEventTemplate(tpl.title, vars),
+          description: renderEventTemplate(tpl.desc, vars),
           nationIds: [nation.id],
           nationNames: [nation.name],
           x: nation.centroidX,
           y: nation.centroidY,
           importance: 2,
-          tags: ['芸術', newArt],
+          tags: ['芸術', tpl.tag, newArt],
         });
-        this.spawnEffect(nation.centroidX, nation.centroidY, '#8a528a', `芸術開花`, 'golden', 52);
+        this.spawnEffect(nation.centroidX, nation.centroidY, '#8a528a', tpl.effectLabel ?? '芸術開花', 'golden', 52);
       }
     } else if (roll < 0.96) {
       // Biological Evolution! (生物の進化)
-      const evolutions = [
-        { t: '光彩を放つ大河魚の進化', d: `${nation.name}領内の大河にて、夜間に淡く発光し歌うように共鳴する新種魚類が進化。漁業と芸術の象徴となった。` },
-        { t: '翼を持つ高原獣の誕生', d: `急峻な山岳と気候変動に適応し、${nation.name}近郊の獣が滑空翼を獲得。やがて空飛ぶ伝令獣として飼い慣らされた。` },
-        { t: '共生発光樹林の出現', d: `${nation.name}の森で土壌の魔力と結びついた発光樹林が自然進化し、夜も昼のように明るい幻想的な森が誕生した。` },
-        { t: '知的サンゴ礁群落の発見', d: `${nation.name}沿岸の浅瀬で複雑な信号を発する知性サンゴが進化を遂げ、学者たちは対話を試みている。` },
-        { t: '金属殻を持つ鉱山甲虫の出現', d: `${nation.name}の鉱脈地帯で希少金属を体表に結晶化させる新種甲虫が進化。生体採鉱の研究が始まった。` },
-        { t: '雲を呼ぶ巨葉植物の繁殖', d: `${nation.name}の乾燥帯で朝霧を大量に蓄える巨葉植物が自然適応し、新たなオアシス生態系を築いた。` },
-      ];
-      const ev = pick(evolutions, this.rng);
-      nation.techLevel += 8;
-      nation.magicLevel += 8;
+      const tpl = this.eventBag.pick('evolution', EVOLUTION_TEMPLATES, this.rng);
+      const vars = { n: nation.name };
+      nation.techLevel = Math.min(999, nation.techLevel + 4);
+      nation.magicLevel = Math.min(999, nation.magicLevel + 4);
+      applyEventStatDelta(nation, tpl.deltaA);
       this.addEvent({
         year: curYear,
         category: 'evolution',
-        title: `生物進化：${ev.t}`,
-        description: ev.d,
+        title: renderEventTemplate(tpl.title, vars),
+        description: renderEventTemplate(tpl.desc, vars),
         nationIds: [nation.id],
         nationNames: [nation.name],
         x: nation.centroidX,
         y: nation.centroidY,
         importance: 2,
-        tags: ['生物進化', '生態系'],
+        tags: ['生物進化', '生態系', tpl.tag],
       });
-      this.spawnEffect(nation.centroidX, nation.centroidY, '#3e7a48', `生物進化`, 'ripple', 52);
+      this.spawnEffect(nation.centroidX, nation.centroidY, '#3e7a48', tpl.effectLabel ?? '生物進化', 'ripple', 52);
     } else {
       // Tragedy & Comedy! (悲劇・喜劇)
       if (this.rng() < 0.5) {
-        const tragedies = [
-          { t: '引き裂かれた両国の恋', d: `${nation.name}と${rival ? rival.name : '隣国'}の若き貴族同士の禁断の恋が悲劇的な結末を迎え、後に不朽の悲劇戯曲として語り継がれた。` },
-          { t: '大図書館の失火事件', d: `${nation.name}の首都で古代写本を収めた書庫が火災に見舞われ、数百年分の貴重な記録が灰燼に帰した。` },
-          { t: '黄金艦隊の霧海遭難', d: `新航路を目指した${nation.name}の誇り「黄金艦隊」が濃霧の海域で消息を絶ち、国中が深い悲しみに包まれた。` },
-          { t: '名門劇場の崩落惨事', d: `大盛況だった${nation.name}の王立劇場が公演中に崩落。建築安全基準の抜本的見直しへと繋がった。` },
-        ];
-        const tr = pick(tragedies, this.rng);
-        nation.stability = Math.max(20, nation.stability - 7);
+        const tpl = this.eventBag.pick('tragedy', TRAGEDY_TEMPLATES, this.rng);
+        const vars = { n: nation.name, b: rival ? rival.name : '隣国' };
+        nation.stability = Math.max(20, nation.stability - 4);
+        applyEventStatDelta(nation, tpl.deltaA);
         this.addEvent({
           year: curYear,
           category: 'tragedy_comedy',
-          title: `悲劇：${tr.t}`,
-          description: tr.d,
+          title: renderEventTemplate(tpl.title, vars),
+          description: renderEventTemplate(tpl.desc, vars),
           nationIds: rival ? [nation.id, rival.id] : [nation.id],
           nationNames: rival ? [nation.name, rival.name] : [nation.name],
           x: nation.centroidX,
           y: nation.centroidY,
           importance: 2,
-          tags: ['悲劇'],
+          tags: ['悲劇', tpl.tag],
         });
       } else {
-        const comedies = [
-          { t: '伝説の「チーズ関税騒動」', d: `${nation.name}の議会が名産チーズの穴の大きさを巡って三ヶ月も大論争を繰り広げ、隣国の風刺劇の格好のネタとなった。` },
-          { t: '猫が玉座を一日占拠', d: `${nation.name}の戴冠式で迷い込んだ白猫が玉座で熟睡。縁起が良いと民衆が喝采し、「猫陛下の祝日」が制定された。` },
-          { t: '史上最速の勘違い休戦', d: `祝祭の打ち上げ花火を新兵器と誤認した軍使が慌てて和睦を申し出た結果、${nation.name}周辺に思わぬ十年間の平和が訪れた。` },
-          { t: '公文書「誤字」から始まった大祝日', d: `布告文の「徴税日」が「祝祭日」と誤植されたまま印刷配布され、${nation.name}全土が勝手に三日間も踊り明かした。` },
-        ];
-        const co = pick(comedies, this.rng);
-        nation.stability = Math.min(95, nation.stability + 6);
-        nation.cultureLevel += 6;
+        const tpl = this.eventBag.pick('comedy', COMEDY_TEMPLATES, this.rng);
+        const vars = { n: nation.name };
+        nation.stability = Math.min(95, nation.stability + 3);
+        nation.cultureLevel = Math.min(999, nation.cultureLevel + 3);
+        applyEventStatDelta(nation, tpl.deltaA);
         this.addEvent({
           year: curYear,
           category: 'tragedy_comedy',
-          title: `喜劇：${co.t}`,
-          description: co.d,
+          title: renderEventTemplate(tpl.title, vars),
+          description: renderEventTemplate(tpl.desc, vars),
           nationIds: [nation.id],
           nationNames: [nation.name],
           x: nation.centroidX,
           y: nation.centroidY,
           importance: 1,
-          tags: ['喜劇', '風刺'],
+          tags: ['喜劇', '風刺', tpl.tag],
         });
       }
     }
@@ -3352,17 +3601,21 @@ export class WorldSimulation {
       rebel.politicsLevel = Math.max(rebel.politicsLevel, Math.round(parent.politicsLevel * 0.75));
 
       if (options?.emitEvent !== false) {
+        const tpl = this.eventBag.pick('secession', SECESSION_TEMPLATES, this.rng);
+        const vars = { parent: parent.name, rebel: rebel.name };
+        applyEventStatDelta(rebel, tpl.deltaA);
+        applyEventStatDelta(parent, tpl.deltaB);
         this.addEvent({
           year: curYear,
           category: 'revolution_decline',
-          title: `【独立・分裂】${parent.name}から${rebel.name}が分離独立！`,
-          description: `${parent.name}の辺境地域で自治を求める運動が頂点に達し、新国家「${rebel.name}」が独立を宣言した。`,
+          title: renderEventTemplate(tpl.title, vars),
+          description: renderEventTemplate(tpl.desc, vars),
           nationIds: [rebel.id, parent.id],
           nationNames: [rebel.name, parent.name],
           x: bestGx * cellSize,
           y: bestGy * cellSize,
           importance: 3,
-          tags: ['独立', '国家分裂', '分裂', '反乱', rebel.name, parent.name],
+          tags: ['独立', '国家分裂', '分裂', '反乱', tpl.tag, rebel.name, parent.name],
           dualNote: {
             leftLabel: `${rebel.name}独立政府の宣言`,
             leftText: `「長き中央の支配を脱し、今日この地は自由なる主権国家${rebel.name}として歩み始める！」`,
@@ -3725,11 +3978,13 @@ export class WorldSimulation {
     this.territoryDirty = true;
 
     const succNames = successors.map((s) => s.name);
+    const collapseTpl = this.eventBag.pick('nation_collapse', NATION_COLLAPSE_TEMPLATES, this.rng);
+    const collapseVars = { old: oldName, succ: succNames.join('・'), count: successors.length };
     this.addEvent({
       year: curYear,
       category: 'revolution_decline',
-      title: `【国家崩壊・分裂】${oldName}が崩壊し、${succNames.join('・')}の${successors.length}か国へ分裂！`,
-      description: `長年の衰退と統治不全の末、かつての${oldName}は中央権力を完全に喪失して瓦解した。旧領には${succNames.join('・')}の${successors.length}つの後継国家が乱立し、正統な継承者の座を巡る群雄割拠の時代へ突入した。`,
+      title: renderEventTemplate(collapseTpl.title, collapseVars),
+      description: renderEventTemplate(collapseTpl.desc, collapseVars),
       nationIds: [...successors.map((s) => s.id), nation.id],
       nationNames: [...succNames, oldName],
       x: oldCentroidX,
@@ -3737,7 +3992,7 @@ export class WorldSimulation {
       importance: 3,
       highlighted: true,
       highlightReason: '国家崩壊による分裂',
-      tags: ['国家崩壊', '分裂', '後継国家', '群雄割拠', oldName, ...succNames],
+      tags: ['国家崩壊', '分裂', '後継国家', '群雄割拠', collapseTpl.tag, oldName, ...succNames],
       dualNote: {
         leftLabel: `${succNames[0]}建国派の宣言`,
         leftText: `「腐敗した旧${oldName}の時代は終わった！ 我らこそが正統なる後継国家として新秩序を築く！」`,
@@ -3745,7 +4000,7 @@ export class WorldSimulation {
         rightText: `「${succNames[0]}の僭称を認めぬ！ 旧都の栄光を継ぐ資格があるのは我が国だけだ！」`,
       },
     });
-    this.spawnEffect(oldCentroidX, oldCentroidY, '#9e3a2e', `⚡ ${oldName} 崩壊・分裂！`, 'battle', 110);
+    this.spawnEffect(oldCentroidX, oldCentroidY, '#9e3a2e', `⚡ ${oldName} ${collapseTpl.effectLabel ?? '崩壊・分裂'}！`, 'battle', 110);
     for (const s of successors) {
       this.spawnEffect(s.centroidX, s.centroidY, s.color, `⚑ ${s.name} 樹立`, 'ripple', 68);
     }
@@ -3793,11 +4048,14 @@ export class WorldSimulation {
       const ok = this.mergeNations(primary, absorbed, curYear, { forceRename: true });
       if (!ok) return false;
 
+      const unionTpl = this.eventBag.pick('nation_union', NATION_UNION_TEMPLATES, this.rng);
+      const unionVars = { a: oldPrimaryName, b: absorbedName, union: primary.name };
+      applyEventStatDelta(primary, unionTpl.deltaA);
       this.addEvent({
         year: curYear,
         category: 'diplomacy',
-        title: `【国家統合・改称】${oldPrimaryName}と${absorbedName}が統合し「${primary.name}」が誕生！`,
-        description: `長年の同盟と交渉、あるいは覇権の帰結として、${oldPrimaryName}と${absorbedName}が一つの国へと統合された。新たな統一国家は「${primary.name}」を名乗り、旧両国の歴史と文化を受け継ぐ超大国として新たな時代を歩み始める。`,
+        title: renderEventTemplate(unionTpl.title, unionVars),
+        description: renderEventTemplate(unionTpl.desc, unionVars),
         nationIds: [primary.id, absorbed.id],
         nationNames: [primary.name, absorbedName],
         x: midX,
@@ -3805,7 +4063,7 @@ export class WorldSimulation {
         importance: 3,
         highlighted: true,
         highlightReason: '国家統合・新国号樹立',
-        tags: ['国家統合', '国号変更', '改称', primary.name, oldPrimaryName, absorbedName],
+        tags: ['国家統合', '国号変更', '改称', unionTpl.tag, primary.name, oldPrimaryName, absorbedName],
         dualNote: {
           leftLabel: `${primary.name}統一議会の宣言`,
           leftText: `「旧${oldPrimaryName}と旧${absorbedName}の垣根は今日消え去った！ 一つの旗の下に永遠の繁栄を築こう！」`,
@@ -3813,7 +4071,7 @@ export class WorldSimulation {
           rightText: `「二大国が統合して『${primary.name}』となったか……大陸の勢力図が一変してしまった。」`,
         },
       });
-      this.spawnEffect(midX, midY, primary.color, `✦ ${primary.name} 統合誕生！`, 'golden', 105);
+      this.spawnEffect(midX, midY, primary.color, `✦ ${primary.name} ${unionTpl.effectLabel ?? '統合誕生'}！`, 'golden', 105);
       return true;
     }
 
@@ -3838,11 +4096,14 @@ export class WorldSimulation {
         quiet: true,
       });
 
+      const revTpl = this.eventBag.pick('civil_revolution', CIVIL_REVOLUTION_TEMPLATES, this.rng);
+      const revVars = { old: oldName, new: newName };
+      applyEventStatDelta(nation, revTpl.deltaA);
       this.addEvent({
         year: curYear,
         category: 'revolution_decline',
-        title: `【革命・国号改称】${oldName}で市民革命が成就、新体制「${newName}」へ改称！`,
-        description: `旧体制への不満が頂点に達した${oldName}にて大規模な革命が勃発。王宮を制圧した改革派は新憲法を公布し、歴史ある国号を「${newName}」へと改めて新政権の樹立を宣言した。（政治 +16、文化 +14、科学 +8、経済 -6）`,
+        title: renderEventTemplate(revTpl.title, revVars),
+        description: renderEventTemplate(revTpl.desc, revVars),
         nationIds: [nation.id],
         nationNames: [newName],
         personId: hero.id,
@@ -3852,7 +4113,7 @@ export class WorldSimulation {
         importance: 3,
         highlighted: true,
         highlightReason: '革命による国号変更',
-        tags: ['革命', '国号変更', '改称', '体制転換', newName, oldName],
+        tags: ['革命', '国号変更', '改称', '体制転換', revTpl.tag, newName, oldName],
         dualNote: {
           leftLabel: `${newName}革命評議会`,
           leftText: `「旧${oldName}の特権と圧政は終わった！ 今日よりこの国は『${newName}』として民の手に還る！」`,
@@ -3860,7 +4121,7 @@ export class WorldSimulation {
           rightText: `「百年続いた${oldName}の伝統を一夜で壊す暴挙だ！ いずれ秩序は取り戻されねばならぬ。」`,
         },
       });
-      this.spawnEffect(nation.centroidX, nation.centroidY, '#b5862e', `⚑ 革命・${newName}誕生！`, 'golden', 95);
+      this.spawnEffect(nation.centroidX, nation.centroidY, '#b5862e', `⚑ ${revTpl.effectLabel ?? '革命'}・${newName}誕生！`, 'golden', 95);
       return true;
     }
 
@@ -3881,11 +4142,14 @@ export class WorldSimulation {
       quiet: true,
     });
 
+    const coupTpl = this.eventBag.pick('military_coup', MILITARY_COUP_TEMPLATES, this.rng);
+    const coupVars = { old: oldName, new: newName };
+    applyEventStatDelta(nation, coupTpl.deltaA);
     this.addEvent({
       year: curYear,
       category: 'revolution_decline',
-      title: `【クーデター・改称】${oldName}で軍事政変！強権体制「${newName}」へ国号変更`,
-      description: `夜陰に乗じて首都中枢を掌握した軍部と実力者たちが${oldName}の旧政権を打倒。非常事態を宣言した新執政部は国号を「${newName}」へと改め、強大な軍備と中央集権を推し進め始めた。（軍事 +18、政治 -14、経済 -8、文化 -8）`,
+      title: renderEventTemplate(coupTpl.title, coupVars),
+      description: renderEventTemplate(coupTpl.desc, coupVars),
       nationIds: [nation.id],
       nationNames: [newName],
       personId: general.id,
@@ -3895,7 +4159,7 @@ export class WorldSimulation {
       importance: 3,
       highlighted: true,
       highlightReason: 'クーデターによる国号変更',
-      tags: ['クーデター', '政変', '国号変更', '改称', newName, oldName],
+      tags: ['クーデター', '政変', '国号変更', '改称', coupTpl.tag, newName, oldName],
       dualNote: {
         leftLabel: `${newName}新執政部の布告`,
         leftText: `「無能な旧${oldName}の指導部では国を守れぬ。これより『${newName}』として鉄の秩序を敷く！」`,
@@ -3903,7 +4167,7 @@ export class WorldSimulation {
         rightText: `「剣で奪った玉座に正当性はない。民の自由と旧${oldName}の法を奪った罪は重いぞ！」`,
       },
     });
-    this.spawnEffect(nation.centroidX, nation.centroidY, '#a63429', `⚔ 政変・${newName}成立！`, 'battle', 95);
+    this.spawnEffect(nation.centroidX, nation.centroidY, '#a63429', `⚔ ${coupTpl.effectLabel ?? '政変'}・${newName}成立！`, 'battle', 95);
     return true;
   }
 
@@ -4690,6 +4954,13 @@ export class WorldSimulation {
       bonusSummary: null,
       excavationProgress: 0,
       color: crisis.color,
+      sealedThreat: {
+        kind: crisis.kind,
+        threatName: crisis.threatName,
+        sealedYear: curYear,
+        originSummary: `かつて大陸を荒廃させた「${crisis.threatName}」の爪痕と残滓が封じられた跡地`,
+        canReigniteGlobalCrisis: true,
+      },
     });
 
     const aftermathParts: string[] = [];
@@ -5217,6 +5488,13 @@ export class WorldSimulation {
         bonusSummary: null,
         excavationProgress: 0,
         color: crisis.color,
+        sealedThreat: {
+          kind: crisis.kind,
+          threatName: crisis.threatName,
+          sealedYear: curYear,
+          originSummary: `かつて諸国を支配した「${crisis.threatName}」の残滓が封じられた跡地`,
+          canReigniteGlobalCrisis: true,
+        },
       });
     }
 
@@ -5321,6 +5599,13 @@ export class WorldSimulation {
       bonusSummary: null,
       excavationProgress: 0,
       color: crisis.color,
+      sealedThreat: {
+        kind: crisis.kind,
+        threatName: crisis.threatName,
+        sealedYear: curYear,
+        originSummary: `連合軍が命懸けで討伐・封印した「${crisis.threatName}」の封印跡`,
+        canReigniteGlobalCrisis: true,
+      },
     });
     if (this.ruins.length > 44) {
       const oldIdx = this.ruins.findIndex((r) => r.excavated);
@@ -7903,6 +8188,14 @@ export class WorldSimulation {
         legendOriginStory: built.siteOriginStory,
         legendQuote: built.siteQuote,
         legendTag: built.legendTag,
+        ...(built.sealedThreat
+          ? {
+              sealedThreat: {
+                ...built.sealedThreat,
+                sealedYear: curYear,
+              },
+            }
+          : {}),
       };
       this.ruins.push(spawnedSite);
     }

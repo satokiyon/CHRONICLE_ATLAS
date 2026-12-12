@@ -1,5 +1,5 @@
 import { pick } from './civData';
-import type { BiomeType, Nation, RuinSiteKind } from './types';
+import type { BiomeType, Nation, RuinSiteKind, SealedRuinThreat } from './types';
 
 export interface LegendBuildContext {
   nation: Nation;
@@ -46,6 +46,8 @@ export interface GeneratedLegendEvent {
     economy?: number;
     politics?: number;
   };
+  /** 封印系伝承遺跡の場合、発掘時に復活する封印対象 */
+  sealedThreat?: Omit<SealedRuinThreat, 'sealedYear'>;
 }
 
 export interface LegendEventTemplate {
@@ -214,6 +216,12 @@ export const LEGEND_EVENT_TEMPLATES: LegendEventTemplate[] = [
         },
         effect: { color: '#9e3a2e', label: '魔剣封印の石塚', kind: 'star', radius: 64 },
         statBoost: { military: 10, magic: 8, culture: 6 },
+        sealedThreat: {
+          kind: 'cursed_blade',
+          threatName: bladeName,
+          originSummary: `かつて${ctx.nation.name}の老鍛冶師と賢者たちが破滅を恐れて石塚へ封じた呪われし魔剣`,
+          canReigniteGlobalCrisis: false,
+        },
       };
     },
   },
