@@ -768,7 +768,18 @@
     ["\u661F\u6D77\u9CF4\u308A", "\u30BB\u30A4\u30AB\u30A4\u30CA\u30EA", 4, "COMMON_NOUN", 8],
     // --- アプリタイトル・固有表現 ---
     ["\u67B6\u7A7A\u4E16\u754C\u6B74\u7A0B", "\u30AB\u30AF\u30A6\u30BB\u30AB\u30A4\u30EC\u30AD\u30C6\u30A4", 6, "PROPER_NOUN", 9],
-    ["\u6B74\u7A0B", "\u30EC\u30AD\u30C6\u30A4", 0, "COMMON_NOUN", 8]
+    ["\u6B74\u7A0B", "\u30EC\u30AD\u30C6\u30A4", 0, "COMMON_NOUN", 8],
+    // --- 追加難読語（聖具・鉱物・生物・工芸・数詞） ---
+    ["\u8056\u8863", "\u30BB\u30A4\u30A4", 1, "COMMON_NOUN", 8],
+    ["\u7D05\u7389", "\u30B3\u30A6\u30AE\u30E7\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u4E03\u8272", "\u30CA\u30CA\u30A4\u30ED", 2, "COMMON_NOUN", 8],
+    ["\u9AA8\u91DD", "\u30B3\u30C3\u30B7\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u9AD8\u5C71", "\u30B3\u30A6\u30B6\u30F3", 1, "COMMON_NOUN", 8],
+    ["\u7FFC\u7363", "\u30E8\u30AF\u30B8\u30E5\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u8056\u6A39", "\u30BB\u30A4\u30B8\u30E5", 1, "COMMON_NOUN", 8],
+    ["\u6B6F\u8ECA", "\u30CF\u30B0\u30EB\u30DE", 2, "COMMON_NOUN", 8],
+    ["\u8056\u7891", "\u30BB\u30A4\u30D2", 1, "COMMON_NOUN", 8],
+    ["\u4E09\u884C", "\u30B5\u30F3\u30AE\u30E7\u30A6", 1, "COMMON_NOUN", 8]
   ];
   var seenSurfaces = /* @__PURE__ */ new Set();
   var AIVIS_USER_DICT_ENTRIES = RAW_AIVIS_USER_DICT.filter(

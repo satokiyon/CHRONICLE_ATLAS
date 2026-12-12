@@ -4254,5 +4254,68 @@
     "accent_type": 0,
     "word_type": "COMMON_NOUN",
     "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000261": {
+    "surface": "聖衣",
+    "pronunciation": "セイイ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000262": {
+    "surface": "七色",
+    "pronunciation": "ナナイロ",
+    "accent_type": 2,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000263": {
+    "surface": "骨針",
+    "pronunciation": "コッシン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000264": {
+    "surface": "高山",
+    "pronunciation": "コウザン",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000265": {
+    "surface": "翼獣",
+    "pronunciation": "ヨクジュウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000266": {
+    "surface": "聖樹",
+    "pronunciation": "セイジュ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000267": {
+    "surface": "歯車",
+    "pronunciation": "ハグルマ",
+    "accent_type": 2,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000268": {
+    "surface": "聖碑",
+    "pronunciation": "セイヒ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000269": {
+    "surface": "三行",
+    "pronunciation": "サンギョウ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
   }
 }
