@@ -1,0 +1,6171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="pillowfort:mobile-ready">
+  <title>クロニクルアトラス — 五千年の世界史観測</title>
+  <style>
+    @font-face {
+      font-family: 'Spectral';
+      src: url('assets/fonts/Spectral-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Spectral';
+      src: url('assets/fonts/Spectral-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --parchment-bg: rgba(246, 236, 214, 0.94);
+      --parchment-solid: #f4e8cd;
+      --parchment-deep: #e8d6b3;
+      --ink-dark: #2c1e12;
+      --ink-mid: #5a432c;
+      --ink-light: #7c6246;
+      --gold-accent: #b5862e;
+      --gold-bright: #d4a64a;
+      --crimson: #9e322a;
+      --emerald: #2f6e52;
+      --sapphire: #2d5a7b;
+      --border-ink: rgba(74, 52, 30, 0.38);
+      --shadow-atlas: 0 4px 18px rgba(34, 22, 10, 0.28);
+      --font-serif: 'Spectral', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'MS PMincho', Georgia, serif;
+      --font-sans: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Meiryo', sans-serif;
+      --ui-font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #d8c6a2;
+      color: var(--ink-dark);
+      font-family: var(--font-serif);
+      user-select: none;
+    }
+
+    #map-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #map-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* HUD Overlay Container */
+    #hud-root {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .hud-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-bottom-row {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    /* Parchment Panel Base */
+    .atlas-panel {
+      pointer-events: auto;
+      background: linear-gradient(180deg, rgba(249, 241, 222, 0.95) 0%, rgba(238, 224, 194, 0.94) 100%);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: var(--shadow-atlas), inset 0 0 0 1px rgba(255, 250, 238, 0.65);
+      border-radius: 5px;
+      color: var(--ink-dark);
+    }
+
+    /* Top-Left Time & Era Plaque */
+    .time-panel {
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 240px;
+      max-width: 345px;
+    }
+
+    .year-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .year-display {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    .era-tag {
+      font-size: 12px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--ink-mid);
+      background: rgba(181, 134, 46, 0.16);
+      border: 1px solid rgba(181, 134, 46, 0.35);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(74, 52, 30, 0.16);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-accent), var(--crimson));
+      transition: width 0.2s linear;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .speed-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .speed-group .atlas-btn {
+      padding: 4px 7px;
+      font-size: 11.5px;
+    }
+
+    .atlas-btn.full-narration-btn.active {
+      background: linear-gradient(180deg, #8b5c22 0%, #5e3b12 100%);
+      color: #fffaf0;
+      border-color: #3d2408;
+      box-shadow: 0 0 0 1px rgba(212, 166, 74, 0.45);
+    }
+
+    .atlas-btn.auto-focus-btn.active {
+      background: linear-gradient(180deg, #2f6e52 0%, #1f4d39 100%);
+      color: #fffaf0;
+      border-color: #163829;
+      box-shadow: 0 0 0 1px rgba(212, 166, 74, 0.5);
+    }
+
+    .narration-wait-badge {
+      color: #8a5614;
+      font-weight: 700;
+    }
+
+    .map-tooltip {
+      position: fixed;
+      z-index: 25;
+      pointer-events: none;
+      display: none;
+      max-width: 260px;
+      padding: 7px 10px;
+      background: linear-gradient(180deg, rgba(252, 246, 232, 0.97) 0%, rgba(240, 228, 200, 0.96) 100%);
+      border: 1.5px solid #6b4e2e;
+      border-radius: 5px;
+      box-shadow: 0 6px 20px rgba(24, 14, 6, 0.3);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-dark);
+    }
+
+    .map-tooltip-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: #4a3117;
+      margin-bottom: 2px;
+    }
+
+    .map-tooltip-meta {
+      font-size: 11px;
+      color: var(--ink-mid);
+    }
+
+    .atlas-btn {
+      pointer-events: auto;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      background: linear-gradient(180deg, #faf3e3 0%, #e9d9b7 100%);
+      border: 1px solid rgba(74, 52, 30, 0.42);
+      border-radius: 4px;
+      padding: 5px 9px;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .atlas-btn:hover {
+      background: linear-gradient(180deg, #fffaf0 0%, #f1e3c4 100%);
+      border-color: var(--gold-accent);
+    }
+
+    .atlas-btn:active {
+      transform: translateY(1px);
+    }
+
+    .atlas-btn.active {
+      background: linear-gradient(180deg, #6e4e2e 0%, #4b331c 100%);
+      color: #fdf6e6;
+      border-color: #362211;
+    }
+
+    .atlas-btn.primary {
+      background: linear-gradient(180deg, #9d6f24 0%, #785116 100%);
+      color: #fff9eb;
+      border-color: #5a3b0d;
+      font-size: 15px;
+      padding: 10px 24px;
+      letter-spacing: 0.06em;
+      box-shadow: 0 3px 10px rgba(58, 36, 12, 0.32);
+    }
+
+    .atlas-btn.primary:hover {
+      background: linear-gradient(180deg, #b3802c 0%, #8c5f1b 100%);
+    }
+
+    .world-mini-stats {
+      font-size: 11px;
+      font-family: var(--font-sans);
+      color: var(--ink-mid);
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Top-Right Action Bar */
+    .action-bar {
+      padding: 6px 8px;
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .narration-control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hud-voice-select {
+      pointer-events: auto;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      background: linear-gradient(180deg, #faf3e3 0%, #e9d9b7 100%);
+      border: 1px solid rgba(74, 52, 30, 0.42);
+      border-radius: 4px;
+      padding: 4px 6px;
+      cursor: pointer;
+      outline: none;
+      line-height: 1.2;
+      max-width: 148px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .hud-voice-select:hover,
+    .hud-voice-select:focus {
+      background: linear-gradient(180deg, #fffaf0 0%, #f1e3c4 100%);
+      border-color: var(--gold-accent);
+    }
+
+    .bgm-vol-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      background: rgba(255, 250, 238, 0.72);
+      border: 1px solid rgba(74, 52, 30, 0.3);
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--ink-mid);
+    }
+
+    .bgm-vol-slider {
+      width: 58px;
+      accent-color: var(--gold-accent);
+      cursor: pointer;
+    }
+
+    /* Active Global Crisis Alert Banner (top-center below top controller HUD) */
+    .crisis-banner {
+      display: none;
+      position: relative;
+      align-self: center;
+      margin-top: 8px;
+      flex-shrink: 0;
+      z-index: 12;
+      pointer-events: auto;
+      padding: 6px 12px;
+      width: min(470px, calc(100vw - 28px));
+      background: linear-gradient(180deg, rgba(252, 240, 234, 0.96) 0%, rgba(242, 222, 212, 0.95) 100%);
+      border: 2px solid #7a2255;
+      box-shadow: 0 6px 22px rgba(74, 18, 46, 0.34), inset 0 0 0 1px rgba(255, 248, 240, 0.7);
+      border-radius: 5px;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .crisis-banner.visible {
+      display: flex;
+    }
+
+    .crisis-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #6b1b47;
+    }
+
+    .crisis-banner-sub {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--ink-mid);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .crisis-progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(74, 52, 30, 0.18);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .crisis-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7a2255, #2f7c78);
+      transition: width 0.25s linear;
+    }
+
+    .archive-dual-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .archive-dual-cell {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      line-height: 1.4;
+      padding: 4px 7px;
+      border-radius: 3px;
+      background: rgba(246, 236, 214, 0.72);
+      border-left: 2.5px solid var(--emerald);
+      color: var(--ink-dark);
+    }
+
+    .archive-dual-cell.right {
+      background: rgba(247, 232, 224, 0.72);
+      border-left-color: var(--crimson);
+    }
+
+    /* Bottom-Left Live Event Ticker */
+    .ticker-panel {
+      width: 340px;
+      max-width: calc(100vw - 28px);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ticker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      color: var(--ink-mid);
+      border-bottom: 1px solid rgba(74, 52, 30, 0.2);
+      padding-bottom: 4px;
+    }
+
+    .ticker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 162px;
+      overflow-y: auto;
+    }
+
+    .ticker-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 5px 7px;
+      border-radius: 3px;
+      background: rgba(255, 250, 238, 0.65);
+      border-left: 3px solid var(--gold-accent);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .ticker-item:hover {
+      background: rgba(255, 252, 245, 0.96);
+    }
+
+    .ticker-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-family: var(--font-sans);
+      color: var(--ink-light);
+    }
+
+    .ticker-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.3;
+    }
+
+    .cat-badge {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      color: #fffaf0;
+    }
+
+    /* Bottom-Right Focus Inspector Card */
+    .focus-card {
+      width: 310px;
+      max-width: calc(100vw - 28px);
+      max-height: 56dvh;
+      overflow-y: auto;
+      padding: 10px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .focus-card.visible {
+      display: flex;
+    }
+
+    .focus-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid rgba(74, 52, 30, 0.24);
+      padding-bottom: 6px;
+    }
+
+    .focus-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-dark);
+    }
+
+    .focus-subtitle {
+      font-size: 11.5px;
+      font-family: var(--font-sans);
+      color: var(--ink-mid);
+      margin-top: 2px;
+    }
+
+    .focus-badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .genre-pill {
+      font-size: 10.5px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid rgba(74, 52, 30, 0.3);
+      background: rgba(255, 250, 238, 0.8);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 10px;
+      font-size: 11.5px;
+      font-family: var(--font-sans);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink-mid);
+      font-size: 11px;
+    }
+
+    .stat-bar {
+      height: 5px;
+      background: rgba(74, 52, 30, 0.14);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .focus-section-title {
+      font-size: 11px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      color: var(--ink-mid);
+      margin-top: 2px;
+      border-bottom: 1px dashed rgba(74, 52, 30, 0.22);
+      padding-bottom: 2px;
+    }
+
+    .focus-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .focus-chip {
+      font-size: 11px;
+      font-family: var(--font-sans);
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(255, 250, 238, 0.78);
+      border: 1px solid rgba(74, 52, 30, 0.28);
+      cursor: pointer;
+    }
+
+    .focus-chip:hover {
+      border-color: var(--gold-accent);
+      background: #fffdf7;
+    }
+
+    .focus-events {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
+      font-family: var(--font-sans);
+    }
+
+    .focus-event-row {
+      background: rgba(255, 250, 238, 0.6);
+      padding: 4px 6px;
+      border-radius: 3px;
+      line-height: 1.35;
+    }
+
+    /* Title Overlay (over live animated world map) */
+    #title-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at center, rgba(40, 26, 12, 0.18) 0%, rgba(28, 18, 9, 0.56) 100%);
+      transition: opacity 0.35s ease;
+    }
+
+    #title-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    .title-plaque {
+      max-width: 520px;
+      width: 100%;
+      padding: 28px 30px 24px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(251, 244, 227, 0.96) 0%, rgba(236, 221, 189, 0.95) 100%);
+      border: 2px solid #6b4e2e;
+      box-shadow: 0 14px 40px rgba(24, 14, 6, 0.45), inset 0 0 0 3px rgba(181, 134, 46, 0.25);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-ornament {
+      font-family: 'Spectral', serif;
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      color: var(--gold-accent);
+      font-weight: 700;
+    }
+
+    .title-main {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink-dark);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .title-desc {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-mid);
+      max-width: 420px;
+    }
+
+    .title-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .title-hints {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--ink-light);
+      margin-top: 2px;
+    }
+
+    /* Chronicle Archive & 5000-Year Ending Modal */
+    #archive-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(24, 15, 7, 0.62);
+    }
+
+    #archive-modal.open {
+      display: flex;
+    }
+
+    .archive-sheet {
+      width: min(920px, 100%);
+      height: min(86dvh, 740px);
+      background: linear-gradient(180deg, #faf2df 0%, #ede0c1 100%);
+      border: 2px solid #6b4e2e;
+      box-shadow: 0 18px 48px rgba(18, 10, 4, 0.55), inset 0 0 0 2px rgba(181, 134, 46, 0.25);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .archive-header {
+      padding: 14px 18px;
+      border-bottom: 1.5px solid rgba(74, 52, 30, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(181, 134, 46, 0.1);
+    }
+
+    .archive-header h2 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: 0.06em;
+    }
+
+    .ending-banner {
+      display: none;
+      padding: 12px 18px;
+      background: linear-gradient(90deg, rgba(181, 134, 46, 0.22), rgba(158, 50, 42, 0.14));
+      border-bottom: 1px solid rgba(74, 52, 30, 0.24);
+      font-family: var(--font-sans);
+    }
+
+    .ending-banner.visible {
+      display: block;
+    }
+
+    .ending-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ending-stat-box {
+      background: rgba(255, 250, 238, 0.78);
+      border: 1px solid rgba(74, 52, 30, 0.22);
+      border-radius: 4px;
+      padding: 7px 9px;
+    }
+
+    .ending-stat-label {
+      font-size: 10.5px;
+      color: var(--ink-light);
+    }
+
+    .ending-stat-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-top: 2px;
+    }
+
+    .archive-filters {
+      padding: 10px 18px;
+      border-bottom: 1px solid rgba(74, 52, 30, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(255, 250, 238, 0.45);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .atlas-input, .atlas-select {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink-dark);
+      background: #fffcf4;
+      border: 1px solid rgba(74, 52, 30, 0.36);
+      border-radius: 4px;
+      padding: 6px 9px;
+      outline: none;
+    }
+
+    .atlas-input:focus, .atlas-select:focus {
+      border-color: var(--gold-accent);
+    }
+
+    .atlas-input {
+      flex: 1 1 180px;
+    }
+
+    .atlas-select {
+      flex: 0 1 180px;
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .cat-pill {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(74, 52, 30, 0.32);
+      background: rgba(255, 250, 238, 0.78);
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: #5a3f24;
+      color: #fffaf0;
+      border-color: #3d2815;
+    }
+
+    .archive-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .archive-entry {
+      background: rgba(255, 251, 242, 0.85);
+      border: 1px solid rgba(74, 52, 30, 0.22);
+      border-left: 4px solid var(--gold-accent);
+      border-radius: 4px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .archive-entry-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .archive-entry-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--ink-light);
+    }
+
+    .archive-entry-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .archive-entry-desc {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-mid);
+    }
+
+    .archive-view-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .archive-tab-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(74, 52, 30, 0.34);
+      background: rgba(255, 250, 238, 0.82);
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .archive-tab-btn:hover {
+      border-color: var(--gold-accent);
+      background: #fffdf7;
+    }
+
+    .archive-tab-btn.active {
+      background: linear-gradient(180deg, #6e4e2e 0%, #4b331c 100%);
+      color: #fffaf0;
+      border-color: #362211;
+    }
+
+    .archive-tab-btn.highlight-tab.active {
+      background: linear-gradient(180deg, #b58428 0%, #875d16 100%);
+      color: #fffaf0;
+      border-color: #5e3d0a;
+    }
+
+    .archive-entry.is-highlighted {
+      background: linear-gradient(90deg, rgba(255, 248, 224, 0.96) 0%, rgba(252, 245, 228, 0.92) 100%);
+      border-color: rgba(181, 134, 46, 0.48);
+      box-shadow: 0 2px 8px rgba(140, 94, 24, 0.12);
+    }
+
+    .highlight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      background: rgba(181, 134, 46, 0.2);
+      border: 1px solid rgba(181, 134, 46, 0.45);
+      color: #6b430e;
+    }
+
+    .archive-nation-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(74, 52, 30, 0.28);
+      background: rgba(255, 250, 238, 0.88);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .archive-nation-link:hover {
+      border-color: var(--gold-accent);
+      background: #fffdf7;
+    }
+
+    .bookmark-toggle-btn {
+      font-size: 12px;
+      padding: 4px 8px;
+      line-height: 1.1;
+    }
+
+    .bookmark-toggle-btn.bookmarked {
+      background: linear-gradient(180deg, #d4a64a 0%, #a3741f 100%);
+      color: #fffaf0;
+      border-color: #6e490d;
+    }
+
+    .archive-footer {
+      padding: 8px 18px;
+      border-top: 1px solid rgba(74, 52, 30, 0.22);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-mid);
+    }
+
+    /* Dual-Perspective Comparison Panel inside Focus Card */
+    .perspective-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .perspective-box {
+      padding: 6px 7px;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      line-height: 1.42;
+      border: 1px solid rgba(74, 52, 30, 0.25);
+    }
+
+    .perspective-box.self {
+      background: rgba(255, 251, 240, 0.85);
+      border-top: 3px solid var(--emerald);
+    }
+
+    .perspective-box.rival {
+      background: rgba(247, 232, 224, 0.86);
+      border-top: 3px solid var(--crimson);
+    }
+
+    .perspective-head {
+      font-weight: 700;
+      font-size: 10.5px;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .perspective-box.self .perspective-head {
+      color: var(--emerald);
+    }
+
+    .perspective-box.rival .perspective-head {
+      color: var(--crimson);
+    }
+
+    .prohibition-banner {
+      padding: 7px 9px;
+      border-radius: 5px;
+      background: rgba(249, 238, 224, 0.92);
+      border: 1px solid rgba(122, 44, 107, 0.42);
+      border-left: 4px solid #7a2c6b;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      line-height: 1.48;
+      color: var(--ink-dark);
+    }
+
+    .prohibition-banner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 11.5px;
+      margin-bottom: 3px;
+    }
+
+    .prohibition-banner-rem {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(74, 52, 30, 0.12);
+      color: var(--ink-mid);
+      white-space: nowrap;
+    }
+
+    .prohibition-banner-sub {
+      font-size: 10.5px;
+      color: var(--ink-mid);
+      margin-top: 2px;
+    }
+
+    .stat-banned-tag {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+      background: rgba(166, 52, 41, 0.15);
+      color: #a63429;
+    }
+
+    body.night-mode .prohibition-banner {
+      background: rgba(34, 26, 22, 0.9);
+      color: #e6d7bd;
+    }
+
+    body.night-mode .prohibition-banner-rem {
+      background: rgba(214, 188, 146, 0.14);
+      color: #d6bc92;
+    }
+
+    body.night-mode .prohibition-banner-sub {
+      color: #bfa988;
+    }
+
+    /* Antique Open-Book Modal for Hero & Genius Chronicles */
+    #book-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(22, 13, 6, 0.72);
+    }
+
+    #book-modal.open {
+      display: flex;
+    }
+
+    .book-cover {
+      width: min(860px, 100%);
+      max-height: min(86dvh, 660px);
+      background: #4e311a;
+      border: 3px solid #2b180a;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 22px 56px rgba(10, 5, 2, 0.65), inset 0 0 0 2px rgba(212, 166, 74, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .book-spread {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: linear-gradient(90deg, #f3e6c8 0%, #faf1db 46%, #d9c39b 50%, #faf1db 54%, #f2e4c4 100%);
+      border-radius: 5px;
+      border: 1px solid #8c6a3e;
+      overflow: hidden;
+    }
+
+    .book-page {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .book-page.left {
+      border-right: 1px solid rgba(90, 62, 32, 0.25);
+    }
+
+    .book-ornament {
+      text-align: center;
+      font-family: 'Spectral', serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--gold-accent);
+      font-weight: 700;
+    }
+
+    .book-title {
+      margin: 0;
+      text-align: center;
+      font-size: 21px;
+      line-height: 1.3;
+      color: var(--ink-dark);
+      border-bottom: 1.5px double rgba(90, 62, 32, 0.4);
+      padding-bottom: 10px;
+    }
+
+    .book-epigraph {
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink-mid);
+      text-align: center;
+      background: rgba(181, 134, 46, 0.11);
+      padding: 8px 10px;
+      border-radius: 4px;
+      border-left: 3px solid var(--gold-accent);
+      border-right: 3px solid var(--gold-accent);
+    }
+
+    .book-chapter {
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(90, 62, 32, 0.22);
+    }
+
+    .book-chapter:last-child {
+      border-bottom: none;
+    }
+
+    .book-chapter-head {
+      font-size: 14px;
+      font-weight: 700;
+      color: #6b3d16;
+      margin-bottom: 4px;
+    }
+
+    .book-style-badge {
+      display: inline-block;
+      margin: 2px auto 0;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #6b3d16;
+      background: rgba(181, 134, 46, 0.16);
+      border: 1px solid rgba(138, 94, 24, 0.35);
+    }
+
+    .book-chapter-prose {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--ink-dark);
+      text-indent: 1em;
+      white-space: pre-line;
+    }
+
+    .book-spread.book-style-bullet_list .book-chapter-prose,
+    .book-spread.book-style-diary .book-chapter-prose,
+    .book-spread.book-style-riddle .book-chapter-prose,
+    .book-spread.book-style-cryptic .book-chapter-prose {
+      text-indent: 0;
+    }
+
+    .book-spread.book-style-bullet_list .book-chapter-prose {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    .book-spread.book-style-horror .book-chapter-head {
+      color: #681c24;
+    }
+
+    .book-spread.book-style-cryptic .book-chapter-prose {
+      letter-spacing: 0.02em;
+    }
+
+    .book-rival-note {
+      margin-top: 6px;
+      padding: 5px 8px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      line-height: 1.45;
+      color: #78271f;
+      background: rgba(158, 50, 42, 0.08);
+      border-left: 2.5px solid var(--crimson);
+      border-radius: 2px;
+    }
+
+    .book-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 6px 2px;
+      color: #f3e4c3;
+      font-family: var(--font-sans);
+      font-size: 12px;
+    }
+
+    @media (max-width: 720px) {
+      #hud-root {
+        padding:
+          calc(8px + env(safe-area-inset-top, 0px))
+          calc(8px + env(safe-area-inset-right, 0px))
+          calc(8px + env(safe-area-inset-bottom, 0px))
+          calc(8px + env(safe-area-inset-left, 0px));
+        overflow-x: hidden;
+      }
+      body:not(.compact-ui) .hud-top-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        width: 100%;
+        max-width: 100%;
+      }
+      body:not(.compact-ui) .time-panel {
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 auto;
+        padding: 5px 8px;
+        gap: 4px;
+      }
+      body:not(.compact-ui) .year-display {
+        font-size: 15px;
+      }
+      body:not(.compact-ui) .era-tag {
+        font-size: 10.5px;
+        max-width: 54vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body:not(.compact-ui) .speed-group {
+        gap: 3px;
+      }
+      body:not(.compact-ui) .speed-group .atlas-btn {
+        padding: 4px 6px;
+        font-size: 11px;
+      }
+      body:not(.compact-ui) .action-bar {
+        width: 100%;
+        max-width: 100%;
+        padding: 5px 6px;
+        gap: 4px;
+        justify-content: flex-start;
+        max-height: 21dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+      body:not(.compact-ui) .action-bar .atlas-btn {
+        font-size: 11px;
+        padding: 5px 7px;
+      }
+      body:not(.compact-ui) .narration-control-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        width: 100%;
+      }
+      body:not(.compact-ui) .bgm-vol-wrap {
+        font-size: 10.5px;
+        padding: 2px 5px;
+      }
+      body:not(.compact-ui) .hud-bottom-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        width: 100%;
+      }
+      body:not(.compact-ui) .ticker-panel {
+        width: 100%;
+        max-width: 100%;
+        padding: 6px 8px;
+      }
+      body:not(.compact-ui) .ticker-list {
+        max-height: 76px;
+      }
+      body:not(.compact-ui) .focus-card {
+        width: 100%;
+        max-width: 100%;
+        max-height: 36dvh;
+      }
+      .hud-voice-select {
+        font-size: 11px;
+        max-width: 126px;
+        padding: 4px 4px;
+      }
+      .miracle-grid {
+        grid-template-columns: 1fr;
+      }
+      .book-spread {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+      .book-page.left {
+        border-right: none;
+        border-bottom: 1.5px solid rgba(90, 62, 32, 0.25);
+      }
+    }
+
+    /* Wide Landscape: place action-bar side-by-side to the right of time-panel */
+    @media (orientation: landscape) and (min-width: 760px) {
+      body:not(.compact-ui) .hud-top-row {
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      body:not(.compact-ui) .time-panel {
+        flex: 0 0 auto;
+      }
+      body:not(.compact-ui) .action-bar {
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 100%;
+      }
+      body:not(.compact-ui) .narration-control-group {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        max-width: 100%;
+      }
+    }
+
+    /* Divine Miracle Trigger Button & 4-Choice Modal */
+    .atlas-btn.miracle-btn,
+    .atlas-btn.miracle-trigger-btn {
+      background: linear-gradient(180deg, #b8882e 0%, #8a5e18 100%);
+      color: #fffaf0;
+      border-color: #63410d;
+      text-shadow: 0 1px 1px rgba(40, 22, 4, 0.35);
+    }
+
+    .atlas-btn.miracle-btn:hover,
+    .atlas-btn.miracle-trigger-btn:hover {
+      background: linear-gradient(180deg, #cb9939 0%, #9b6b1d 100%);
+      border-color: #d4a64a;
+    }
+
+    .atlas-btn.miracle-trigger-btn {
+      width: 100%;
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+
+    #miracle-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at center, rgba(46, 32, 12, 0.56) 0%, rgba(18, 11, 5, 0.78) 100%);
+    }
+
+    #miracle-modal.open {
+      display: flex;
+    }
+
+    .miracle-sheet {
+      width: min(760px, 100%);
+      max-height: min(88dvh, 700px);
+      background: linear-gradient(180deg, #fcf4e1 0%, #efe1c0 100%);
+      border: 2px solid #8c6223;
+      box-shadow: 0 20px 52px rgba(18, 10, 4, 0.6), inset 0 0 0 2px rgba(212, 166, 74, 0.38);
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .miracle-header {
+      padding: 13px 18px;
+      border-bottom: 1.5px solid rgba(138, 94, 24, 0.3);
+      background: linear-gradient(90deg, rgba(181, 134, 46, 0.2), rgba(212, 166, 74, 0.1));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .miracle-header-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .miracle-header-title h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: 0.06em;
+      color: var(--ink-dark);
+    }
+
+    .miracle-pause-badge {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      color: #7c4d0f;
+    }
+
+    .miracle-target-bar {
+      padding: 10px 18px;
+      border-bottom: 1px solid rgba(74, 52, 30, 0.18);
+      background: rgba(255, 250, 238, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-mid);
+    }
+
+    .miracle-target-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .miracle-grid {
+      padding: 14px 18px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .miracle-choice-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 13px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, rgba(255, 252, 244, 0.94) 0%, rgba(246, 236, 212, 0.92) 100%);
+      border: 1.5px solid rgba(74, 52, 30, 0.3);
+      border-top: 4px solid var(--gold-accent);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      font-family: var(--font-sans);
+      color: var(--ink-dark);
+    }
+
+    .miracle-choice-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(74, 46, 12, 0.22);
+      border-color: var(--gold-accent);
+      background: #fffdf7;
+    }
+
+    .miracle-choice-card:active {
+      transform: translateY(0);
+    }
+
+    .miracle-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .miracle-card-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      color: #fffaf0;
+    }
+
+    .miracle-card-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.3;
+    }
+
+    .miracle-card-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-mid);
+      flex: 1;
+    }
+
+    .miracle-card-effect {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5b3b12;
+      background: rgba(181, 134, 46, 0.14);
+      border: 1px solid rgba(181, 134, 46, 0.32);
+      border-radius: 4px;
+      padding: 4px 7px;
+      line-height: 1.35;
+    }
+
+    .miracle-footer {
+      padding: 9px 18px;
+      border-top: 1px solid rgba(74, 52, 30, 0.2);
+      background: rgba(181, 134, 46, 0.08);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--ink-mid);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .miracle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Rise & Fall (栄枯盛衰) Nation History Graph Modal */
+    #graph-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 46;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(22, 13, 6, 0.68);
+    }
+
+    #graph-modal.open {
+      display: flex;
+    }
+
+    .graph-sheet {
+      width: min(940px, 100%);
+      height: min(86dvh, 700px);
+      background: linear-gradient(180deg, #faf2df 0%, #ede0c1 100%);
+      border: 2px solid #6b4e2e;
+      box-shadow: 0 18px 48px rgba(18, 10, 4, 0.58), inset 0 0 0 2px rgba(181, 134, 46, 0.25);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .graph-header {
+      padding: 13px 18px;
+      border-bottom: 1.5px solid rgba(74, 52, 30, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(181, 134, 46, 0.12);
+    }
+
+    .graph-header h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.06em;
+      color: var(--ink-dark);
+    }
+
+    .graph-toolbar {
+      padding: 9px 18px;
+      border-bottom: 1px solid rgba(74, 52, 30, 0.2);
+      background: rgba(255, 250, 238, 0.55);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .graph-tab-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .graph-metric-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .graph-metric-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--metric-color, var(--gold-accent));
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16);
+    }
+
+    .atlas-btn.graph-metric-btn.active {
+      background: var(--metric-color, var(--gold-accent));
+      border-color: var(--metric-color, var(--gold-accent));
+      color: #fffaf0;
+      box-shadow: 0 2px 6px rgba(24, 14, 6, 0.22);
+    }
+
+    .atlas-btn.graph-metric-btn.active .graph-metric-dot {
+      background: #fffaf0;
+      box-shadow: none;
+    }
+
+    .graph-canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 240px;
+      padding: 10px 14px 6px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #graph-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 4px;
+      background: rgba(255, 252, 244, 0.72);
+      border: 1px solid rgba(74, 52, 30, 0.22);
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .graph-tooltip {
+      position: absolute;
+      pointer-events: none;
+      display: none;
+      z-index: 5;
+      background: rgba(252, 246, 232, 0.96);
+      border: 1.5px solid #6b4e2e;
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-dark);
+      box-shadow: 0 6px 18px rgba(24, 14, 6, 0.28);
+      max-width: 240px;
+    }
+
+    .graph-legend {
+      padding: 8px 16px 10px;
+      border-top: 1px solid rgba(74, 52, 30, 0.2);
+      background: rgba(255, 250, 238, 0.52);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 112px;
+      overflow-y: auto;
+    }
+
+    .graph-legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(74, 52, 30, 0.28);
+      background: rgba(255, 252, 244, 0.9);
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: opacity 0.12s ease, transform 0.1s ease;
+    }
+
+    .graph-legend-chip.off {
+      opacity: 0.42;
+      text-decoration: line-through;
+    }
+
+    .graph-legend-chip.highlighted {
+      border-color: var(--gold-accent);
+      background: #fff8e2;
+      box-shadow: 0 0 0 1.5px rgba(181, 134, 46, 0.35);
+    }
+
+    .graph-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .graph-footer {
+      padding: 7px 18px;
+      border-top: 1px solid rgba(74, 52, 30, 0.2);
+      background: rgba(181, 134, 46, 0.08);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--ink-mid);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      #graph-modal {
+        padding: 8px;
+      }
+
+      .graph-sheet {
+        height: min(92dvh, 720px);
+      }
+
+      .graph-header {
+        padding: 10px 12px;
+      }
+
+      .graph-header h2 {
+        font-size: 15px;
+        line-height: 1.3;
+      }
+
+      .graph-toolbar {
+        padding: 7px 10px;
+        gap: 6px;
+        align-items: stretch;
+      }
+
+      .graph-tab-group {
+        gap: 5px;
+      }
+
+      .graph-metric-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+        gap: 4px;
+      }
+
+      .graph-canvas-wrap {
+        min-height: 168px;
+        padding: 6px 8px 4px;
+      }
+
+      .graph-legend {
+        padding: 6px 10px 8px;
+        max-height: 92px;
+        gap: 5px;
+      }
+
+      .graph-legend-chip {
+        font-size: 11px;
+        padding: 3px 7px;
+      }
+
+      .graph-footer {
+        padding: 5px 10px;
+        font-size: 10.5px;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+    }
+
+    @media (max-height: 440px) {
+      #graph-modal {
+        padding: 6px;
+      }
+
+      .graph-sheet {
+        height: 96dvh;
+      }
+
+      .graph-header {
+        padding: 6px 12px;
+      }
+
+      .graph-header h2 {
+        font-size: 14px;
+      }
+
+      .graph-toolbar {
+        padding: 5px 10px;
+        gap: 4px;
+      }
+
+      .graph-metric-btn {
+        padding: 3px 7px;
+        font-size: 11px;
+      }
+
+      .graph-canvas-wrap {
+        min-height: 120px;
+        padding: 4px 8px;
+      }
+
+      .graph-legend {
+        max-height: 58px;
+        padding: 4px 10px;
+      }
+
+      .graph-footer .graph-footer-hint {
+        display: none;
+      }
+    }
+
+    /* Hero Codex / Encyclopedia (英雄録) Modal */
+    #hero-codex-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 47;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(22, 13, 6, 0.68);
+    }
+
+    #hero-codex-modal.open {
+      display: flex;
+    }
+
+    .hero-codex-sheet {
+      width: min(980px, 100%);
+      height: min(88dvh, 760px);
+      background: linear-gradient(180deg, #faf2df 0%, #ede0c1 100%);
+      border: 2px solid #6b4e2e;
+      box-shadow: 0 20px 52px rgba(18, 10, 4, 0.6), inset 0 0 0 2px rgba(181, 134, 46, 0.28);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .hero-codex-header {
+      padding: 13px 18px;
+      border-bottom: 1.5px solid rgba(74, 52, 30, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(181, 134, 46, 0.18), rgba(158, 50, 42, 0.08));
+    }
+
+    .hero-codex-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-codex-header h2 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: 0.08em;
+      color: var(--ink-dark);
+    }
+
+    .hero-codex-sub {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--ink-mid);
+    }
+
+    .hero-codex-filters {
+      padding: 10px 18px;
+      border-bottom: 1px solid rgba(74, 52, 30, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(255, 250, 238, 0.5);
+    }
+
+    .hero-codex-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 12px;
+      align-content: start;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255, 252, 244, 0.94) 0%, rgba(246, 236, 214, 0.92) 100%);
+      border: 1px solid rgba(74, 52, 30, 0.26);
+      border-left: 5px solid var(--gold-accent);
+      border-radius: 5px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(34, 22, 10, 0.08);
+    }
+
+    .hero-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(74, 52, 30, 0.22);
+      padding-bottom: 7px;
+    }
+
+    .hero-card-name-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .hero-card-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card-epithet {
+      font-size: 12px;
+      font-family: var(--font-sans);
+      color: var(--ink-mid);
+      font-weight: 600;
+    }
+
+    .hero-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .hero-role-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      background: #5a3f24;
+      color: #fffaf0;
+      white-space: nowrap;
+    }
+
+    .hero-style-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      background: rgba(90, 62, 32, 0.11);
+      border: 1px solid rgba(90, 62, 32, 0.28);
+      color: var(--ink-mid);
+      white-space: nowrap;
+    }
+
+    .hero-fame-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      background: rgba(181, 134, 46, 0.2);
+      border: 1px solid rgba(181, 134, 46, 0.42);
+      color: #6b4511;
+      white-space: nowrap;
+    }
+
+    .hero-nation-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(74, 52, 30, 0.3);
+      background: rgba(255, 250, 238, 0.9);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .hero-nation-btn:hover {
+      border-color: var(--gold-accent);
+      background: #fffdf7;
+    }
+
+    .hero-nation-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--ink-light);
+    }
+
+    .hero-turning-point {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      color: #7c4d0f;
+      background: rgba(181, 134, 46, 0.14);
+      border: 1px solid rgba(181, 134, 46, 0.32);
+      border-radius: 3px;
+      padding: 2px 7px;
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    .hero-episode {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: var(--ink-dark);
+      white-space: pre-line;
+    }
+
+    .hero-quote-box {
+      position: relative;
+      margin: 2px 0 0;
+      padding: 8px 12px 8px 14px;
+      background: linear-gradient(90deg, rgba(181, 134, 46, 0.14) 0%, rgba(255, 250, 238, 0.72) 100%);
+      border-left: 3.5px solid var(--gold-accent);
+      border-radius: 0 4px 4px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #4a2f12;
+    }
+
+    .hero-quote-label {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-accent);
+      margin-bottom: 2px;
+    }
+
+    .hero-card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .hero-codex-footer {
+      padding: 8px 18px;
+      border-top: 1px solid rgba(74, 52, 30, 0.22);
+      background: rgba(181, 134, 46, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-mid);
+    }
+
+    @media (max-width: 720px) {
+      .hero-codex-grid {
+        grid-template-columns: 1fr;
+        padding: 10px 12px;
+      }
+      .hero-codex-header,
+      .hero-codex-filters,
+      .hero-codex-footer {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+    }
+
+    /* =====================================================================
+       Sleep-Friendly Night Mode (低ブルーライト・低眩光ナイトモード)
+       Deep warm slate / dark charcoal / muted amber-sepia with zero harsh white
+       ===================================================================== */
+    .atlas-btn.night-mode-btn.active {
+      background: linear-gradient(180deg, #4b3d28 0%, #31271a 100%);
+      color: #e2c997;
+      border-color: #8f6d3a;
+      box-shadow: 0 0 0 1px rgba(184, 144, 76, 0.42);
+    }
+
+    body.night-mode {
+      --parchment-bg: rgba(28, 24, 20, 0.94);
+      --parchment-solid: #1e1a16;
+      --parchment-deep: #171411;
+      --ink-dark: #d2bc98;
+      --ink-mid: #a79272;
+      --ink-light: #827057;
+      --gold-accent: #a67c3b;
+      --gold-bright: #b88f4c;
+      --crimson: #a85248;
+      --emerald: #4b8268;
+      --sapphire: #4c728a;
+      --border-ink: rgba(168, 138, 96, 0.28);
+      --shadow-atlas: 0 6px 24px rgba(0, 0, 0, 0.65);
+      background: #12100e;
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .atlas-panel {
+      background: linear-gradient(180deg, rgba(31, 27, 23, 0.94) 0%, rgba(23, 20, 17, 0.94) 100%);
+      border-color: rgba(168, 138, 96, 0.3);
+      box-shadow: var(--shadow-atlas), inset 0 0 0 1px rgba(196, 162, 108, 0.08);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .atlas-btn {
+      color: #d4be98;
+      background: linear-gradient(180deg, #2d2721 0%, #211c18 100%);
+      border-color: rgba(168, 138, 96, 0.3);
+    }
+
+    body.night-mode .atlas-btn:hover {
+      background: linear-gradient(180deg, #383028 0%, #2a241e 100%);
+      border-color: var(--gold-accent);
+    }
+
+    body.night-mode .atlas-btn.active {
+      background: linear-gradient(180deg, #594426 0%, #3d2e18 100%);
+      color: #e6d1a8;
+      border-color: #8f6d3a;
+    }
+
+    body.night-mode .atlas-btn.graph-metric-btn.active {
+      background: var(--metric-color, var(--gold-accent));
+      border-color: rgba(255, 250, 240, 0.35);
+      color: #fffaf0;
+    }
+
+    body.night-mode .atlas-btn.primary {
+      background: linear-gradient(180deg, #6e5022 0%, #4d3615 100%);
+      color: #e6d3ad;
+      border-color: #8c6830;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    body.night-mode .atlas-btn.primary:hover {
+      background: linear-gradient(180deg, #805d28 0%, #5c4119 100%);
+    }
+
+    body.night-mode .atlas-btn.miracle-btn,
+    body.night-mode .atlas-btn.miracle-trigger-btn {
+      background: linear-gradient(180deg, #6b4e22 0%, #4a3415 100%);
+      color: #e6d3ad;
+      border-color: #8c6830;
+    }
+
+    body.night-mode .atlas-btn.miracle-btn:hover,
+    body.night-mode .atlas-btn.miracle-trigger-btn:hover {
+      background: linear-gradient(180deg, #7d5b28 0%, #5a401a 100%);
+    }
+
+    body.night-mode .atlas-btn.full-narration-btn.active {
+      background: linear-gradient(180deg, #63461f 0%, #422d12 100%);
+      color: #e6d3ad;
+      border-color: #8c6830;
+    }
+
+    body.night-mode .atlas-btn.auto-focus-btn.active {
+      background: linear-gradient(180deg, #2d5945 0%, #1f3d2f 100%);
+      color: #e6d8b8;
+      border-color: #6b9e82;
+      box-shadow: 0 0 0 1px rgba(107, 158, 130, 0.35);
+    }
+
+    body.night-mode .era-tag {
+      color: #cbb288;
+      background: rgba(166, 124, 59, 0.16);
+      border-color: rgba(166, 124, 59, 0.34);
+    }
+
+    body.night-mode .progress-track,
+    body.night-mode .stat-bar,
+    body.night-mode .crisis-progress-track {
+      background: rgba(168, 138, 96, 0.16);
+    }
+
+    body.night-mode .narration-wait-badge {
+      color: #c99d55;
+    }
+
+    body.night-mode .hud-voice-select,
+    body.night-mode .atlas-input,
+    body.night-mode .atlas-select {
+      color: #d4be98;
+      background: #1a1714;
+      border-color: rgba(168, 138, 96, 0.32);
+    }
+
+    body.night-mode .hud-voice-select:hover,
+    body.night-mode .hud-voice-select:focus,
+    body.night-mode .atlas-input:focus,
+    body.night-mode .atlas-select:focus {
+      background: #231f1b;
+      border-color: var(--gold-accent);
+    }
+
+    body.night-mode .bgm-vol-wrap {
+      background: rgba(24, 21, 18, 0.84);
+      border-color: rgba(168, 138, 96, 0.26);
+      color: var(--ink-mid);
+    }
+
+    body.night-mode .map-tooltip {
+      background: linear-gradient(180deg, rgba(31, 27, 23, 0.97) 0%, rgba(22, 19, 16, 0.96) 100%);
+      border-color: rgba(168, 138, 96, 0.42);
+      color: var(--ink-dark);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    body.night-mode .map-tooltip-title {
+      color: #d8c096;
+    }
+
+    body.night-mode .crisis-banner {
+      background: linear-gradient(180deg, rgba(38, 25, 24, 0.96) 0%, rgba(28, 19, 19, 0.95) 100%);
+      border-color: #824448;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(196, 128, 120, 0.14);
+    }
+
+    body.night-mode .crisis-banner-head {
+      color: #d4998e;
+    }
+
+    body.night-mode .ticker-header,
+    body.night-mode .focus-header,
+    body.night-mode .focus-section-title,
+    body.night-mode .hero-card-head {
+      border-color: rgba(168, 138, 96, 0.22);
+    }
+
+    body.night-mode .ticker-item {
+      background: rgba(38, 33, 28, 0.72);
+    }
+
+    body.night-mode .ticker-item:hover {
+      background: rgba(48, 42, 35, 0.92);
+    }
+
+    body.night-mode .cat-badge,
+    body.night-mode .miracle-card-tag {
+      color: #e8d8ba;
+      filter: brightness(0.82) saturate(0.75);
+    }
+
+    body.night-mode .focus-title {
+      color: #dcc69e !important;
+    }
+
+    body.night-mode .genre-pill,
+    body.night-mode .focus-chip,
+    body.night-mode .focus-event-row,
+    body.night-mode .ending-stat-box,
+    body.night-mode .cat-pill,
+    body.night-mode .archive-tab-btn,
+    body.night-mode .archive-nation-link,
+    body.night-mode .hero-nation-btn,
+    body.night-mode .graph-legend-chip {
+      background: rgba(38, 33, 28, 0.85);
+      border-color: rgba(168, 138, 96, 0.28);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .focus-chip:hover,
+    body.night-mode .archive-tab-btn:hover,
+    body.night-mode .archive-nation-link:hover,
+    body.night-mode .hero-nation-btn:hover {
+      background: rgba(52, 45, 37, 0.95);
+      border-color: var(--gold-accent);
+    }
+
+    body.night-mode .cat-pill.active,
+    body.night-mode .archive-tab-btn.active {
+      background: #4e3b22;
+      color: #e6d3ad;
+      border-color: #8c6830;
+    }
+
+    body.night-mode .archive-tab-btn.highlight-tab.active,
+    body.night-mode .bookmark-toggle-btn.bookmarked {
+      background: linear-gradient(180deg, #6e5022 0%, #4d3615 100%);
+      color: #e6d3ad;
+      border-color: #8c6830;
+    }
+
+    body.night-mode .perspective-box {
+      border-color: rgba(168, 138, 96, 0.22);
+    }
+
+    body.night-mode .perspective-box.self {
+      background: rgba(28, 36, 31, 0.78);
+    }
+
+    body.night-mode .perspective-box.rival {
+      background: rgba(40, 27, 25, 0.78);
+    }
+
+    body.night-mode #title-overlay {
+      background: radial-gradient(circle at center, rgba(12, 10, 8, 0.42) 0%, rgba(8, 6, 5, 0.8) 100%);
+    }
+
+    body.night-mode .title-plaque {
+      background: linear-gradient(180deg, rgba(31, 27, 23, 0.96) 0%, rgba(22, 19, 16, 0.96) 100%);
+      border-color: rgba(168, 138, 96, 0.42);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.75), inset 0 0 0 2px rgba(166, 124, 59, 0.16);
+    }
+
+    body.night-mode .title-main {
+      color: #dcc69e;
+      text-shadow: none;
+    }
+
+    body.night-mode #archive-modal,
+    body.night-mode #graph-modal,
+    body.night-mode #hero-codex-modal,
+    body.night-mode #book-modal,
+    body.night-mode #miracle-modal {
+      background: rgba(8, 6, 5, 0.78);
+    }
+
+    body.night-mode .archive-sheet,
+    body.night-mode .graph-sheet,
+    body.night-mode .hero-codex-sheet,
+    body.night-mode .miracle-sheet {
+      background: linear-gradient(180deg, #1f1b17 0%, #171411 100%);
+      border-color: rgba(168, 138, 96, 0.38);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.78), inset 0 0 0 1px rgba(166, 124, 59, 0.16);
+    }
+
+    body.night-mode .archive-header,
+    body.night-mode .graph-header,
+    body.night-mode .hero-codex-header,
+    body.night-mode .miracle-header {
+      background: rgba(166, 124, 59, 0.1);
+      border-bottom-color: rgba(168, 138, 96, 0.24);
+    }
+
+    body.night-mode .archive-filters,
+    body.night-mode .graph-toolbar,
+    body.night-mode .graph-legend,
+    body.night-mode .hero-codex-filters,
+    body.night-mode .miracle-target-bar {
+      background: rgba(24, 21, 18, 0.72);
+      border-color: rgba(168, 138, 96, 0.2);
+    }
+
+    body.night-mode .archive-footer,
+    body.night-mode .graph-footer,
+    body.night-mode .hero-codex-footer,
+    body.night-mode .miracle-footer {
+      background: rgba(20, 17, 14, 0.85);
+      border-top-color: rgba(168, 138, 96, 0.2);
+    }
+
+    body.night-mode .archive-entry,
+    body.night-mode .hero-card,
+    body.night-mode .miracle-choice-card {
+      background: linear-gradient(180deg, rgba(35, 30, 25, 0.94) 0%, rgba(27, 23, 19, 0.94) 100%);
+      border-color: rgba(168, 138, 96, 0.24);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+    }
+
+    body.night-mode .archive-entry.is-highlighted {
+      background: linear-gradient(90deg, rgba(46, 38, 26, 0.95) 0%, rgba(33, 28, 22, 0.94) 100%);
+      border-color: rgba(184, 144, 76, 0.42);
+    }
+
+    body.night-mode .miracle-choice-card:hover {
+      background: rgba(44, 38, 31, 0.98);
+      border-color: var(--gold-accent);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    body.night-mode .highlight-badge,
+    body.night-mode .hero-fame-badge,
+    body.night-mode .hero-turning-point,
+    body.night-mode .miracle-card-effect {
+      background: rgba(166, 124, 59, 0.18);
+      border-color: rgba(166, 124, 59, 0.36);
+      color: #d4b57e;
+    }
+
+    body.night-mode .miracle-pause-badge {
+      color: #c9a05b;
+    }
+
+    body.night-mode .archive-dual-cell {
+      background: rgba(28, 35, 30, 0.78);
+    }
+
+    body.night-mode .archive-dual-cell.right {
+      background: rgba(39, 27, 25, 0.78);
+    }
+
+    body.night-mode .hero-role-badge {
+      background: #473620;
+      color: #e2cfa9;
+    }
+
+    body.night-mode .hero-quote-box {
+      background: linear-gradient(90deg, rgba(166, 124, 59, 0.14) 0%, rgba(34, 29, 24, 0.78) 100%);
+      color: #cbb48b;
+    }
+
+    body.night-mode #graph-canvas {
+      background: rgba(22, 19, 16, 0.92);
+      border-color: rgba(168, 138, 96, 0.24);
+    }
+
+    body.night-mode .graph-tooltip {
+      background: rgba(28, 24, 20, 0.96);
+      border-color: rgba(168, 138, 96, 0.42);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .graph-legend-chip.highlighted {
+      background: #382d1d;
+      border-color: var(--gold-accent);
+    }
+
+    body.night-mode .book-cover {
+      background: #241910;
+      border-color: #140e09;
+      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.8), inset 0 0 0 1.5px rgba(166, 124, 59, 0.32);
+    }
+
+    body.night-mode .book-spread {
+      background: linear-gradient(90deg, #1f1b17 0%, #241f1a 46%, #14110e 50%, #241f1a 54%, #1f1b17 100%);
+      border-color: rgba(168, 138, 96, 0.32);
+    }
+
+    body.night-mode .book-page.left {
+      border-color: rgba(168, 138, 96, 0.2);
+    }
+
+    body.night-mode .book-title {
+      border-bottom-color: rgba(168, 138, 96, 0.3);
+    }
+
+    body.night-mode .book-chapter {
+      border-bottom-color: rgba(168, 138, 96, 0.2);
+    }
+
+    body.night-mode .book-chapter-head {
+      color: #cfa96c;
+    }
+
+    body.night-mode .book-spread.book-style-horror .book-chapter-head {
+      color: #d98888;
+    }
+
+    body.night-mode .book-style-badge,
+    body.night-mode .hero-style-badge {
+      background: rgba(166, 124, 59, 0.16);
+      border-color: rgba(166, 124, 59, 0.34);
+      color: #cbb48b;
+    }
+
+    body.night-mode .book-rival-note {
+      color: #cf948b;
+      background: rgba(168, 82, 72, 0.14);
+    }
+
+    body.night-mode .book-toolbar {
+      color: #cbb48b;
+    }
+
+    /* =====================================================================
+       Live Narration Subtitle Overlay (朗読字幕オーバーレイ・最大2行)
+       ===================================================================== */
+    .narration-subtitle-overlay {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(8px);
+      z-index: 22;
+      pointer-events: none;
+      width: min(560px, calc(100vw - 24px));
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+
+    .narration-subtitle-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .narration-subtitle-text {
+      max-width: 100%;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: rgba(24, 18, 13, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(212, 166, 74, 0.36);
+      box-shadow: 0 6px 22px rgba(16, 10, 4, 0.44);
+      color: #fdf6e6;
+      font-family: var(--font-sans);
+      font-size: clamp(16.5px, 4.2vw, 20px);
+      font-weight: 600;
+      line-height: 1.48;
+      letter-spacing: 0.025em;
+      text-align: center;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72);
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      max-height: calc(1.48em * 2 + 22px);
+      transition: opacity 0.16s ease;
+    }
+
+    .narration-subtitle-text.chunk-swap {
+      animation: subtitleChunkFade 0.2s ease;
+    }
+
+    @keyframes subtitleChunkFade {
+      0% {
+        opacity: 0.45;
+        transform: translateY(3px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    body.night-mode .narration-subtitle-text {
+      background: rgba(16, 13, 10, 0.88);
+      border-color: rgba(168, 138, 96, 0.3);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      color: #dcc69e;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.82);
+    }
+
+    @media (max-width: 720px) {
+      .narration-subtitle-overlay {
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        width: min(560px, calc(100vw - 20px));
+      }
+      .narration-subtitle-text {
+        padding: 9px 14px;
+        font-size: clamp(16.5px, 4.4vw, 19px);
+        line-height: 1.46;
+        max-height: calc(1.46em * 2 + 20px);
+      }
+    }
+
+    /* =====================================================================
+       Real-Time Event & Narration Filter Popover (表示・朗読フィルタ)
+       ===================================================================== */
+    .atlas-btn.event-filter-btn.active {
+      background: linear-gradient(180deg, #2d5a7b 0%, #1d3d56 100%);
+      color: #fffaf0;
+      border-color: #142b3d;
+      box-shadow: 0 0 0 1px rgba(212, 166, 74, 0.45);
+    }
+
+    .ticker-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ticker-filter-btn {
+      pointer-events: auto;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-mid);
+      background: rgba(255, 250, 238, 0.85);
+      border: 1px solid rgba(74, 52, 30, 0.34);
+      border-radius: 10px;
+      padding: 2px 7px;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .ticker-filter-btn:hover {
+      border-color: var(--gold-accent);
+      background: #fffdf7;
+      color: var(--ink-dark);
+    }
+
+    .ticker-filter-btn.active {
+      background: #2d5a7b;
+      color: #fffaf0;
+      border-color: #1a3a52;
+    }
+
+    .ticker-empty {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-light);
+      background: rgba(255, 250, 238, 0.55);
+      border: 1px dashed rgba(74, 52, 30, 0.24);
+      border-radius: 4px;
+      padding: 8px 9px;
+      text-align: center;
+    }
+
+    .event-filter-popover {
+      position: fixed;
+      top: 66px;
+      right: 14px;
+      z-index: 35;
+      pointer-events: auto;
+      width: min(410px, calc(100vw - 24px));
+      max-height: min(76dvh, 580px);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(251, 244, 227, 0.98) 0%, rgba(238, 224, 194, 0.97) 100%);
+      border: 2px solid #6b4e2e;
+      box-shadow: 0 14px 36px rgba(24, 14, 6, 0.38), inset 0 0 0 1px rgba(255, 250, 238, 0.72);
+      border-radius: 7px;
+      color: var(--ink-dark);
+    }
+
+    .event-filter-popover.open {
+      display: flex;
+    }
+
+    .event-filter-header {
+      padding: 10px 13px;
+      border-bottom: 1px solid rgba(74, 52, 30, 0.24);
+      background: rgba(181, 134, 46, 0.13);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .event-filter-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-dark);
+    }
+
+    .event-filter-body {
+      padding: 10px 13px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-filter-note {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      line-height: 1.48;
+      color: var(--ink-mid);
+      background: rgba(181, 134, 46, 0.11);
+      border-left: 3px solid var(--gold-accent);
+      padding: 5px 8px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .event-filter-section-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-mid);
+      margin-bottom: 4px;
+    }
+
+    .event-filter-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .event-filter-preset-btn {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(74, 52, 30, 0.34);
+      background: rgba(255, 250, 238, 0.86);
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .event-filter-preset-btn:hover {
+      border-color: var(--gold-accent);
+      background: #fffdf7;
+    }
+
+    .event-filter-preset-btn.active {
+      background: linear-gradient(180deg, #6e4e2e 0%, #4b331c 100%);
+      color: #fffaf0;
+      border-color: #362211;
+    }
+
+    .event-filter-groups {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .event-filter-group-chip {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 7px 9px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(74, 52, 30, 0.28);
+      border-left: 4px solid var(--gold-accent);
+      background: rgba(255, 251, 242, 0.9);
+      color: var(--ink-dark);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: opacity 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      min-height: 44px;
+    }
+
+    .event-filter-group-chip:hover {
+      background: #fffdf7;
+      border-color: var(--gold-accent);
+    }
+
+    .event-filter-group-chip.off {
+      opacity: 0.48;
+      background: rgba(236, 226, 204, 0.55);
+    }
+
+    .event-filter-group-chip.partial {
+      background: rgba(255, 248, 228, 0.82);
+      border-style: dashed;
+    }
+
+    .event-filter-group-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .event-filter-group-status {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 8px;
+      background: rgba(47, 110, 82, 0.16);
+      color: #21523c;
+      flex-shrink: 0;
+    }
+
+    .event-filter-group-chip.off .event-filter-group-status {
+      background: rgba(74, 52, 30, 0.12);
+      color: var(--ink-light);
+    }
+
+    .event-filter-group-chip.partial .event-filter-group-status {
+      background: rgba(181, 134, 46, 0.22);
+      color: #7c4d0f;
+    }
+
+    .event-filter-group-desc {
+      font-size: 10px;
+      line-height: 1.32;
+      color: var(--ink-mid);
+    }
+
+    .event-filter-details {
+      border-top: 1px dashed rgba(74, 52, 30, 0.24);
+      padding-top: 7px;
+      font-family: var(--font-sans);
+    }
+
+    .event-filter-details summary {
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-mid);
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    .event-filter-subcats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 7px;
+    }
+
+    .event-filter-subcat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 11px;
+      border: 1px solid rgba(74, 52, 30, 0.3);
+      background: rgba(255, 251, 242, 0.92);
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .event-filter-subcat-pill.off {
+      opacity: 0.44;
+      text-decoration: line-through;
+      background: rgba(232, 220, 196, 0.5);
+    }
+
+    .event-filter-subcat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .event-filter-footer {
+      padding: 8px 13px;
+      border-top: 1px solid rgba(74, 52, 30, 0.2);
+      background: rgba(181, 134, 46, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--ink-mid);
+    }
+
+    /* =====================================================================
+       TTS Engine & API Key Settings Popover (朗読TTS設定)
+       ===================================================================== */
+    .atlas-btn.tts-settings-btn.active {
+      background: linear-gradient(180deg, #2d5a7b 0%, #1d3d56 100%);
+      color: #fffaf0;
+      border-color: #142b3d;
+      box-shadow: 0 0 0 1px rgba(212, 166, 74, 0.45);
+    }
+
+    .atlas-btn.tts-settings-btn.needs-key {
+      background: linear-gradient(180deg, #f3d79b 0%, #d9ad55 100%);
+      color: #3a2308;
+      border-color: #8f6224;
+      font-weight: 700;
+    }
+
+    .tts-settings-popover {
+      position: fixed;
+      top: 66px;
+      right: 14px;
+      z-index: 48;
+      pointer-events: auto;
+      width: min(410px, calc(100vw - 24px));
+      max-height: min(82dvh, 560px);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(251, 244, 227, 0.99) 0%, rgba(238, 224, 194, 0.98) 100%);
+      border: 2px solid #6b4e2e;
+      box-shadow: 0 16px 40px rgba(24, 14, 6, 0.44), inset 0 0 0 1px rgba(255, 250, 238, 0.72);
+      border-radius: 7px;
+      color: var(--ink-dark);
+    }
+
+    .tts-settings-popover.open {
+      display: flex;
+    }
+
+    .tts-engine-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .tts-engine-pill {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 6px;
+      border-radius: 5px;
+      border: 1px solid rgba(74, 52, 30, 0.34);
+      background: rgba(255, 250, 238, 0.88);
+      color: var(--ink-dark);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .tts-engine-pill:hover {
+      border-color: var(--gold-accent);
+      background: #fffdf7;
+    }
+
+    .tts-engine-pill.active {
+      background: linear-gradient(180deg, #6e4e2e 0%, #4b331c 100%);
+      color: #fffaf0;
+      border-color: #362211;
+    }
+
+    .tts-local-notice {
+      margin-top: 7px;
+      padding: 6px 9px;
+      border-radius: 4px;
+      background: rgba(181, 134, 46, 0.12);
+      border: 1px solid rgba(158, 108, 36, 0.34);
+      border-left: 3px solid #b57a24;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      line-height: 1.48;
+      color: var(--ink-dark);
+      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tts-local-notice.highlighted {
+      background: rgba(178, 72, 46, 0.11);
+      border-color: rgba(158, 58, 46, 0.42);
+      border-left-color: #9e3a2e;
+      box-shadow: inset 0 0 0 1px rgba(158, 58, 46, 0.08);
+    }
+
+    .tts-local-notice-title {
+      font-weight: 700;
+      color: #7c4a12;
+      margin-bottom: 2px;
+    }
+
+    .tts-local-notice.highlighted .tts-local-notice-title {
+      color: #8f2d22;
+    }
+
+    .tts-local-notice-body {
+      color: var(--ink-mid);
+    }
+
+    .tts-key-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tts-aivis-params-box {
+      margin-top: 4px;
+      padding: 7px 9px;
+      border-radius: 5px;
+      background: rgba(255, 250, 238, 0.62);
+      border: 1px solid rgba(74, 52, 30, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tts-aivis-params-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tts-aivis-param-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tts-aivis-param-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      color: var(--ink-dark);
+    }
+
+    .tts-aivis-param-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--ink-mid);
+      white-space: nowrap;
+    }
+
+    .tts-aivis-slider {
+      width: 100%;
+      height: 16px;
+      margin: 0;
+      accent-color: #6e4e2e;
+      cursor: pointer;
+    }
+
+    .tts-aivis-details {
+      margin-top: 2px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(74, 52, 30, 0.22);
+    }
+
+    .tts-aivis-details > summary {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-mid);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+    }
+
+    .tts-aivis-details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tts-aivis-details > summary::before {
+      content: '▸ ';
+    }
+
+    .tts-aivis-details[open] > summary::before {
+      content: '▾ ';
+    }
+
+    .tts-aivis-details-body {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tts-key-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tts-key-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(74, 52, 30, 0.42);
+      background: rgba(255, 252, 244, 0.96);
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    .tts-key-input.masked {
+      -webkit-text-security: disc;
+    }
+
+    .tts-key-input:focus {
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 0 2px rgba(181, 134, 46, 0.2);
+    }
+
+    .tts-status-box {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      line-height: 1.48;
+      padding: 6px 9px;
+      border-radius: 4px;
+      background: rgba(255, 250, 238, 0.72);
+      border: 1px solid rgba(74, 52, 30, 0.24);
+      color: var(--ink-mid);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tts-status-voice {
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .tts-status-msg {
+      white-space: pre-line;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .tts-status-msg.warn {
+      color: #9e3a2e;
+      font-weight: 600;
+    }
+
+    .tts-status-msg.ok {
+      color: #2b6e58;
+      font-weight: 600;
+    }
+
+    body.night-mode .tts-settings-popover {
+      background: linear-gradient(180deg, rgba(31, 27, 23, 0.99) 0%, rgba(22, 19, 16, 0.98) 100%);
+      border-color: rgba(168, 138, 96, 0.45);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(212, 178, 120, 0.14);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .tts-engine-pill {
+      background: rgba(38, 33, 28, 0.88);
+      border-color: rgba(168, 138, 96, 0.28);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .tts-engine-pill:hover {
+      background: rgba(52, 45, 37, 0.96);
+      border-color: var(--gold-accent);
+    }
+
+    body.night-mode .tts-engine-pill.active {
+      background: linear-gradient(180deg, #63461f 0%, #422d12 100%);
+      color: #e6d3ad;
+      border-color: #8c6830;
+    }
+
+    body.night-mode .tts-local-notice {
+      background: rgba(166, 124, 59, 0.14);
+      border-color: rgba(186, 146, 82, 0.34);
+      border-left-color: #c99746;
+      color: #dfd0b4;
+    }
+
+    body.night-mode .tts-local-notice.highlighted {
+      background: rgba(184, 78, 62, 0.18);
+      border-color: rgba(216, 118, 102, 0.44);
+      border-left-color: #e08d80;
+      box-shadow: inset 0 0 0 1px rgba(224, 141, 128, 0.12);
+    }
+
+    body.night-mode .tts-local-notice-title {
+      color: #e6c07b;
+    }
+
+    body.night-mode .tts-local-notice.highlighted .tts-local-notice-title {
+      color: #f0a497;
+    }
+
+    body.night-mode .tts-local-notice-body {
+      color: #c9bda6;
+    }
+
+    body.night-mode .tts-key-input {
+      background: #1a1714;
+      border-color: rgba(168, 138, 96, 0.34);
+      color: #e2cfa8;
+    }
+
+    body.night-mode .tts-status-box {
+      background: rgba(34, 29, 24, 0.82);
+      border-color: rgba(168, 138, 96, 0.26);
+      color: var(--ink-mid);
+    }
+
+    body.night-mode .tts-aivis-params-box {
+      background: rgba(34, 29, 24, 0.72);
+      border-color: rgba(168, 138, 96, 0.28);
+    }
+
+    body.night-mode .tts-aivis-param-top {
+      color: #e2cfa8;
+    }
+
+    body.night-mode .tts-aivis-param-val,
+    body.night-mode .tts-aivis-details > summary {
+      color: #b8a484;
+    }
+
+    body.night-mode .tts-aivis-details {
+      border-top-color: rgba(168, 138, 96, 0.26);
+    }
+
+    body.night-mode .tts-aivis-slider {
+      accent-color: #d6a45b;
+    }
+
+    body.night-mode .tts-status-voice {
+      color: #e2cfa8;
+    }
+
+    body.night-mode .tts-status-msg.warn {
+      color: #e08d80;
+    }
+
+    body.night-mode .tts-status-msg.ok {
+      color: #7cc4a0;
+    }
+
+    body.night-mode .atlas-btn.tts-settings-btn.active {
+      background: linear-gradient(180deg, #2d5573 0%, #1d394f 100%);
+      color: #e6d8b8;
+      border-color: #6b96b5;
+    }
+
+    body.night-mode .atlas-btn.tts-settings-btn.needs-key {
+      background: linear-gradient(180deg, #6e5022 0%, #4d3615 100%);
+      color: #f3dfb6;
+      border-color: #a67c3b;
+    }
+
+    @media (max-width: 720px) {
+      .tts-settings-popover {
+        top: 50% !important;
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+        width: min(400px, calc(100vw - 20px));
+        max-height: 84dvh !important;
+      }
+    }
+
+    body.night-mode .atlas-btn.event-filter-btn.active {
+      background: linear-gradient(180deg, #2d5573 0%, #1d394f 100%);
+      color: #e6d8b8;
+      border-color: #6b96b5;
+      box-shadow: 0 0 0 1px rgba(107, 150, 181, 0.35);
+    }
+
+    body.night-mode .ticker-filter-btn {
+      background: rgba(38, 33, 28, 0.85);
+      border-color: rgba(168, 138, 96, 0.28);
+      color: var(--ink-mid);
+    }
+
+    body.night-mode .ticker-filter-btn:hover {
+      background: rgba(52, 45, 37, 0.95);
+      border-color: var(--gold-accent);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .ticker-filter-btn.active {
+      background: #2d5573;
+      color: #e6d8b8;
+      border-color: #6b96b5;
+    }
+
+    body.night-mode .ticker-empty {
+      background: rgba(32, 28, 23, 0.66);
+      border-color: rgba(168, 138, 96, 0.24);
+      color: var(--ink-light);
+    }
+
+    body.night-mode .event-filter-popover {
+      background: linear-gradient(180deg, rgba(31, 27, 23, 0.98) 0%, rgba(22, 19, 16, 0.98) 100%);
+      border-color: rgba(168, 138, 96, 0.42);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78), inset 0 0 0 1px rgba(166, 124, 59, 0.16);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .event-filter-header {
+      background: rgba(166, 124, 59, 0.12);
+      border-bottom-color: rgba(168, 138, 96, 0.24);
+    }
+
+    body.night-mode .event-filter-note {
+      background: rgba(166, 124, 59, 0.12);
+      color: var(--ink-mid);
+    }
+
+    body.night-mode .event-filter-preset-btn,
+    body.night-mode .event-filter-group-chip,
+    body.night-mode .event-filter-subcat-pill {
+      background: rgba(38, 33, 28, 0.88);
+      border-color: rgba(168, 138, 96, 0.28);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .event-filter-preset-btn:hover,
+    body.night-mode .event-filter-group-chip:hover {
+      background: rgba(50, 43, 36, 0.96);
+      border-color: var(--gold-accent);
+    }
+
+    body.night-mode .event-filter-preset-btn.active {
+      background: linear-gradient(180deg, #594426 0%, #3d2e18 100%);
+      color: #e6d3ad;
+      border-color: #8c6830;
+    }
+
+    body.night-mode .event-filter-group-chip.off,
+    body.night-mode .event-filter-subcat-pill.off {
+      background: rgba(24, 21, 18, 0.6);
+    }
+
+    body.night-mode .event-filter-group-status {
+      background: rgba(75, 130, 104, 0.24);
+      color: #9ed1b7;
+    }
+
+    body.night-mode .event-filter-group-chip.off .event-filter-group-status {
+      background: rgba(168, 138, 96, 0.14);
+      color: var(--ink-light);
+    }
+
+    body.night-mode .event-filter-group-chip.partial .event-filter-group-status {
+      background: rgba(166, 124, 59, 0.24);
+      color: #d8b878;
+    }
+
+    body.night-mode .event-filter-footer {
+      background: rgba(20, 17, 14, 0.86);
+      border-top-color: rgba(168, 138, 96, 0.22);
+    }
+
+    @media (max-width: 720px) {
+      .event-filter-popover {
+        top: auto;
+        right: 50%;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(50%);
+        width: calc(100vw - 16px);
+        max-height: 74dvh;
+      }
+      .event-filter-groups {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================================
+       Compact / Minimized UI Mode (スマホ・小画面向けコンパクトUIモード)
+       ===================================================================== */
+    .atlas-btn.compact-mode-btn {
+      background: linear-gradient(180deg, #983d30 0%, #6d261c 100%);
+      color: #fffaf0;
+      border: 1.5px solid #4c1710;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 2px 6px rgba(48, 16, 10, 0.28), inset 0 1px 0 rgba(255, 232, 210, 0.28);
+      text-shadow: 0 1px 1px rgba(34, 10, 6, 0.45);
+    }
+
+    .atlas-btn.compact-mode-btn:hover {
+      background: linear-gradient(180deg, #ab4739 0%, #7d2d22 100%);
+      border-color: var(--gold-bright);
+    }
+
+    body.night-mode .atlas-btn.compact-mode-btn {
+      background: linear-gradient(180deg, #883a30 0%, #5c221b 100%);
+      color: #fdf4e4;
+      border-color: rgba(218, 168, 104, 0.55);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 188, 0.16);
+    }
+
+    body.night-mode .atlas-btn.compact-mode-btn:hover {
+      background: linear-gradient(180deg, #9c453a 0%, #6d2921 100%);
+      border-color: #d4a64a;
+    }
+
+    .atlas-btn.compact-restore-btn {
+      display: none;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 36px;
+      box-shadow: var(--shadow-atlas), inset 0 0 0 1px rgba(255, 250, 238, 0.65);
+      border: 1.5px solid var(--border-ink);
+    }
+
+    .compact-focus-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px 4px 10px;
+      max-width: min(360px, calc(100vw - 20px));
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .compact-focus-dot {
+      display: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(44, 30, 18, 0.35);
+    }
+
+    .compact-focus-dot.visible {
+      display: inline-block;
+    }
+
+    .compact-focus-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .compact-focus-clear {
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 5px;
+      line-height: 1;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .compact-focus-clear:hover {
+      background: rgba(74, 52, 30, 0.12);
+      color: var(--ink-dark);
+    }
+
+    body.compact-ui #hud-root {
+      padding:
+        calc(10px + env(safe-area-inset-top, 0px))
+        calc(10px + env(safe-area-inset-right, 0px))
+        calc(10px + env(safe-area-inset-bottom, 0px))
+        calc(10px + env(safe-area-inset-left, 0px));
+    }
+
+    body.compact-ui .hud-top-row {
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    body.compact-ui .time-panel {
+      min-width: 0;
+      width: auto;
+      max-width: calc(100vw - 122px);
+      flex: 0 1 auto;
+      padding: 5px 10px;
+      gap: 0;
+    }
+
+    body.compact-ui .time-panel .progress-track,
+    body.compact-ui .time-panel .controls-row {
+      display: none;
+    }
+
+    body.compact-ui .time-panel .year-row {
+      gap: 7px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    body.compact-ui .time-panel .year-display {
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    body.compact-ui .time-panel .era-tag {
+      font-size: 11px;
+      padding: 2px 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 44vw;
+    }
+
+    body.compact-ui .action-bar {
+      padding: 0;
+      gap: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      flex-shrink: 0;
+    }
+
+    body.compact-ui .action-bar > * {
+      display: none !important;
+    }
+
+    body.compact-ui .action-bar > #btn-compact-restore {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    body.compact-ui .crisis-banner {
+      margin-top: 6px;
+      padding: 4px 10px;
+      width: min(360px, calc(100vw - 20px));
+    }
+
+    body.compact-ui .crisis-banner-sub {
+      display: none;
+    }
+
+    body.compact-ui .hud-bottom-row {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 6px;
+      width: 100%;
+    }
+
+    body.compact-ui .compact-focus-pill.visible {
+      display: inline-flex;
+    }
+
+    body.compact-ui:not(.compact-focus-card-on) .focus-card {
+      display: none !important;
+    }
+
+    body.compact-ui .ticker-panel {
+      width: min(460px, calc(100vw - 20px));
+      max-width: calc(100vw - 20px);
+      padding: 4px 6px;
+      gap: 0;
+    }
+
+    body.compact-ui .ticker-panel.is-empty {
+      display: none;
+    }
+
+    body.compact-ui .ticker-header {
+      display: none;
+    }
+
+    body.compact-ui .ticker-list {
+      max-height: none;
+      overflow: visible;
+      gap: 0;
+    }
+
+    body.compact-ui .ticker-item:nth-child(n + 2) {
+      display: none;
+    }
+
+    body.compact-ui .ticker-item {
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+    }
+
+    body.compact-ui .ticker-meta {
+      flex-shrink: 0;
+      gap: 5px;
+      font-size: 11px;
+    }
+
+    body.compact-ui .ticker-title {
+      font-size: 12px;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+
+    body.compact-ui .narration-subtitle-overlay {
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.night-mode .atlas-btn.compact-restore-btn {
+      box-shadow: var(--shadow-atlas), inset 0 0 0 1px rgba(196, 162, 108, 0.12);
+      border-color: rgba(168, 138, 96, 0.38);
+    }
+
+    body.night-mode .compact-focus-clear:hover {
+      background: rgba(168, 138, 96, 0.18);
+      color: var(--ink-dark);
+    }
+
+    @media (max-width: 720px), (pointer: coarse) {
+      body.compact-ui .atlas-btn.compact-restore-btn {
+        min-height: 40px;
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+      body.compact-ui .time-panel {
+        max-width: calc(100vw - 178px);
+      }
+      body.compact-ui .time-panel .year-display {
+        font-size: 14px;
+      }
+      body.compact-ui .time-panel .era-tag {
+        font-size: 10.5px;
+        max-width: 32vw;
+      }
+      body.compact-ui .narration-subtitle-overlay {
+        bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* =====================================================================
+       Auto-Focus Manual Pause Bar, Stat Ranks & Modals
+       ===================================================================== */
+    .atlas-btn.compact-restore-btn {
+      background: linear-gradient(180deg, #fbf0d5 0%, #e5cfa0 100%);
+      border-color: #8c6223;
+      color: var(--ink-dark);
+    }
+
+    .hud-status-strip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .status-pill-bar {
+      display: none;
+      pointer-events: auto;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px 10px;
+      max-width: min(560px, calc(100vw - 20px));
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--ink-dark);
+      background: linear-gradient(180deg, rgba(251, 244, 227, 0.95) 0%, rgba(238, 224, 194, 0.94) 100%);
+      border: 1.5px solid rgba(107, 78, 46, 0.55);
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(24, 14, 6, 0.24);
+    }
+
+    .status-pill-bar.visible {
+      display: inline-flex;
+    }
+
+    .status-pill-bar.subtle {
+      font-size: 10.5px;
+      padding: 3px 9px;
+      opacity: 0.88;
+    }
+
+    .status-pill-bar .atlas-btn {
+      padding: 2px 8px;
+      font-size: 11px;
+      border-radius: 999px;
+    }
+
+    /* Nation Stat Rank Badges & Legend */
+    .stat-val-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stat-rank-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #fffaf0;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stat-max-hint {
+      font-size: 9.5px;
+      color: var(--ink-light);
+      font-weight: 400;
+    }
+
+    .stat-rank-legend {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      color: var(--ink-light);
+      line-height: 1.35;
+      text-align: center;
+      background: rgba(74, 52, 30, 0.06);
+      border-radius: 3px;
+      padding: 3px 6px;
+    }
+
+    /* Confirm New World Modal */
+    #confirm-new-world-modal,
+    #past-worlds-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(24, 15, 7, 0.66);
+    }
+
+    #confirm-new-world-modal.open,
+    #past-worlds-modal.open {
+      display: flex;
+    }
+
+    .confirm-sheet {
+      width: min(440px, 100%);
+      background: linear-gradient(180deg, #fbf3e0 0%, #ede0c1 100%);
+      border: 2px solid #6b4e2e;
+      box-shadow: 0 18px 48px rgba(18, 10, 4, 0.58), inset 0 0 0 2px rgba(181, 134, 46, 0.25);
+      border-radius: 7px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--ink-dark);
+    }
+
+    .confirm-sheet h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .confirm-body {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-mid);
+    }
+
+    .confirm-note {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: #2f6e52;
+      background: rgba(47, 110, 82, 0.1);
+      border-left: 3px solid #2f6e52;
+      padding: 6px 9px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .atlas-btn.danger-confirm {
+      background: linear-gradient(180deg, #a63d32 0%, #7d2820 100%);
+      color: #fffaf0;
+      border-color: #591a14;
+      padding: 7px 14px;
+      font-size: 12.5px;
+    }
+
+    .atlas-btn.danger-confirm:hover {
+      background: linear-gradient(180deg, #b8473b 0%, #8f3026 100%);
+    }
+
+    /* Past Worlds History Modal */
+    .past-worlds-sheet {
+      width: min(880px, 100%);
+      height: min(84dvh, 700px);
+      background: linear-gradient(180deg, #faf2df 0%, #ede0c1 100%);
+      border: 2px solid #6b4e2e;
+      box-shadow: 0 18px 48px rgba(18, 10, 4, 0.58), inset 0 0 0 2px rgba(181, 134, 46, 0.25);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: var(--ink-dark);
+    }
+
+    .past-worlds-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-sans);
+    }
+
+    .past-world-card {
+      background: rgba(255, 250, 238, 0.85);
+      border: 1.5px solid rgba(74, 52, 30, 0.28);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .past-world-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .past-world-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .past-world-meta {
+      font-size: 11.5px;
+      color: var(--ink-mid);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .past-world-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .past-world-detail {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px dashed rgba(74, 52, 30, 0.25);
+      padding-top: 8px;
+      margin-top: 2px;
+    }
+
+    .past-world-card.expanded .past-world-detail {
+      display: flex;
+    }
+
+    .past-world-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .past-world-box {
+      background: rgba(246, 236, 214, 0.65);
+      border: 1px solid rgba(74, 52, 30, 0.18);
+      border-radius: 4px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .past-world-box-title {
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--ink-mid);
+      margin-bottom: 4px;
+      border-bottom: 1px solid rgba(74, 52, 30, 0.15);
+      padding-bottom: 2px;
+    }
+
+    .past-worlds-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--ink-light);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    body.night-mode .status-pill-bar {
+      background: linear-gradient(180deg, rgba(35, 30, 25, 0.96) 0%, rgba(25, 21, 18, 0.95) 100%);
+      border-color: rgba(168, 138, 96, 0.42);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .stat-rank-legend {
+      background: rgba(168, 138, 96, 0.12);
+      color: var(--ink-light);
+    }
+
+    body.night-mode .confirm-sheet,
+    body.night-mode .past-worlds-sheet {
+      background: linear-gradient(180deg, #211d18 0%, #171411 100%);
+      border-color: rgba(168, 138, 96, 0.45);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .confirm-note {
+      background: rgba(75, 130, 104, 0.18);
+      color: #9ed1b7;
+      border-left-color: #6ab08d;
+    }
+
+    body.night-mode .past-world-card {
+      background: rgba(34, 30, 25, 0.88);
+      border-color: rgba(168, 138, 96, 0.28);
+    }
+
+    body.night-mode .past-world-box {
+      background: rgba(24, 21, 18, 0.72);
+      border-color: rgba(168, 138, 96, 0.2);
+    }
+
+    @media (max-width: 720px) {
+      .past-world-subgrid {
+        grid-template-columns: 1fr;
+      }
+      .status-pill-bar {
+        font-size: 10.5px;
+        padding: 4px 8px;
+        border-radius: 8px;
+      }
+    }
+
+    /* =====================================================================
+       Pre-game Font Size Selector & HUD Bottom Docks
+       ===================================================================== */
+    .title-font-size-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 5px;
+      background: rgba(181, 134, 46, 0.12);
+      border: 1px solid rgba(74, 52, 30, 0.28);
+      font-family: var(--font-sans);
+    }
+
+    .title-font-size-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-mid);
+      white-space: nowrap;
+    }
+
+    .title-font-size-group {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .title-font-size-btn {
+      padding: 4px 11px;
+      font-size: 12.5px;
+      min-height: 30px;
+    }
+
+    body.night-mode .title-font-size-bar {
+      background: rgba(166, 124, 59, 0.14);
+      border-color: rgba(168, 138, 96, 0.3);
+    }
+
+    .hud-bottom-left-dock {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .hud-bottom-right-dock {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* =====================================================================
+       Always-Visible Rise & Fall Graph Widget (常時表示・栄枯盛衰ウィジェット)
+       ===================================================================== */
+    .atlas-btn.graph-widget-toggle-btn.active {
+      background: linear-gradient(180deg, #6e4e2e 0%, #4b331c 100%);
+      color: #fffaf0;
+      border-color: #362211;
+      box-shadow: 0 0 0 1px rgba(212, 166, 74, 0.45);
+    }
+
+    .atlas-btn.graph-auto-rotate-btn.active {
+      background: linear-gradient(180deg, #2f6e52 0%, #1f4d39 100%);
+      color: #fffaf0;
+      border-color: #163829;
+      box-shadow: 0 0 0 1px rgba(212, 166, 74, 0.42);
+    }
+
+    .graph-widget {
+      display: none;
+      flex-direction: column;
+      width: 356px;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      padding: 0;
+      pointer-events: auto;
+    }
+
+    .graph-widget.visible {
+      display: flex;
+    }
+
+    .graph-widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      padding: 6px 8px 5px;
+      background: rgba(181, 134, 46, 0.12);
+      border-bottom: 1px solid rgba(74, 52, 30, 0.2);
+      font-family: var(--font-sans);
+    }
+
+    .graph-widget-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .graph-widget-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-mid);
+      white-space: nowrap;
+    }
+
+    .graph-widget-metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fffaf0;
+      background: var(--metric-color, #8b5a2b);
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+      line-height: 1.45;
+      transition: filter 0.12s ease, transform 0.08s ease;
+    }
+
+    .graph-widget-metric-pill:hover {
+      filter: brightness(1.08);
+    }
+
+    .graph-widget-metric-pill:active {
+      transform: translateY(1px);
+    }
+
+    .graph-widget-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .graph-widget-icon-btn {
+      pointer-events: auto;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      background: rgba(255, 250, 238, 0.84);
+      border: 1px solid rgba(74, 52, 30, 0.34);
+      border-radius: 3px;
+      padding: 2px 5px;
+      cursor: pointer;
+      line-height: 1.25;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .graph-widget-icon-btn:hover {
+      background: #fffdf7;
+      border-color: var(--gold-accent);
+    }
+
+    .graph-widget-icon-btn.active {
+      background: linear-gradient(180deg, #2f6e52 0%, #1f4d39 100%);
+      color: #fffaf0;
+      border-color: #163829;
+    }
+
+    .graph-widget-interval-select {
+      pointer-events: auto;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      background: rgba(255, 250, 238, 0.88);
+      border: 1px solid rgba(74, 52, 30, 0.34);
+      border-radius: 3px;
+      padding: 1.5px 3px;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+
+    .graph-widget-interval-select:hover {
+      background: #fffdf7;
+      border-color: var(--gold-accent);
+    }
+
+    body.night-mode .graph-widget-interval-select {
+      background: rgba(42, 33, 25, 0.92);
+      color: #e6d7bd;
+      border-color: rgba(214, 188, 146, 0.28);
+    }
+
+    .graph-widget-canvas-wrap {
+      position: relative;
+      padding: 5px 7px 4px;
+      height: 126px;
+      width: 100%;
+    }
+
+    #graph-widget-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 3px;
+      background: rgba(255, 252, 244, 0.72);
+      border: 1px solid rgba(74, 52, 30, 0.18);
+      cursor: pointer;
+    }
+
+    .graph-widget-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 7px;
+      padding: 3px 8px 6px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      color: var(--ink-mid);
+      border-top: 1px solid rgba(74, 52, 30, 0.12);
+      background: rgba(255, 250, 238, 0.44);
+    }
+
+    .graph-widget-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      max-width: 138px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .graph-widget-legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* When focus-card is also open alongside graph-widget, limit focus-card height so both fit comfortably */
+    .hud-bottom-right-dock:has(.graph-widget.visible) .focus-card {
+      max-height: 40dvh;
+    }
+
+    /* Compact Mode ("パネルを閉じる" ON): Show a smaller mini graph widget */
+    body.compact-ui .hud-bottom-row {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    body.compact-ui .hud-bottom-left-dock {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    body.compact-ui .hud-bottom-right-dock {
+      flex: 0 0 auto;
+    }
+
+    body.compact-ui .graph-widget {
+      width: 224px;
+      max-width: 44vw;
+      opacity: 0.94;
+    }
+
+    body.compact-ui .graph-widget-header {
+      padding: 4px 6px 3px;
+      gap: 4px;
+    }
+
+    body.compact-ui .graph-widget-title {
+      display: none;
+    }
+
+    body.compact-ui .graph-widget-metric-pill {
+      font-size: 10px;
+      padding: 1px 6px;
+    }
+
+    body.compact-ui .graph-widget-icon-btn {
+      font-size: 9.5px;
+      padding: 1px 4px;
+    }
+
+    body.compact-ui .graph-widget-icon-btn[data-widget-step] {
+      display: none;
+    }
+
+    body.compact-ui .graph-widget-canvas-wrap {
+      height: 82px;
+      padding: 3px 5px;
+    }
+
+    body.compact-ui .graph-widget-legend {
+      padding: 2px 6px 4px;
+      font-size: 9.5px;
+      gap: 2px 5px;
+    }
+
+    body.compact-ui .graph-widget-legend-item:nth-child(n + 4) {
+      display: none;
+    }
+
+    /* Night Mode styling for Graph Widget */
+    body.night-mode .graph-widget-header {
+      background: rgba(166, 124, 59, 0.14);
+      border-bottom-color: rgba(168, 138, 96, 0.24);
+    }
+
+    body.night-mode .graph-widget-icon-btn {
+      background: rgba(38, 33, 28, 0.88);
+      border-color: rgba(168, 138, 96, 0.3);
+      color: var(--ink-dark);
+    }
+
+    body.night-mode .graph-widget-icon-btn:hover {
+      background: rgba(52, 45, 37, 0.96);
+      border-color: var(--gold-accent);
+    }
+
+    body.night-mode #graph-widget-canvas {
+      background: rgba(22, 19, 16, 0.9);
+      border-color: rgba(168, 138, 96, 0.22);
+    }
+
+    body.night-mode .graph-widget-legend {
+      background: rgba(24, 21, 18, 0.72);
+      border-top-color: rgba(168, 138, 96, 0.18);
+    }
+
+    @media (max-width: 720px) {
+      body:not(.compact-ui) .hud-bottom-left-dock,
+      body:not(.compact-ui) .hud-bottom-right-dock {
+        width: 100%;
+        align-items: stretch;
+      }
+      body:not(.compact-ui) .graph-widget {
+        width: 100%;
+        max-width: 100%;
+      }
+      body.compact-ui .hud-bottom-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      body.compact-ui .hud-bottom-right-dock {
+        align-self: flex-end;
+      }
+      body.compact-ui .graph-widget {
+        width: min(230px, calc(100vw - 20px));
+        max-width: calc(100vw - 20px);
+      }
+    }
+
+    /* =====================================================================
+       UI Font Size Scaling (文字サイズ設定: 標準 / 大 / 特大)
+       ===================================================================== */
+    body.font-size-large {
+      --ui-font-scale: 1.2;
+    }
+
+    body.font-size-xlarge {
+      --ui-font-scale: 1.42;
+    }
+
+    body.font-size-large .title-plaque,
+    body.font-size-xlarge .title-plaque {
+      max-width: min(620px, calc(100vw - 24px));
+    }
+
+    body.font-size-large .title-desc,
+    body.font-size-xlarge .title-desc {
+      font-size: calc(13.5px * var(--ui-font-scale));
+      max-width: 540px;
+    }
+
+    body.font-size-large .title-hints,
+    body.font-size-xlarge .title-hints {
+      font-size: calc(11.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .title-font-size-label,
+    body.font-size-xlarge .title-font-size-label,
+    body.font-size-large .title-font-size-btn,
+    body.font-size-xlarge .title-font-size-btn {
+      font-size: calc(12.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .atlas-btn,
+    body.font-size-xlarge .atlas-btn {
+      font-size: calc(12px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .atlas-btn.primary,
+    body.font-size-xlarge .atlas-btn.primary {
+      font-size: calc(15px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .speed-group .atlas-btn,
+    body.font-size-xlarge .speed-group .atlas-btn {
+      font-size: calc(11.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .hud-voice-select,
+    body.font-size-xlarge .hud-voice-select {
+      font-size: calc(11.5px * var(--ui-font-scale));
+      max-width: calc(160px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .bgm-vol-wrap,
+    body.font-size-xlarge .bgm-vol-wrap {
+      font-size: calc(11px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .time-panel,
+    body.font-size-xlarge .time-panel {
+      max-width: min(460px, calc(100vw - 28px));
+    }
+
+    body.font-size-large .year-display,
+    body.font-size-xlarge .year-display {
+      font-size: calc(20px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .era-tag,
+    body.font-size-xlarge .era-tag {
+      font-size: calc(12px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .world-mini-stats,
+    body.font-size-xlarge .world-mini-stats {
+      font-size: calc(11px * var(--ui-font-scale));
+      flex-wrap: wrap;
+    }
+
+    body.font-size-large .status-pill-bar,
+    body.font-size-xlarge .status-pill-bar {
+      font-size: calc(11.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .crisis-banner-head,
+    body.font-size-xlarge .crisis-banner-head {
+      font-size: calc(12.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .crisis-banner-sub,
+    body.font-size-xlarge .crisis-banner-sub {
+      font-size: calc(11px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .ticker-panel {
+      width: min(410px, calc(100vw - 28px));
+    }
+
+    body.font-size-xlarge .ticker-panel {
+      width: min(470px, calc(100vw - 28px));
+    }
+
+    body.font-size-large .ticker-list,
+    body.font-size-xlarge .ticker-list {
+      max-height: 210px;
+    }
+
+    body.font-size-large .ticker-header,
+    body.font-size-xlarge .ticker-header {
+      font-size: calc(11px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .ticker-meta,
+    body.font-size-xlarge .ticker-meta {
+      font-size: calc(10.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .ticker-title,
+    body.font-size-xlarge .ticker-title {
+      font-size: calc(12.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .cat-badge,
+    body.font-size-xlarge .cat-badge {
+      font-size: calc(10px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .ticker-filter-btn,
+    body.font-size-xlarge .ticker-filter-btn {
+      font-size: calc(10.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .narration-subtitle-overlay,
+    body.font-size-xlarge .narration-subtitle-overlay {
+      width: min(520px, calc(100vw - 20px));
+    }
+
+    body.compact-ui.font-size-large .narration-subtitle-overlay,
+    body.compact-ui.font-size-xlarge .narration-subtitle-overlay {
+      width: min(680px, calc(100vw - 20px));
+    }
+
+    body.font-size-large .narration-subtitle-text {
+      font-size: clamp(20px, 4.8vw, 24px);
+      max-height: calc(1.48em * 2 + 24px);
+    }
+
+    body.font-size-xlarge .narration-subtitle-text {
+      font-size: clamp(23px, 5.4vw, 28px);
+      max-height: calc(1.48em * 2 + 28px);
+    }
+
+    body.font-size-large .focus-card {
+      width: min(360px, calc(100vw - 28px));
+    }
+
+    body.font-size-xlarge .focus-card {
+      width: min(410px, calc(100vw - 28px));
+    }
+
+    body.font-size-large .focus-title,
+    body.font-size-xlarge .focus-title {
+      font-size: calc(17px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .focus-subtitle,
+    body.font-size-xlarge .focus-subtitle {
+      font-size: calc(11.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .genre-pill,
+    body.font-size-xlarge .genre-pill {
+      font-size: calc(10.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .stat-grid,
+    body.font-size-xlarge .stat-grid,
+    body.font-size-large .focus-events,
+    body.font-size-xlarge .focus-events {
+      font-size: calc(11.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .stat-label-row,
+    body.font-size-xlarge .stat-label-row,
+    body.font-size-large .focus-section-title,
+    body.font-size-xlarge .focus-section-title,
+    body.font-size-large .focus-chip,
+    body.font-size-xlarge .focus-chip {
+      font-size: calc(11px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .stat-rank-badge,
+    body.font-size-xlarge .stat-rank-badge,
+    body.font-size-large .stat-max-hint,
+    body.font-size-xlarge .stat-max-hint,
+    body.font-size-large .stat-rank-legend,
+    body.font-size-xlarge .stat-rank-legend {
+      font-size: calc(10px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .compact-focus-pill,
+    body.font-size-xlarge .compact-focus-pill {
+      font-size: calc(12.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .focus-subtitle-former,
+    body.font-size-xlarge .focus-subtitle-former {
+      font-size: calc(10.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .focus-meta-block,
+    body.font-size-xlarge .focus-meta-block,
+    body.font-size-large .focus-quote-block,
+    body.font-size-xlarge .focus-quote-block {
+      font-size: calc(11.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .focus-graph-btn,
+    body.font-size-xlarge .focus-graph-btn {
+      font-size: calc(12px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .focus-book-btn,
+    body.font-size-xlarge .focus-book-btn {
+      font-size: calc(13px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .focus-inline-jump-btn,
+    body.font-size-xlarge .focus-inline-jump-btn {
+      font-size: calc(10px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .perspective-box,
+    body.font-size-xlarge .perspective-box,
+    body.font-size-large .prohibition-banner,
+    body.font-size-xlarge .prohibition-banner {
+      font-size: calc(11px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .perspective-head,
+    body.font-size-xlarge .perspective-head,
+    body.font-size-large .prohibition-banner-sub,
+    body.font-size-xlarge .prohibition-banner-sub {
+      font-size: calc(10.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .prohibition-banner-head,
+    body.font-size-xlarge .prohibition-banner-head {
+      font-size: calc(11.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .prohibition-banner-rem,
+    body.font-size-xlarge .prohibition-banner-rem,
+    body.font-size-large .stat-banned-tag,
+    body.font-size-xlarge .stat-banned-tag {
+      font-size: calc(10px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .graph-widget:not(.compact-force) {
+      width: min(410px, calc(100vw - 28px));
+    }
+
+    body.font-size-xlarge .graph-widget:not(.compact-force) {
+      width: min(470px, calc(100vw - 28px));
+    }
+
+    body.font-size-large .graph-widget-title,
+    body.font-size-xlarge .graph-widget-title,
+    body.font-size-large .graph-widget-metric-pill,
+    body.font-size-xlarge .graph-widget-metric-pill {
+      font-size: calc(11px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .graph-widget-icon-btn,
+    body.font-size-xlarge .graph-widget-icon-btn,
+    body.font-size-large .graph-widget-interval-select,
+    body.font-size-xlarge .graph-widget-interval-select,
+    body.font-size-large .graph-widget-legend,
+    body.font-size-xlarge .graph-widget-legend {
+      font-size: calc(10.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .graph-widget-legend-item,
+    body.font-size-xlarge .graph-widget-legend-item {
+      max-width: calc(138px * var(--ui-font-scale));
+    }
+
+    body.compact-ui.font-size-large .graph-widget,
+    body.compact-ui.font-size-xlarge .graph-widget {
+      width: min(calc(240px * var(--ui-font-scale)), 48vw);
+    }
+
+    body.font-size-large .map-tooltip,
+    body.font-size-xlarge .map-tooltip {
+      font-size: calc(11.5px * var(--ui-font-scale));
+      max-width: 320px;
+    }
+
+    body.font-size-large .map-tooltip-title,
+    body.font-size-xlarge .map-tooltip-title {
+      font-size: calc(13px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .map-tooltip-meta,
+    body.font-size-xlarge .map-tooltip-meta {
+      font-size: calc(11px * var(--ui-font-scale));
+    }
+
+    /* Modals Font Size Scaling */
+    body.font-size-large .archive-header h2,
+    body.font-size-xlarge .archive-header h2,
+    body.font-size-large .graph-header h2,
+    body.font-size-xlarge .graph-header h2,
+    body.font-size-large .hero-codex-header h2,
+    body.font-size-xlarge .hero-codex-header h2,
+    body.font-size-large .miracle-header-title h2,
+    body.font-size-xlarge .miracle-header-title h2,
+    body.font-size-large .book-title,
+    body.font-size-xlarge .book-title {
+      font-size: calc(20px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .archive-tab-btn,
+    body.font-size-xlarge .archive-tab-btn,
+    body.font-size-large .atlas-input,
+    body.font-size-xlarge .atlas-input,
+    body.font-size-large .atlas-select,
+    body.font-size-xlarge .atlas-select,
+    body.font-size-large .cat-pill,
+    body.font-size-xlarge .cat-pill,
+    body.font-size-large .archive-footer,
+    body.font-size-xlarge .archive-footer,
+    body.font-size-large .graph-footer,
+    body.font-size-xlarge .graph-footer,
+    body.font-size-large .graph-legend-chip,
+    body.font-size-xlarge .graph-legend-chip,
+    body.font-size-large .graph-tooltip,
+    body.font-size-xlarge .graph-tooltip,
+    body.font-size-large .hero-codex-sub,
+    body.font-size-xlarge .hero-codex-sub,
+    body.font-size-large .hero-codex-footer,
+    body.font-size-xlarge .hero-codex-footer,
+    body.font-size-large .miracle-target-bar,
+    body.font-size-xlarge .miracle-target-bar,
+    body.font-size-large .miracle-footer,
+    body.font-size-xlarge .miracle-footer,
+    body.font-size-large .book-toolbar,
+    body.font-size-xlarge .book-toolbar {
+      font-size: calc(12px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .archive-entry,
+    body.font-size-xlarge .archive-entry,
+    body.font-size-large .archive-entry-desc,
+    body.font-size-xlarge .archive-entry-desc,
+    body.font-size-large .archive-dual-cell,
+    body.font-size-xlarge .archive-dual-cell,
+    body.font-size-large .miracle-card-desc,
+    body.font-size-xlarge .miracle-card-desc,
+    body.font-size-large .confirm-body,
+    body.font-size-xlarge .confirm-body,
+    body.font-size-large .past-world-box,
+    body.font-size-xlarge .past-world-box,
+    body.font-size-large .past-world-meta,
+    body.font-size-xlarge .past-world-meta,
+    body.font-size-large .hero-episode,
+    body.font-size-xlarge .hero-episode,
+    body.font-size-large .hero-quote-box,
+    body.font-size-xlarge .hero-quote-box,
+    body.font-size-large .book-chapter-prose,
+    body.font-size-xlarge .book-chapter-prose,
+    body.font-size-large .book-epigraph,
+    body.font-size-xlarge .book-epigraph {
+      font-size: calc(13px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .archive-entry-title,
+    body.font-size-xlarge .archive-entry-title,
+    body.font-size-large .hero-card-name,
+    body.font-size-xlarge .hero-card-name,
+    body.font-size-large .miracle-card-title,
+    body.font-size-xlarge .miracle-card-title,
+    body.font-size-large .past-world-title,
+    body.font-size-xlarge .past-world-title,
+    body.font-size-large .book-chapter-head,
+    body.font-size-xlarge .book-chapter-head,
+    body.font-size-large .confirm-sheet h3,
+    body.font-size-xlarge .confirm-sheet h3 {
+      font-size: calc(16px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .event-filter-title,
+    body.font-size-xlarge .event-filter-title {
+      font-size: calc(14.5px * var(--ui-font-scale));
+    }
+
+    body.font-size-large .event-filter-note,
+    body.font-size-xlarge .event-filter-note,
+    body.font-size-large .tts-local-notice,
+    body.font-size-xlarge .tts-local-notice,
+    body.font-size-large .event-filter-section-label,
+    body.font-size-xlarge .event-filter-section-label,
+    body.font-size-large .event-filter-preset-btn,
+    body.font-size-xlarge .event-filter-preset-btn,
+    body.font-size-large .event-filter-group-top,
+    body.font-size-xlarge .event-filter-group-top,
+    body.font-size-large .event-filter-group-desc,
+    body.font-size-xlarge .event-filter-group-desc,
+    body.font-size-large .event-filter-subcat-pill,
+    body.font-size-xlarge .event-filter-subcat-pill,
+    body.font-size-large .event-filter-footer,
+    body.font-size-xlarge .event-filter-footer {
+      font-size: calc(11.5px * var(--ui-font-scale));
+    }
+
+    body.compact-ui.font-size-large .time-panel .year-display,
+    body.compact-ui.font-size-xlarge .time-panel .year-display {
+      font-size: calc(15px * var(--ui-font-scale));
+    }
+
+    body.compact-ui.font-size-large .time-panel .era-tag,
+    body.compact-ui.font-size-xlarge .time-panel .era-tag {
+      font-size: calc(11px * var(--ui-font-scale));
+    }
+
+    body.compact-ui.font-size-large .ticker-title,
+    body.compact-ui.font-size-xlarge .ticker-title {
+      font-size: calc(12.5px * var(--ui-font-scale));
+    }
+
+    /* =====================================================================
+       Portrait / Narrow Mobile Refinements
+       1) Prominent sticky "パネルを閉じる" bar at top of expanded action-bar
+       2) Full-width always-visible graph widget in compact mode + subtitle clearance
+       ===================================================================== */
+    @media (max-width: 720px), (orientation: portrait) and (max-width: 900px) {
+      body:not(.compact-ui) .action-bar {
+        max-height: 26dvh;
+      }
+
+      body:not(.compact-ui) .action-bar > #btn-compact-mode {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        flex: 1 0 100%;
+        width: 100%;
+        min-height: 38px;
+        padding: 7px 12px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 2px;
+      }
+
+      body.compact-ui .hud-bottom-row {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-end;
+        gap: 6px;
+        width: 100%;
+      }
+
+      body.compact-ui .hud-bottom-left-dock {
+        width: 100%;
+        align-items: stretch;
+      }
+
+      body.compact-ui .compact-focus-pill {
+        align-self: flex-start;
+        max-width: 100%;
+      }
+
+      body.compact-ui .ticker-panel {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      body.compact-ui .hud-bottom-right-dock {
+        width: 100%;
+        align-self: stretch;
+        align-items: stretch;
+      }
+
+      body.compact-ui .graph-widget,
+      body.compact-ui.font-size-large .graph-widget,
+      body.compact-ui.font-size-xlarge .graph-widget {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      body.compact-ui .graph-widget-title {
+        display: inline;
+      }
+
+      body.compact-ui .graph-widget-canvas-wrap {
+        height: 86px;
+        padding: 4px 6px;
+      }
+
+      body.compact-ui .graph-widget-legend-item:nth-child(n + 4) {
+        display: inline-flex;
+      }
+
+      body.compact-ui .graph-widget-legend-item:nth-child(n + 5) {
+        display: none;
+      }
+
+      /* Keep narration subtitle cleanly above the compact ticker + full-width graph stack */
+      body.compact-ui.graph-widget-open .narration-subtitle-overlay {
+        bottom: calc(206px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.compact-ui.graph-widget-open:has(.compact-focus-pill.visible) .narration-subtitle-overlay {
+        bottom: calc(240px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.compact-ui.graph-widget-open:has(.ticker-panel.is-empty) .narration-subtitle-overlay {
+        bottom: calc(162px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.compact-ui.graph-widget-open.font-size-large .narration-subtitle-overlay,
+      body.compact-ui.graph-widget-open.font-size-xlarge .narration-subtitle-overlay {
+        bottom: calc(226px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* =====================================================================
+       Always-Visible Focus Info Widget in Compact Mode (コンパクト時常時情報)
+       ===================================================================== */
+    .atlas-btn.compact-focus-card-toggle-btn.active {
+      background: linear-gradient(180deg, #6e4e2e 0%, #4b331c 100%);
+      color: #fffaf0;
+      border-color: #362211;
+      box-shadow: 0 0 0 1px rgba(212, 166, 74, 0.45);
+    }
+
+    body.night-mode .atlas-btn.compact-focus-card-toggle-btn.active {
+      background: linear-gradient(180deg, #7d5b35 0%, #52381d 100%);
+      border-color: rgba(218, 178, 102, 0.52);
+      color: #fff8ea;
+    }
+
+    /* Hide redundant focus pill when the full focus-card is shown in compact mode */
+    body.compact-ui.compact-focus-card-on:has(.focus-card.visible) .compact-focus-pill {
+      display: none !important;
+    }
+
+    /* Compact focus-card styling (Desktop landscape & base): compact height showing all 6 nation stats */
+    body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card {
+      width: min(304px, 44vw);
+      max-width: calc(100vw - 24px);
+      max-height: 186px;
+      padding: 6px 9px;
+      gap: 4px;
+      opacity: 0.95;
+      overflow-y: auto;
+    }
+
+    body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock .focus-card {
+      width: min(340px, 46vw);
+      max-height: 204px;
+    }
+
+    body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock .focus-card {
+      width: min(370px, 48vw);
+      max-height: 220px;
+    }
+
+    /* Helper classes for focus-card sub-elements so --ui-font-scale applies cleanly */
+    .focus-subtitle-former {
+      margin-top: 2px;
+      font-size: 10.5px;
+    }
+
+    .focus-meta-block {
+      font-size: 11px;
+      font-family: var(--font-sans);
+      color: var(--ink-mid);
+      line-height: 1.55;
+    }
+
+    .focus-quote-block {
+      font-size: 11.5px;
+      font-style: italic;
+      color: var(--ink-mid);
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    .focus-graph-btn {
+      width: 100%;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .focus-book-btn {
+      width: 100%;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .focus-inline-jump-btn {
+      padding: 1px 5px;
+      font-size: 10px;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .focus-header {
+      padding-bottom: 3px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .focus-title {
+      font-size: calc(13.5px * var(--ui-font-scale));
+      line-height: 1.2;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .focus-subtitle {
+      font-size: calc(9.8px * var(--ui-font-scale));
+      margin-top: 1px;
+      line-height: 1.25;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card #btn-unfocus {
+      padding: 2px 6px;
+      font-size: calc(10.5px * var(--ui-font-scale));
+      min-height: 24px;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .focus-badges {
+      gap: 3px;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .genre-pill {
+      font-size: calc(9.5px * var(--ui-font-scale));
+      padding: 1px 5px;
+      line-height: 1.25;
+    }
+
+    /* Hide bulky action buttons and banners above the 6-stat grid in compact mode */
+    body.compact-ui.compact-focus-card-on .focus-card .miracle-trigger-btn,
+    body.compact-ui.compact-focus-card-on .focus-card [data-open-graph],
+    body.compact-ui.compact-focus-card-on .focus-card .prohibition-banner,
+    body.compact-ui.compact-focus-card-on .focus-card .stat-max-hint {
+      display: none !important;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .stat-grid {
+      gap: 3px 8px;
+      font-size: calc(10.5px * var(--ui-font-scale));
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .stat-item {
+      gap: 1.5px;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .stat-label-row {
+      font-size: calc(10px * var(--ui-font-scale));
+      line-height: 1.2;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .stat-rank-badge {
+      font-size: calc(8.5px * var(--ui-font-scale));
+      padding: 0 3px;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .stat-bar {
+      height: 4px;
+    }
+
+    body.compact-ui.compact-focus-card-on .focus-card .stat-rank-legend {
+      font-size: calc(9px * var(--ui-font-scale));
+      margin-top: 1px;
+    }
+
+    /* Narrow / Portrait Mobile: full-width info widget, or 50% / 50% side-by-side with always-on graph */
+    @media (max-width: 720px), (orientation: portrait) and (max-width: 900px) {
+      body.compact-ui .hud-bottom-right-dock:not(:has(> .visible)) {
+        display: none;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card,
+      body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock .focus-card,
+      body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock .focus-card {
+        width: 100%;
+        max-width: 100%;
+        max-height: 186px;
+      }
+
+      body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock .focus-card {
+        max-height: 200px;
+      }
+
+      body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock .focus-card {
+        max-height: 214px;
+      }
+
+      /* Both Always-On Graph AND Always-On Info Widget visible -> 50% / 50% side-by-side */
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 6px;
+        align-items: stretch;
+        width: 100%;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget,
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-card {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 178px;
+        max-height: 178px;
+      }
+
+      body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget,
+      body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-card {
+        height: 192px;
+        max-height: 192px;
+      }
+
+      body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget,
+      body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-card {
+        height: 204px;
+        max-height: 204px;
+      }
+
+      /* Side-by-side 50% Graph Widget refinements */
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget-header {
+        padding: 3px 5px;
+        gap: 2px 3px;
+        flex-wrap: nowrap;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget-title,
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget-interval-select {
+        display: none;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget-metric-pill {
+        font-size: 9.5px;
+        padding: 1px 5px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget-icon-btn {
+        font-size: 9px;
+        padding: 1px 3.5px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget-canvas-wrap {
+        flex: 1 1 auto;
+        height: auto;
+        min-height: 76px;
+        padding: 3px 4px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget-legend {
+        padding: 2px 4px 3px;
+        font-size: 9px;
+        gap: 2px 4px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget-legend-item {
+        max-width: 78px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .graph-widget-legend-item:nth-child(n + 3) {
+        display: none;
+      }
+
+      /* Side-by-side 50% Focus Card refinements so all 6 nation stats fit cleanly without wrapping */
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-card {
+        padding: 5px 6px;
+        gap: 3px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-header > div {
+        min-width: 0;
+        flex: 1;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-title {
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-subtitle {
+        font-size: 9px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) #btn-unfocus {
+        padding: 1px 4px;
+        font-size: 9.5px;
+        min-height: 20px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .focus-badges {
+        gap: 2px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .genre-pill {
+        font-size: 8.5px;
+        padding: 1px 4px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .stat-grid {
+        gap: 3px 5px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .stat-label-row {
+        font-size: 9.5px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock:has(.graph-widget.visible):has(.focus-card.visible) .stat-rank-badge {
+        display: none;
+      }
+
+      /* Narration subtitle clearance when compact focus-card is visible on narrow portrait */
+      body.compact-ui.compact-focus-card-on:has(.focus-card.visible) .narration-subtitle-overlay {
+        bottom: calc(238px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.compact-ui.compact-focus-card-on:has(.focus-card.visible):has(.ticker-panel.is-empty) .narration-subtitle-overlay {
+        bottom: calc(198px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.compact-ui.compact-focus-card-on.font-size-large:has(.focus-card.visible) .narration-subtitle-overlay,
+      body.compact-ui.compact-focus-card-on.font-size-xlarge:has(.focus-card.visible) .narration-subtitle-overlay {
+        bottom: calc(254px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* =====================================================================
+       Wide / Landscape (PC & Tablet) HUD Layout Refinements
+       1) Compact-mode ticker wraps full event text with generous width/height
+       2) Always-on graph widget anchored stably at top-right (never jumps)
+       3) Focus info widget auto-sizes to fit all content without scrollbars
+          when vertical space suffices; scrolls only when space is insufficient
+       4) Font size setting (--ui-font-scale) applied consistently to widgets
+       ===================================================================== */
+    @media (orientation: landscape) and (min-width: 760px) {
+      /* Right-side column anchored from below top controls to bottom edge */
+      .hud-bottom-right-dock {
+        position: fixed;
+        top: var(--hud-right-top, 72px);
+        right: calc(14px + env(safe-area-inset-right, 0px));
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        z-index: 11;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: flex-start;
+        gap: 10px;
+        max-width: min(520px, 46vw);
+      }
+
+      body.compact-ui .hud-bottom-right-dock {
+        right: calc(10px + env(safe-area-inset-right, 0px));
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+
+      /* Always-on graph widget: pinned at top of right column so it never jumps */
+      .hud-bottom-right-dock .graph-widget,
+      body.compact-ui .hud-bottom-right-dock .graph-widget,
+      body.font-size-large .hud-bottom-right-dock .graph-widget,
+      body.font-size-xlarge .hud-bottom-right-dock .graph-widget,
+      body.compact-ui.font-size-large .hud-bottom-right-dock .graph-widget,
+      body.compact-ui.font-size-xlarge .hud-bottom-right-dock .graph-widget {
+        flex: 0 0 auto;
+        width: min(calc(340px * var(--ui-font-scale)), 36vw);
+        max-width: 100%;
+        opacity: 0.96;
+      }
+
+      /* Keep top-center status strip & crisis banner clear of the right-side column */
+      .hud-status-strip,
+      .crisis-banner {
+        margin-right: calc(var(--hud-right-col-width, 0px) + 12px);
+        max-width: calc(100vw - var(--hud-right-col-width, 0px) - 40px);
+      }
+
+      /* Wide/landscape narration caption: dynamically sized & positioned in open map space
+         clear of bottom-left ticker/cookie area, right-side widgets, and top HUD */
+      .narration-subtitle-overlay,
+      body.font-size-large .narration-subtitle-overlay,
+      body.font-size-xlarge .narration-subtitle-overlay,
+      body.compact-ui .narration-subtitle-overlay,
+      body.compact-ui.font-size-large .narration-subtitle-overlay,
+      body.compact-ui.font-size-xlarge .narration-subtitle-overlay {
+        left: var(--subtitle-left, calc((100vw - var(--hud-right-col-width, 0px)) / 2));
+        width: var(--subtitle-width, min(960px, calc(100vw - var(--hud-right-col-width, 0px) - 36px)));
+        bottom: var(--subtitle-bottom, calc(18px + env(safe-area-inset-bottom, 0px)));
+      }
+
+      .narration-subtitle-text {
+        padding: 12px 22px;
+        font-size: clamp(17px, 1.55vw, 21px);
+        line-height: 1.5;
+        -webkit-line-clamp: 4;
+        max-height: var(--subtitle-max-height, calc(1.5em * 4 + 28px));
+      }
+
+      body.font-size-large .narration-subtitle-text {
+        padding: 13px 24px;
+        font-size: clamp(20px, 1.9vw, 25px);
+        line-height: 1.5;
+        -webkit-line-clamp: 4;
+        max-height: var(--subtitle-max-height, calc(1.5em * 4 + 32px));
+      }
+
+      body.font-size-xlarge .narration-subtitle-text {
+        padding: 14px 26px;
+        font-size: clamp(23px, 2.25vw, 30px);
+        line-height: 1.5;
+        -webkit-line-clamp: 4;
+        max-height: var(--subtitle-max-height, calc(1.5em * 4 + 36px));
+      }
+
+      body.compact-ui .hud-bottom-right-dock .graph-widget-header {
+        padding: 6px 8px 5px;
+        gap: 4px 6px;
+      }
+
+      body.compact-ui .hud-bottom-right-dock .graph-widget-title {
+        display: inline;
+        font-size: calc(11px * var(--ui-font-scale));
+      }
+
+      body.compact-ui .hud-bottom-right-dock .graph-widget-metric-pill {
+        font-size: calc(11px * var(--ui-font-scale));
+        padding: 1px 7px;
+      }
+
+      body.compact-ui .hud-bottom-right-dock .graph-widget-icon-btn,
+      body.compact-ui .hud-bottom-right-dock .graph-widget-interval-select {
+        font-size: calc(10.5px * var(--ui-font-scale));
+        padding: 2px 5px;
+      }
+
+      body.compact-ui .hud-bottom-right-dock .graph-widget-icon-btn[data-widget-step] {
+        display: inline-flex;
+      }
+
+      .hud-bottom-right-dock .graph-widget-canvas-wrap,
+      body.compact-ui .hud-bottom-right-dock .graph-widget-canvas-wrap {
+        height: calc(122px * (0.75 + 0.25 * var(--ui-font-scale)));
+        padding: 5px 7px 4px;
+      }
+
+      body.compact-ui .hud-bottom-right-dock .graph-widget-legend {
+        padding: 3px 8px 6px;
+        font-size: calc(10.5px * var(--ui-font-scale));
+        gap: 3px 7px;
+      }
+
+      body.compact-ui .hud-bottom-right-dock .graph-widget-legend-item:nth-child(n + 4) {
+        display: inline-flex;
+      }
+
+      /* Focus info widget (both expanded & compact-focus-card-on):
+         Auto-fit all content with NO scrollbar when vertical space is sufficient;
+         constrain & scroll ONLY when remaining vertical space is exceeded. */
+      .hud-bottom-right-dock .focus-card,
+      .hud-bottom-right-dock:has(.graph-widget.visible) .focus-card,
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card,
+      body.compact-ui.compact-focus-card-on.font-size-large .hud-bottom-right-dock .focus-card,
+      body.compact-ui.compact-focus-card-on.font-size-xlarge .hud-bottom-right-dock .focus-card,
+      body.font-size-large .hud-bottom-right-dock .focus-card,
+      body.font-size-xlarge .hud-bottom-right-dock .focus-card {
+        flex: 0 1 auto;
+        min-height: 0;
+        height: auto;
+        max-height: 100%;
+        margin-top: auto;
+        overflow-y: auto;
+        width: min(calc(324px * var(--ui-font-scale)), 36vw);
+        max-width: 100%;
+        padding: 10px 12px;
+        gap: 7px;
+      }
+
+      /* Apply full scaled font sizes to focus-card in compact mode on wide screens */
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .focus-header {
+        padding-bottom: 6px;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .focus-title {
+        font-size: calc(17px * var(--ui-font-scale));
+        line-height: 1.25;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .focus-subtitle {
+        font-size: calc(11.5px * var(--ui-font-scale));
+        margin-top: 2px;
+        line-height: 1.35;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card #btn-unfocus {
+        padding: 4px 8px;
+        font-size: calc(12px * var(--ui-font-scale));
+        min-height: auto;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .focus-badges {
+        gap: 5px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .genre-pill {
+        font-size: calc(10.5px * var(--ui-font-scale));
+        padding: 2px 6px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .stat-grid {
+        gap: 5px 10px;
+        font-size: calc(11.5px * var(--ui-font-scale));
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .stat-item {
+        gap: 2px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .stat-label-row {
+        font-size: calc(11px * var(--ui-font-scale));
+        line-height: 1.3;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .stat-rank-badge {
+        font-size: calc(9.5px * var(--ui-font-scale));
+        padding: 0 4px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .stat-bar {
+        height: 5px;
+      }
+
+      body.compact-ui.compact-focus-card-on .hud-bottom-right-dock .focus-card .stat-rank-legend {
+        font-size: calc(10px * var(--ui-font-scale));
+        margin-top: 2px;
+      }
+
+      /* Left-side bottom dock stays clear of fixed right column and bottom-left platform cookie button */
+      .hud-bottom-left-dock {
+        max-width: calc(100vw - var(--hud-right-col-width, 0px) - 42px);
+        margin-bottom: 44px;
+      }
+
+      /* Compact mode event ticker on wide screens: show full event text without ellipsis */
+      body.compact-ui .ticker-panel {
+        width: min(calc(560px * var(--ui-font-scale)), calc(100vw - var(--hud-right-col-width, 0px) - 42px));
+        max-width: 100%;
+        padding: 6px 10px;
+        gap: 2px;
+      }
+
+      body.compact-ui .ticker-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        padding: 6px 9px;
+      }
+
+      body.compact-ui .ticker-meta {
+        gap: 6px;
+        font-size: calc(11px * var(--ui-font-scale));
+      }
+
+      body.compact-ui .ticker-title {
+        font-size: calc(12.5px * var(--ui-font-scale));
+        line-height: 1.42;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        width: 100%;
+      }
+
+      /* Wide landscape narration subtitle bottom/width/height are dynamically computed via CSS custom properties */
+    }
+
+    /* Short landscape screens (e.g. landscape phone 844x390): keep graph & subtitle compact vertically */
+    @media (orientation: landscape) and (min-width: 760px) and (max-height: 480px) {
+      .hud-bottom-left-dock {
+        margin-bottom: 0;
+      }
+      .narration-subtitle-text,
+      body.font-size-large .narration-subtitle-text,
+      body.font-size-xlarge .narration-subtitle-text {
+        padding: 8px 16px;
+        -webkit-line-clamp: 2;
+      }
+      .hud-bottom-right-dock .graph-widget-canvas-wrap,
+      body.compact-ui .hud-bottom-right-dock .graph-widget-canvas-wrap {
+        height: 76px;
+        padding: 3px 5px;
+      }
+      .hud-bottom-right-dock {
+        gap: 6px;
+      }
+    }
+
+    /* Bottom-left app title plaque: visible only on wide landscape screens where the event widget
+       is raised above the bottom-left Cookie button area */
+    .hud-bottom-left-title {
+      display: none;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (orientation: landscape) and (min-width: 760px) and (min-height: 481px) {
+      .hud-bottom-left-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        position: fixed;
+        left: calc(156px + env(safe-area-inset-left, 0px));
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        z-index: 10;
+        max-width: calc(100vw - var(--hud-right-col-width, 0px) - 180px);
+        padding: 5px 12px;
+        border-radius: 5px;
+        background: linear-gradient(180deg, rgba(249, 241, 222, 0.9) 0%, rgba(236, 221, 189, 0.88) 100%);
+        border: 1px solid rgba(92, 64, 38, 0.45);
+        box-shadow: 0 2px 8px rgba(42, 26, 12, 0.18), inset 0 0 0 1px rgba(255, 250, 238, 0.55);
+        font-family: var(--font-serif);
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        line-height: 1.25;
+        color: #462e17;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hud-bottom-left-title::before {
+        content: '✦';
+        font-size: 10px;
+        color: #a87923;
+        flex-shrink: 0;
+      }
+
+      body.compact-ui .hud-bottom-left-title {
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+
+      body.night-mode .hud-bottom-left-title {
+        background: linear-gradient(180deg, rgba(24, 30, 44, 0.9) 0%, rgba(16, 21, 33, 0.88) 100%);
+        border-color: rgba(196, 162, 92, 0.36);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(212, 184, 120, 0.12);
+        color: #e2d1ae;
+      }
+
+      body.night-mode .hud-bottom-left-title::before {
+        color: #d4aa54;
+      }
+    }
+  </style>
+<script src="https://www.gstatic.com/pillowfort/storage/v1.js" crossorigin="anonymous"></script></head>
+<body>
+  <canvas id="map-canvas"></canvas>
+  <div id="map-tooltip" class="map-tooltip"></div>
+
+  <!-- Live HUD -->
+  <div id="hud-root" style="display: none;">
+    <div class="hud-top-row">
+      <div class="atlas-panel time-panel">
+        <div class="year-row">
+          <div class="year-display" id="hud-year">紀元 0年</div>
+          <div class="era-tag" id="hud-era">黎明の時代</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="hud-progress"></div>
+        </div>
+        <div class="controls-row">
+          <div class="speed-group" id="speed-controls">
+            <button class="atlas-btn" data-speed="0" title="一時停止">❚❚</button>
+            <button class="atlas-btn" data-speed="0.05" title="極スロー（0.05倍速）">0.05x</button>
+            <button class="atlas-btn active" data-speed="0.25" title="超スロー（ラジオ速度）">0.25x</button>
+            <button class="atlas-btn" data-speed="0.5" title="ゆっくり">0.5x</button>
+            <button class="atlas-btn" data-speed="1" title="通常速度">1x</button>
+            <button class="atlas-btn" data-speed="2" title="2倍速">2x</button>
+            <button class="atlas-btn" data-speed="5" title="5倍速">5x</button>
+            <button class="atlas-btn" data-speed="10" title="10倍速">10x</button>
+            <button class="atlas-btn full-narration-btn" data-speed="full_narration" title="イベントの読み上げが終わるまで時間を止め、読み上げ完了後に次のイベントへ進みます">全読み上げ</button>
+          </div>
+          <div class="world-mini-stats" id="hud-mini-stats">
+            <span>国家: 0</span>
+            <span>記録: 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="atlas-panel action-bar">
+        <button class="atlas-btn compact-mode-btn" id="btn-compact-mode" aria-pressed="false" title="操作パネルを折りたたんで地図を広く表示します">⊟ パネルを閉じる ▲</button>
+        <button class="atlas-btn compact-restore-btn" id="btn-compact-restore" title="速度変更・神の奇跡・歴史年表などの操作パネルを開きます">⊞ 操作パネルを開く</button>
+        <button class="atlas-btn miracle-btn" id="btn-miracle" title="一時停止して国家や人物に神の奇跡を起こします">✨ 神の奇跡</button>
+        <button class="atlas-btn" id="btn-hero-codex" title="歴史の転換点で活躍した英雄・奇才・天才のエピソードと名言図鑑を開きます">📜 英雄録</button>
+        <button class="atlas-btn" id="btn-graph" title="各国の国力・人口・技術レベルの推移グラフを表示します">📈 栄枯盛衰</button>
+        <button class="atlas-btn graph-widget-toggle-btn" id="btn-graph-widget-toggle" aria-pressed="false" title="画面端に栄枯盛衰グラフを常時表示します">📊 常時グラフ</button>
+        <button class="atlas-btn compact-focus-card-toggle-btn" id="btn-compact-focus-card-toggle" aria-pressed="false" title="操作パネルを閉じた状態（コンパクト表示）でも、自動フォーカスや選択した国家・人物・遺跡などの情報ウィジェットを常時表示します">📋 常時情報</button>
+        <button class="atlas-btn" id="btn-archive">歴史年表</button>
+        <button class="atlas-btn" id="btn-past-worlds" title="これまでに観測した過去の世界の記録を振り返ります">🗺 過去の世界</button>
+        <button class="atlas-btn" id="btn-reset-cam">全体表示</button>
+        <button class="atlas-btn" id="btn-new-world">新しい世界</button>
+        <select id="hud-font-size-select" class="hud-voice-select" aria-label="文字サイズ" title="画面全体の文字サイズを切り替えます">
+          <option value="normal">文字: 標準</option>
+          <option value="large">文字: 大</option>
+          <option value="xlarge">文字: 特大</option>
+        </select>
+        <button class="atlas-btn night-mode-btn" id="btn-night-mode" aria-pressed="false" title="画面の眩しさを抑え、眠る前にも快適な暗色テーマに切り替えます">🌙 ナイトモード</button>
+        <div class="narration-control-group">
+          <button class="atlas-btn active" id="btn-narration" title="出来事を淡々と日本語で読み上げます">朗読: ON</button>
+          <button class="atlas-btn event-filter-btn" id="btn-event-filter" aria-expanded="false" title="リアルタイム表示・朗読するイベントの種類を絞り込みます（歴史年表には全記録が残ります）">🔍 表示フィルタ</button>
+          <button class="atlas-btn auto-focus-btn active" id="btn-auto-focus" aria-pressed="true" title="朗読中のイベント発生地や人物・建造物へ自動でズーム＆フォーカスします（ドラッグ操作で一時停止します）">🎯 自動フォーカス: ON</button>
+          <button class="atlas-btn active" id="btn-autofocus-bar-toggle" aria-pressed="true" title="画面上の「自動フォーカス追従中」ステータスバーの表示・非表示を切り替えます">追従バー: 表示</button>
+          <select id="narration-voice-select" class="hud-voice-select" aria-label="朗読パーソナリティの声とトーン" title="朗読パーソナリティの声とトーンを選択">
+            <option value="deep_male">声: 渋い男性</option>
+            <option value="calm_female">声: 落ち着いた女性</option>
+            <option value="sleep_whisper">声: 入眠ささやき</option>
+            <option value="historian">声: 歴史家風</option>
+            <option value="midnight_dj">声: 深夜ラジオDJ</option>
+          </select>
+          <select id="tts-engine-select" class="hud-voice-select" aria-label="朗読TTSエンジン" title="朗読に使用するTTSエンジンを選択（Google Cloud TTS / Gemini TTS / AivisSpeech はローカルPC実行が必要）">
+            <option value="browser">TTS: ブラウザ標準</option>
+            <option value="google_cloud">TTS: Google Cloud</option>
+            <option value="gemini">TTS: Gemini TTS</option>
+            <option value="aivisspeech">TTS: AivisSpeech</option>
+          </select>
+          <button class="atlas-btn tts-settings-btn" id="btn-tts-settings" aria-expanded="false" title="Google Cloud TTS / Gemini TTS のAPIキー設定とテスト朗読">🔑 TTS設定</button>
+        </div>
+        <button class="atlas-btn" id="btn-audio">BGM: ON</button>
+        <label class="bgm-vol-wrap" title="BGM音量">
+          <span>音量</span>
+          <input type="range" id="bgm-volume" class="bgm-vol-slider" min="0" max="100" value="34">
+        </label>
+      </div>
+    </div>
+
+    <!-- Contextual Status Strip: Auto-Focus Manual Pause Notice -->
+    <div class="hud-status-strip">
+      <div class="status-pill-bar" id="autofocus-status-bar" aria-live="polite">
+        <span id="autofocus-status-text">✋ 手動操作のため自動フォーカスを一時停止中</span>
+        <button class="atlas-btn" id="btn-autofocus-resume">🎯 再開</button>
+        <button class="atlas-btn" id="btn-autofocus-disable">OFFにする</button>
+        <button class="atlas-btn" id="btn-autofocus-hide-bar" title="このステータスバーを非表示にします（操作パネルの「追従バー」で再表示できます）">非表示</button>
+      </div>
+    </div>
+
+    <!-- Active Global Crisis Banner (clickable to jump to epicenter) -->
+    <div class="crisis-banner" id="crisis-banner" title="クリックで発生地へ移動">
+      <div class="crisis-banner-head">
+        <span id="crisis-banner-title">【世界的脅威】</span>
+        <span id="crisis-banner-progress-text">対処進捗 0%</span>
+      </div>
+      <div class="crisis-progress-track">
+        <div class="crisis-progress-fill" id="crisis-banner-progress"></div>
+      </div>
+      <div class="crisis-banner-sub">
+        <span id="crisis-banner-coalition">国際共闘連合：</span>
+        <span>クリックで発生地へ移動</span>
+      </div>
+    </div>
+
+    <!-- Real-Time Event & Narration Filter Popover -->
+    <div class="event-filter-popover" id="event-filter-popover" role="dialog" aria-label="表示・朗読イベントのフィルタ">
+      <div class="event-filter-header">
+        <div class="event-filter-title">🔍 表示・朗読イベントのフィルタ</div>
+        <button class="atlas-btn" id="btn-event-filter-close" style="padding:3px 8px; font-size:11.5px;">閉じる</button>
+      </div>
+      <div class="event-filter-body">
+        <div class="event-filter-note">
+          リアルタイムの「世界の出来事」と朗読（自動フォーカス・字幕含む）のみを絞り込みます。歴史年表・英雄録・各国や人物の詳細は常に全記録を参照できます。
+        </div>
+        <div>
+          <div class="event-filter-section-label">クイック切替（プリセット）</div>
+          <div class="event-filter-presets" id="event-filter-presets"></div>
+        </div>
+        <div>
+          <div class="event-filter-section-label">カテゴリグループ（タップでON / OFF）</div>
+          <div class="event-filter-groups" id="event-filter-groups"></div>
+        </div>
+        <details class="event-filter-details">
+          <summary>詳細カテゴリを個別に調整（全19種）</summary>
+          <div class="event-filter-subcats" id="event-filter-subcats"></div>
+        </details>
+      </div>
+      <div class="event-filter-footer">
+        <span id="event-filter-summary">すべて表示中（19 / 19種）</span>
+        <div style="display:flex; gap:5px;">
+          <button class="atlas-btn" id="btn-event-filter-none" style="padding:3px 8px; font-size:11px;">全解除</button>
+          <button class="atlas-btn" id="btn-event-filter-all" style="padding:3px 8px; font-size:11px;">すべてON</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom-row">
+      <div class="hud-bottom-left-dock">
+        <div class="atlas-panel compact-focus-pill" id="compact-focus-pill" aria-live="polite" title="クリックでフォーカス対象へ移動">
+          <span class="compact-focus-dot" id="compact-focus-dot"></span>
+          <span class="compact-focus-label" id="compact-focus-label"></span>
+          <button class="compact-focus-clear" id="btn-compact-unfocus" title="フォーカス解除" aria-label="フォーカス解除">✕</button>
+        </div>
+
+        <div class="atlas-panel ticker-panel" id="ticker-panel">
+          <div class="ticker-header">
+            <span>世界の出来事（クリックで移動）</span>
+            <span class="ticker-header-right">
+              <button class="ticker-filter-btn" id="btn-ticker-filter" title="表示・朗読するイベントをフィルタリング">フィルタ</button>
+              <span id="ticker-count">0件</span>
+            </span>
+          </div>
+          <div class="ticker-list" id="ticker-list"></div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-left-title" id="hud-bottom-left-title" aria-hidden="true">CHRONICLE ATLAS ～ 仮想世界歴程 ～</div>
+
+      <div class="hud-bottom-right-dock">
+        <div class="atlas-panel graph-widget" id="graph-widget" aria-label="栄枯盛衰常時グラフ">
+          <div class="graph-widget-header">
+            <div class="graph-widget-title-group">
+              <span class="graph-widget-title">📈 栄枯盛衰</span>
+              <button class="graph-widget-metric-pill" id="btn-graph-widget-metric" title="クリックで次の指標へ切替">国力</button>
+            </div>
+            <div class="graph-widget-controls">
+              <button class="graph-widget-icon-btn" id="btn-graph-widget-prev" data-widget-step="-1" title="前の指標" aria-label="前の指標">◀</button>
+              <button class="graph-widget-icon-btn" id="btn-graph-widget-next" data-widget-step="1" title="次の指標" aria-label="次の指標">▶</button>
+              <button class="graph-widget-icon-btn active" id="btn-graph-widget-rotate" aria-pressed="true" title="表示項目の自動ローテーション切替">🔄 自動</button>
+              <select id="graph-widget-interval" class="graph-widget-interval-select" aria-label="自動切替間隔" title="指標の自動切替間隔（5秒〜60秒）">
+                <option value="5">5秒</option>
+                <option value="10">10秒</option>
+                <option value="15">15秒</option>
+                <option value="20">20秒</option>
+                <option value="25">25秒</option>
+                <option value="30">30秒</option>
+                <option value="35">35秒</option>
+                <option value="40">40秒</option>
+                <option value="45">45秒</option>
+                <option value="50">50秒</option>
+                <option value="55">55秒</option>
+                <option value="60" selected>60秒</option>
+              </select>
+              <button class="graph-widget-icon-btn" id="btn-graph-widget-expand" title="詳細な栄枯盛衰グラフを開く" aria-label="拡大">⤢</button>
+              <button class="graph-widget-icon-btn" id="btn-graph-widget-close" title="常時グラフを非表示" aria-label="閉じる">✕</button>
+            </div>
+          </div>
+          <div class="graph-widget-canvas-wrap">
+            <canvas id="graph-widget-canvas" title="クリックで詳細グラフを開く"></canvas>
+          </div>
+          <div class="graph-widget-legend" id="graph-widget-legend"></div>
+        </div>
+
+        <div class="atlas-panel focus-card" id="focus-card"></div>
+      </div>
+    </div>
+
+    <!-- Live Narration Subtitle Overlay (max 2 lines, bottom-center, non-blocking) -->
+    <div class="narration-subtitle-overlay" id="narration-subtitle" aria-live="polite" aria-atomic="true">
+      <div class="narration-subtitle-text" id="narration-subtitle-text"></div>
+    </div>
+  </div>
+
+  <!-- Title Overlay over live map -->
+  <div id="title-overlay">
+    <div class="title-plaque">
+      <div class="title-ornament">CHRONICLE ATLAS</div>
+      <h1 class="title-main">クロニクルアトラス</h1>
+      <p class="title-desc">
+        大河のほとりに芽生えた文明が、興隆と戦争、科学と魔法、世界的脅威との共闘や天変地異を経て五千年の歴史を紡ぐ架空世界地図。チルなBGMとゆっくり朗読でラジオ感覚でも見守れます。
+      </p>
+      <div class="title-font-size-bar" id="title-font-size-bar" role="group" aria-label="文字サイズ設定">
+        <span class="title-font-size-label">文字サイズ：</span>
+        <div class="title-font-size-group">
+          <button type="button" class="atlas-btn title-font-size-btn active" data-font-size="normal" aria-pressed="true">標準</button>
+          <button type="button" class="atlas-btn title-font-size-btn" data-font-size="large" aria-pressed="false">大</button>
+          <button type="button" class="atlas-btn title-font-size-btn" data-font-size="xlarge" aria-pressed="false">特大</button>
+        </div>
+      </div>
+      <div class="title-actions">
+        <button class="atlas-btn primary" id="btn-start">観測を始める</button>
+        <button class="atlas-btn" id="btn-title-reroll" style="padding: 10px 16px;">別の地図を生成</button>
+        <button class="atlas-btn" id="btn-title-past-worlds" style="padding: 10px 14px; display: none;">🗺 過去の世界</button>
+        <button class="atlas-btn" id="btn-title-tts-settings" style="padding: 10px 14px;">🎙 朗読TTS設定</button>
+        <button class="atlas-btn night-mode-btn" id="btn-title-night-mode" aria-pressed="false" style="padding: 10px 14px;">🌙 ナイトモード</button>
+      </div>
+      <div class="title-hints">ドラッグ / WASDで移動・ホイールで拡大縮小・国や人物をクリックで追跡</div>
+    </div>
+  </div>
+
+  <!-- TTS Engine & API Key Settings Popover (accessible from HUD & Title Screen) -->
+  <div class="tts-settings-popover" id="tts-settings-popover" role="dialog" aria-label="朗読TTSエンジン設定">
+    <div class="event-filter-header">
+      <div class="event-filter-title">🎙 朗読TTSエンジン設定</div>
+      <button type="button" class="atlas-btn" id="btn-tts-settings-close" style="padding:3px 8px; font-size:11.5px;">閉じる</button>
+    </div>
+    <div class="event-filter-body">
+      <div>
+        <div class="event-filter-section-label">使用する音声エンジン</div>
+        <div class="tts-engine-pills" id="tts-engine-pills" role="group" aria-label="TTSエンジン選択">
+          <button type="button" class="tts-engine-pill active" data-tts-engine="browser">ブラウザ標準</button>
+          <button type="button" class="tts-engine-pill" data-tts-engine="google_cloud">Google Cloud<br>TTS</button>
+          <button type="button" class="tts-engine-pill" data-tts-engine="gemini">Gemini TTS</button>
+          <button type="button" class="tts-engine-pill" data-tts-engine="aivisspeech">AivisSpeech<br>(ローカル)</button>
+        </div>
+        <div class="tts-local-notice" id="tts-local-notice" role="note">
+          <div class="tts-local-notice-title">⚠ ローカルPC実行が必要です（Google Cloud / Gemini / AivisSpeech）</div>
+          <div class="tts-local-notice-body">
+            Google Cloud TTS・Gemini TTS・ローカル AivisSpeech は、オンラインプレビュー環境からは直接実行できません。ローカルPC上で実行してご利用ください。
+          </div>
+        </div>
+      </div>
+
+      <div id="tts-browser-note" class="event-filter-note">
+        端末・ブラウザ内蔵の日本語音声（Web Speech API）を使用します。APIキー不要でオンラインプレビュー上でもすぐに朗読できます。より自然な日本語・読み間違いの少ない朗読には、ローカルPC環境で Google Cloud TTS や Gemini TTS をお選びください。
+      </div>
+
+      <div id="tts-google-voice-section" class="tts-key-section" style="display: none;">
+        <div class="event-filter-section-label">Google Cloud 音声（日本語ボイス）</div>
+        <div class="tts-key-row">
+          <select id="tts-google-voice-select" class="atlas-select" style="flex:1; min-width:0; font-size:11.5px; padding:4px 8px;" aria-label="Google Cloud TTS 音声選択">
+            <option value="auto">プリセット連動（自動）</option>
+            <optgroup label="Neural2（高品質・自然）">
+              <option value="ja-JP-Neural2-B">ja-JP-Neural2-B（女性・落ち着いた声）</option>
+              <option value="ja-JP-Neural2-C">ja-JP-Neural2-C（男性・明瞭な声）</option>
+              <option value="ja-JP-Neural2-D">ja-JP-Neural2-D（男性・低めで渋い声）</option>
+            </optgroup>
+            <optgroup label="WaveNet（滑らか・自然）">
+              <option value="ja-JP-Wavenet-A">ja-JP-Wavenet-A（女性・柔らかめ）</option>
+              <option value="ja-JP-Wavenet-B">ja-JP-Wavenet-B（女性・標準）</option>
+              <option value="ja-JP-Wavenet-C">ja-JP-Wavenet-C（男性・標準）</option>
+              <option value="ja-JP-Wavenet-D">ja-JP-Wavenet-D（男性・低め）</option>
+            </optgroup>
+            <optgroup label="Standard（標準・軽量）">
+              <option value="ja-JP-Standard-A">ja-JP-Standard-A（女性・標準A）</option>
+              <option value="ja-JP-Standard-B">ja-JP-Standard-B（女性・標準B）</option>
+              <option value="ja-JP-Standard-C">ja-JP-Standard-C（男性・標準C）</option>
+              <option value="ja-JP-Standard-D">ja-JP-Standard-D（男性・標準D）</option>
+            </optgroup>
+          </select>
+          <button type="button" class="atlas-btn" id="btn-tts-google-voice-preview" style="padding:4px 8px; font-size:11px; white-space:nowrap;">🔊 試聴</button>
+        </div>
+      </div>
+
+      <div id="tts-aivisspeech-section" class="tts-key-section" style="display: none;">
+        <div class="event-filter-section-label">AivisSpeech Engine 接続先URL</div>
+        <div class="tts-key-row">
+          <input type="text" id="tts-aivisspeech-url-input" class="tts-key-input" autocomplete="off" spellcheck="false" placeholder="http://127.0.0.1:10101 または /aivis">
+          <button type="button" class="atlas-btn" id="btn-tts-aivisspeech-refresh" style="padding:4px 8px; font-size:11px; white-space:nowrap;">🔄 接続・更新</button>
+        </div>
+        <div class="event-filter-section-label" style="margin-top:4px;">話者・スタイル（AivisSpeech）</div>
+        <div class="tts-key-row">
+          <select id="tts-aivisspeech-speaker-select" class="atlas-select" style="flex:1; min-width:0; font-size:11.5px; padding:4px 8px;" aria-label="AivisSpeech 話者・スタイル選択">
+            <option value="auto">プリセット連動（自動）</option>
+          </select>
+          <button type="button" class="atlas-btn" id="btn-tts-aivisspeech-preview" style="padding:4px 8px; font-size:11px; white-space:nowrap;">🔊 試聴</button>
+        </div>
+
+        <div class="tts-aivis-params-box" id="tts-aivisspeech-params-box">
+          <div class="tts-aivis-params-header">
+            <div class="event-filter-section-label" style="margin:0;">音声パラメータ調整（プリセット基準の補正）</div>
+            <button type="button" class="atlas-btn" id="btn-tts-aivisspeech-reset-params" style="padding:2px 7px; font-size:10.5px; white-space:nowrap;">↺ 初期値に戻す</button>
+          </div>
+
+          <div class="tts-aivis-param-row">
+            <div class="tts-aivis-param-top">
+              <label for="tts-aivis-param-speedScale">話速（スピード）</label>
+              <span class="tts-aivis-param-val" data-aivis-param-val="speedScale">×1.00 (実効 0.96)</span>
+            </div>
+            <input type="range" id="tts-aivis-param-speedScale" class="tts-aivis-slider" data-aivis-param="speedScale" min="0.50" max="1.50" step="0.05" value="1.00">
+          </div>
+
+          <div class="tts-aivis-param-row">
+            <div class="tts-aivis-param-top">
+              <label for="tts-aivis-param-tempoDynamicsScale">テンポの緩急</label>
+              <span class="tts-aivis-param-val" data-aivis-param-val="tempoDynamicsScale">×1.00 (実効 0.96)</span>
+            </div>
+            <input type="range" id="tts-aivis-param-tempoDynamicsScale" class="tts-aivis-slider" data-aivis-param="tempoDynamicsScale" min="0.00" max="2.00" step="0.05" value="1.00">
+          </div>
+
+          <div class="tts-aivis-param-row">
+            <div class="tts-aivis-param-top">
+              <label for="tts-aivis-param-intonationScale">感情・抑揚</label>
+              <span class="tts-aivis-param-val" data-aivis-param-val="intonationScale">×1.00 (実効 0.95)</span>
+            </div>
+            <input type="range" id="tts-aivis-param-intonationScale" class="tts-aivis-slider" data-aivis-param="intonationScale" min="0.00" max="2.00" step="0.05" value="1.00">
+          </div>
+
+          <div class="tts-aivis-param-row">
+            <div class="tts-aivis-param-top">
+              <label for="tts-aivis-param-pitchScale">声高（ピッチ ※0.00推奨）</label>
+              <span class="tts-aivis-param-val" data-aivis-param-val="pitchScale">+0.00 (実効 0.00)</span>
+            </div>
+            <input type="range" id="tts-aivis-param-pitchScale" class="tts-aivis-slider" data-aivis-param="pitchScale" min="-0.15" max="0.15" step="0.01" value="0.00">
+          </div>
+
+          <div class="tts-aivis-param-row">
+            <div class="tts-aivis-param-top">
+              <label for="tts-aivis-param-volumeScale">声量（音量）</label>
+              <span class="tts-aivis-param-val" data-aivis-param-val="volumeScale">×1.00 (実効 1.00)</span>
+            </div>
+            <input type="range" id="tts-aivis-param-volumeScale" class="tts-aivis-slider" data-aivis-param="volumeScale" min="0.20" max="2.00" step="0.05" value="1.00">
+          </div>
+
+          <details class="tts-aivis-details" id="tts-aivisspeech-details">
+            <summary>詳細設定（句読点の間・開始/終了無音）</summary>
+            <div class="tts-aivis-details-body">
+              <div class="tts-aivis-param-row">
+                <div class="tts-aivis-param-top">
+                  <label for="tts-aivis-param-pauseLengthScale">句読点の間</label>
+                  <span class="tts-aivis-param-val" data-aivis-param-val="pauseLengthScale">×1.00 (実効 0.95)</span>
+                </div>
+                <input type="range" id="tts-aivis-param-pauseLengthScale" class="tts-aivis-slider" data-aivis-param="pauseLengthScale" min="0.30" max="2.50" step="0.05" value="1.00">
+              </div>
+
+              <div class="tts-aivis-param-row">
+                <div class="tts-aivis-param-top">
+                  <label for="tts-aivis-param-prePhonemeLength">開始無音（語頭ノイズ対策）</label>
+                  <span class="tts-aivis-param-val" data-aivis-param-val="prePhonemeLength">+0.00s (実効 0.03s)</span>
+                </div>
+                <input type="range" id="tts-aivis-param-prePhonemeLength" class="tts-aivis-slider" data-aivis-param="prePhonemeLength" min="-0.04" max="0.30" step="0.01" value="0.00">
+              </div>
+
+              <div class="tts-aivis-param-row">
+                <div class="tts-aivis-param-top">
+                  <label for="tts-aivis-param-postPhonemeLength">終了無音（語尾ノイズ対策）</label>
+                  <span class="tts-aivis-param-val" data-aivis-param-val="postPhonemeLength">+0.00s (実効 0.04s)</span>
+                </div>
+                <input type="range" id="tts-aivis-param-postPhonemeLength" class="tts-aivis-slider" data-aivis-param="postPhonemeLength" min="-0.05" max="0.30" step="0.01" value="0.00">
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="tts-aivis-params-box" id="tts-aivisspeech-dict-box">
+          <div class="tts-aivis-params-header">
+            <div class="event-filter-section-label" style="margin:0;">ユーザー辞書（難読語・誤読防止）</div>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <button type="button" class="atlas-btn" id="btn-tts-aivisspeech-sync-dict" style="padding:2px 7px; font-size:10.5px; white-space:nowrap;">📖 辞書を再同期</button>
+              <button type="button" class="atlas-btn" id="btn-tts-aivisspeech-download-dict" style="padding:2px 7px; font-size:10.5px; white-space:nowrap;">⬇ 辞書JSON保存</button>
+            </div>
+          </div>
+          <div class="event-filter-note" id="tts-aivisspeech-dict-status" style="margin:0; font-size:10.5px;">
+            AivisSpeech 接続時に未登録の難読語（陽炎・玉響など）を自動登録します（既存のユーザー登録語は上書きしません）。
+          </div>
+        </div>
+
+        <div class="event-filter-note" id="tts-aivisspeech-note">
+          APIキー不要・無料で利用できます。文単位の先読み合成と難読語補正により、低遅延・高品質に朗読します。CORSエラーが出る場合は同梱の <code>node tools/aivis-proxy-server.mjs</code> 経由（接続先 <code>/aivis</code>）または <code>--cors_policy_mode all</code> をご利用ください。
+        </div>
+      </div>
+
+      <div id="tts-key-section" class="tts-key-section" style="display: none;">
+        <div class="event-filter-section-label" id="tts-key-label">APIキー</div>
+        <div class="tts-key-row">
+          <input type="text" id="tts-api-key-input" class="tts-key-input masked" autocomplete="off" spellcheck="false" placeholder="AIza...">
+          <button type="button" class="atlas-btn" id="btn-tts-key-toggle" style="padding:4px 8px; font-size:11px;">表示</button>
+          <button type="button" class="atlas-btn" id="btn-tts-key-clear" style="padding:4px 8px; font-size:11px;">消去</button>
+        </div>
+        <div class="event-filter-note" id="tts-key-note">
+          APIキーが必要です（お使いのブラウザ内に保存されます）。同一文章のメモリキャッシュや高速進行時の重複抑制によりAPIリクエスト回数を節約します。
+        </div>
+      </div>
+
+      <div class="tts-status-box" id="tts-status-box">
+        <div class="tts-status-voice" id="tts-status-voice">現在の音声: 渋い男性 → ブラウザ標準</div>
+        <div class="tts-status-msg" id="tts-status-msg">ステータス: ブラウザ標準TTSを使用中</div>
+      </div>
+    </div>
+    <div class="event-filter-footer">
+      <button type="button" class="atlas-btn" id="btn-tts-test" style="padding:4px 10px; font-size:11.5px;">🔊 テスト朗読</button>
+      <button type="button" class="atlas-btn" id="btn-tts-settings-done" style="padding:4px 10px; font-size:11.5px;">完了</button>
+    </div>
+  </div>
+
+  <!-- Chronicle Archive & 5000-Year Ending Modal -->
+  <div id="archive-modal">
+    <div class="archive-sheet">
+      <div class="archive-header">
+        <h2 id="archive-title">世界史クロニクル・アーカイブ</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="atlas-btn" id="btn-archive-hero-codex">📜 英雄録</button>
+          <button class="atlas-btn" id="btn-archive-graph">📈 栄枯盛衰グラフ</button>
+          <button class="atlas-btn" id="btn-archive-new-world" style="display:none;">新しい世界を観測</button>
+          <button class="atlas-btn" id="btn-archive-close">閉じる</button>
+        </div>
+      </div>
+
+      <div class="ending-banner" id="ending-banner">
+        <div style="font-size:15px; font-weight:700; color:var(--ink-dark);" id="ending-headline">
+          五千年の大河はここに結実した — 歴史の総括
+        </div>
+        <div style="font-size:12.5px; color:var(--ink-mid); margin-top:3px;" id="ending-epilogue"></div>
+        <div class="ending-summary-grid" id="ending-summary-grid"></div>
+      </div>
+
+      <div class="archive-filters">
+        <div class="archive-view-tabs">
+          <button class="archive-tab-btn active" id="btn-archive-tab-all">📚 すべての記録</button>
+          <button class="archive-tab-btn highlight-tab" id="btn-archive-tab-highlights">★ ハイライト／ブックマークのみ (0)</button>
+        </div>
+        <div class="filter-row">
+          <input type="text" id="filter-search" class="atlas-input" placeholder="キーワード検索（例：国家統合、分裂、同盟、文化伝播、宇宙開発、量子魔法、音楽...）">
+          <select id="filter-nation" class="atlas-select">
+            <option value="">すべての国家</option>
+          </select>
+          <select id="filter-person" class="atlas-select">
+            <option value="">すべての人物</option>
+          </select>
+        </div>
+        <div class="cat-pills" id="filter-cats"></div>
+      </div>
+
+      <div class="archive-list" id="archive-list"></div>
+
+      <div class="archive-footer">
+        <span id="archive-result-count">0件の記録</span>
+        <span>イベントの「地図で見る」で発生地へ移動できます</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rise and Fall (栄枯盛衰) Nation History Graph Modal -->
+  <div id="graph-modal">
+    <div class="graph-sheet">
+      <div class="graph-header">
+        <h2 id="graph-title">栄枯盛衰グラフ — 国家の興亡と推移</h2>
+        <button class="atlas-btn" id="btn-graph-close">閉じる</button>
+      </div>
+      <div class="graph-toolbar">
+        <div class="graph-tab-group" id="graph-metric-tabs">
+          <button class="atlas-btn graph-metric-btn active" data-metric="power" style="--metric-color:#8b5a2b"><span class="graph-metric-dot"></span>国力</button>
+          <button class="atlas-btn graph-metric-btn" data-metric="population" style="--metric-color:#5c7a3b"><span class="graph-metric-dot"></span>人口</button>
+          <button class="atlas-btn graph-metric-btn" data-metric="techLevel" style="--metric-color:#2c688a"><span class="graph-metric-dot"></span>科学</button>
+          <button class="atlas-btn graph-metric-btn" data-metric="magicLevel" style="--metric-color:#7d4b8a"><span class="graph-metric-dot"></span>魔導</button>
+          <button class="atlas-btn graph-metric-btn" data-metric="cultureLevel" style="--metric-color:#b5862e"><span class="graph-metric-dot"></span>文化</button>
+          <button class="atlas-btn graph-metric-btn" data-metric="militaryPower" style="--metric-color:#a63429"><span class="graph-metric-dot"></span>軍事</button>
+          <button class="atlas-btn graph-metric-btn" data-metric="economyLevel" style="--metric-color:#2b6e58"><span class="graph-metric-dot"></span>経済</button>
+          <button class="atlas-btn graph-metric-btn" data-metric="politicsLevel" style="--metric-color:#4a6b82"><span class="graph-metric-dot"></span>政治</button>
+        </div>
+        <div class="graph-tab-group">
+          <button class="atlas-btn graph-auto-rotate-btn active" id="btn-graph-auto-rotate" aria-pressed="true" title="表示項目（国力・人口・科学など）を一定時間ごとに自動で順番に切り替えます">🔄 自動切替: ON</button>
+          <select id="graph-modal-interval" class="hud-voice-select" aria-label="自動切替間隔" title="指標の自動切替間隔（5秒〜60秒）">
+            <option value="5">間隔: 5秒</option>
+            <option value="10">間隔: 10秒</option>
+            <option value="15">間隔: 15秒</option>
+            <option value="20">間隔: 20秒</option>
+            <option value="25">間隔: 25秒</option>
+            <option value="30">間隔: 30秒</option>
+            <option value="35">間隔: 35秒</option>
+            <option value="40">間隔: 40秒</option>
+            <option value="45">間隔: 45秒</option>
+            <option value="50">間隔: 50秒</option>
+            <option value="55">間隔: 55秒</option>
+            <option value="60" selected>間隔: 60秒</option>
+          </select>
+          <button class="atlas-btn" id="btn-graph-top">主要6か国</button>
+          <button class="atlas-btn" id="btn-graph-all">すべて表示</button>
+        </div>
+      </div>
+      <div class="graph-canvas-wrap">
+        <canvas id="graph-canvas"></canvas>
+        <div class="graph-tooltip" id="graph-tooltip"></div>
+      </div>
+      <div class="graph-legend" id="graph-legend"></div>
+      <div class="graph-footer">
+        <span id="graph-summary-text">グラフ上をなぞると各年代の数値を比較できます</span>
+        <span class="graph-footer-hint">下の国家チップをクリックして表示・非表示を切替（✕印は滅亡年）</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Codex / Encyclopedia (英雄録) Modal -->
+  <div id="hero-codex-modal">
+    <div class="hero-codex-sheet">
+      <div class="hero-codex-header">
+        <div class="hero-codex-title-wrap">
+          <h2>📜 英雄録 — 歴史を動かした偉人図鑑</h2>
+          <div class="hero-codex-sub" id="hero-codex-subtitle">時代の転換点に名を刻んだ英雄・奇才・天才たちのエピソードと名言を収録</div>
+        </div>
+        <button class="atlas-btn" id="btn-hero-codex-close">閉じる</button>
+      </div>
+
+      <div class="hero-codex-filters">
+        <div class="filter-row">
+          <input type="text" id="hero-filter-search" class="atlas-input" placeholder="名前・異名・分類（英雄/奇才/天才）・肩書・名言で検索...">
+          <select id="hero-filter-nation" class="atlas-select">
+            <option value="">すべての国家</option>
+          </select>
+          <select id="hero-filter-era" class="atlas-select">
+            <option value="">すべての時代</option>
+          </select>
+          <select id="hero-filter-sort" class="atlas-select" style="flex:0 1 135px;">
+            <option value="year_desc">年代順（新→古）</option>
+            <option value="year_asc">年代順（古→新）</option>
+            <option value="fame_desc">名声順（高→低）</option>
+          </select>
+        </div>
+        <div class="cat-pills" id="hero-filter-role-cats"></div>
+      </div>
+
+      <div class="hero-codex-grid" id="hero-codex-list"></div>
+
+      <div class="hero-codex-footer">
+        <span id="hero-codex-count">収録人物：0名</span>
+        <span>所属国バッジや「地図で追跡」からマップ上の位置へ移動できます</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Antique Open-Book Modal for Hero & Genius Chronicles -->
+  <div id="book-modal">
+    <div class="book-cover">
+      <div class="book-spread" id="book-spread"></div>
+      <div class="book-toolbar">
+        <span id="book-meta-footer">王立歴史編纂院・所蔵古書</span>
+        <div style="display:flex; gap:8px;">
+          <button class="atlas-btn" id="btn-book-jump">地図で居場所を見る</button>
+          <button class="atlas-btn" id="btn-book-close">書物を閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Divine Miracle 4-Choice Modal (auto-pauses while choosing, auto-resumes on selection) -->
+  <div id="miracle-modal">
+    <div class="miracle-sheet">
+      <div class="miracle-header">
+        <div class="miracle-header-title">
+          <h2>✦ 神の奇跡を授ける</h2>
+          <span class="miracle-pause-badge" id="miracle-subtitle">❚❚ 進行を一時停止中 — 4つの天命から1つを選択してください</span>
+        </div>
+        <button class="atlas-btn" id="btn-miracle-close">閉じる</button>
+      </div>
+      <div class="miracle-target-bar">
+        <div class="miracle-target-controls">
+          <label for="miracle-target-select"><b>奇跡の対象：</b></label>
+          <select id="miracle-target-select" class="atlas-select" style="flex:1 1 220px; max-width:340px;"></select>
+        </div>
+        <button class="atlas-btn" id="btn-miracle-reroll" title="4択の奇跡をランダムに引き直します">🎲 4択を引き直す</button>
+      </div>
+      <div class="miracle-grid" id="miracle-grid"></div>
+      <div class="miracle-footer">
+        <span>奇跡を選ぶと一時停止が解除され、歴史が自動的に進行します</span>
+        <span>国家・偉人のどちらにも介入できます</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm New World Modal -->
+  <div id="confirm-new-world-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-new-world-title">
+    <div class="confirm-sheet">
+      <h3 id="confirm-new-world-title">新しい世界を生成しますか？</h3>
+      <div class="confirm-body" id="confirm-new-world-body">
+        現在の世界を終了し、新しい世界地図を生成します。
+      </div>
+      <div class="confirm-note">
+        ※ 現在の世界の主な国家・偉人・ハイライト年表は「過去の世界」に自動保存されます。
+      </div>
+      <div class="confirm-actions">
+        <button class="atlas-btn" id="btn-confirm-new-world-cancel">キャンセル</button>
+        <button class="atlas-btn danger-confirm" id="btn-confirm-new-world-ok">保存して新しい世界へ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Past Worlds History Modal -->
+  <div id="past-worlds-modal" role="dialog" aria-modal="true" aria-labelledby="past-worlds-title">
+    <div class="past-worlds-sheet">
+      <div class="archive-header">
+        <h2 id="past-worlds-title">🗺 過去の世界 — 観測アーカイブ</h2>
+        <button class="atlas-btn" id="btn-past-worlds-close">閉じる</button>
+      </div>
+      <div class="past-worlds-body" id="past-worlds-list"></div>
+      <div class="archive-footer">
+        <span id="past-worlds-count-text">保存済みの世界：0件（最大12件）</span>
+        <span>新しい世界へ移行した際や5000年完走時に自動記録されます</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="dist/bundle.js"></script>
+</body>
+</html>
