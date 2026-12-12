@@ -677,7 +677,21 @@
     ["\u7570\u7AEF\u5BE9\u554F", "\u30A4\u30BF\u30F3\u30B7\u30F3\u30E2\u30F3", 4, "COMMON_NOUN", 8],
     ["\u9014\u7AEF", "\u30C8\u30BF\u30F3", 0, "COMMON_NOUN", 8],
     ["\u7AEF\u672B", "\u30BF\u30F3\u30DE\u30C4", 0, "COMMON_NOUN", 8],
-    ["\u6975\u7AEF", "\u30AD\u30E7\u30AF\u30BF\u30F3", 2, "COMMON_NOUN", 8]
+    ["\u6975\u7AEF", "\u30AD\u30E7\u30AF\u30BF\u30F3", 2, "COMMON_NOUN", 8],
+    // ---- 追加難読語・慣用表現 ----
+    ["\u6DF1\u6D77\u795E\u8A71", "\u30B7\u30F3\u30AB\u30A4\u30B7\u30F3\u30EF", 5, "COMMON_NOUN", 8],
+    ["\u6708\u5149\u5C3E", "\u30B2\u30C3\u30B3\u30A6\u30D3", 3, "COMMON_NOUN", 8],
+    ["\u982D\u3092\u5782\u308C\u305F", "\u30B3\u30A6\u30D9\u30F2\u30BF\u30EC\u30BF", 5, "COMMON_NOUN", 9],
+    ["\u982D\u3092\u5782\u308C\u3066", "\u30B3\u30A6\u30D9\u30F2\u30BF\u30EC\u30C6", 5, "COMMON_NOUN", 9],
+    ["\u76DB\u308A\u306B\u76DB\u3063\u305F", "\u30E2\u30EA\u30CB\u30E2\u30C3\u30BF", 4, "COMMON_NOUN", 9],
+    ["\u53E4\u9053", "\u30B3\u30C9\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u6587\u660E", "\u30D6\u30F3\u30E1\u30A4", 0, "COMMON_NOUN", 8],
+    ["\u4E8C\u5206", "\u30CB\u30D6\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u6602\u3063\u305F", "\u30BF\u30AB\u30D6\u30C3\u30BF", 3, "VERB", 8],
+    ["\u6602\u3076\u3063\u305F", "\u30BF\u30AB\u30D6\u30C3\u30BF", 3, "VERB", 8],
+    ["\u6FC0\u6602", "\u30B2\u30C3\u30B3\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u661F\u6D77", "\u30BB\u30A4\u30AB\u30A4", 0, "COMMON_NOUN", 8],
+    ["\u8352\u91CE", "\u30B3\u30A6\u30E4", 1, "COMMON_NOUN", 8]
   ];
   var seenSurfaces = /* @__PURE__ */ new Set();
   var AIVIS_USER_DICT_ENTRIES = RAW_AIVIS_USER_DICT.filter(
@@ -3008,40 +3022,68 @@
   function toAsciiDigits(s) {
     return s.replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 65248));
   }
-  var PARENTHETICAL_RE = /[ \t\u3000]*([（(])([^()（）]+)([）)])/g;
   var NON_STAT_UNIT_LABELS = /* @__PURE__ */ new Set(["\u5E74", "\u6708", "\u65E5", "\u4E16\u7D00", "\u6642", "\u5206", "\u79D2", "\u56DE", "\u6B21", "\u4EE3"]);
-  var STAT_DELTA_ITEM_RE = /(?:^|[、,，・･/／|｜;；\s])([一-龠々ヶァ-ヶーぁ-んA-Za-z_]+(?:[・･][一-龠々ヶァ-ヶーぁ-んA-Za-z_]+)?)\s*[+＋\-－−±]\s*[0-9０-９]+(?:\.[0-9０-９]+)?\s*(?:[%％]|pt|PT|点)?(?=$|[、,，・･/／|｜;；\s…\.など等ほか他])/g;
+  var KNOWN_STAT_LABELS_RE = /^(?:科学技術|科学|技術|魔導力|魔導|魔法力|魔法|文化力|文化|軍事力|軍事|経済力|経済|政治力|政治|安定度|安定|人口|領土|国力|秩序|治安|士気|戦力|威信)$/;
+  var STAT_DELTA_ITEM_RE = /(?:^|[、,，・･/／|｜;；\s（(])([一-龠々ヶァ-ヶーぁ-んA-Za-z_]+(?:[・･][一-龠々ヶァ-ヶーぁ-んA-Za-z_]+)?)\s*[+＋\-－−±]\s*[0-9０-９]+(?:\.[0-9０-９]+)?\s*(?:[%％]|pt|PT|点)?(?=$|[、,，・･/／|｜;；\s…\.（(）)など等ほか他])/g;
   function isStatDeltaParenthetical(inner) {
     const trimmed = inner.trim();
     if (!trimmed) return false;
     const body = trimmed.replace(/^(?:効果|変動|補正|変化|パラメータ|ステータス)\s*[:：]\s*/, "");
     if (!body) return false;
     let matchCount = 0;
+    let knownStatMatchCount = 0;
     STAT_DELTA_ITEM_RE.lastIndex = 0;
     const remainder = body.replace(STAT_DELTA_ITEM_RE, (full, label) => {
       if (NON_STAT_UNIT_LABELS.has(label)) {
         return full;
       }
       matchCount++;
+      if (KNOWN_STAT_LABELS_RE.test(label)) {
+        knownStatMatchCount++;
+      }
       return " ";
     });
     if (matchCount === 0) return false;
+    if (matchCount >= 2 || knownStatMatchCount >= 1) {
+      return true;
+    }
     const leftover = remainder.replace(/(?:その他|など|等|ほか|他)/g, "").replace(/[、,，・･/／|｜;；\s…\.]+/g, "");
     return leftover.length === 0;
   }
   function stripStatDeltaParentheticals(text) {
     if (!text) return "";
-    PARENTHETICAL_RE.lastIndex = 0;
+    let result = "";
     let changed = false;
-    const stripped = text.replace(PARENTHETICAL_RE, (full, _open, inner) => {
-      if (!isStatDeltaParenthetical(inner)) {
-        return full;
+    let i = 0;
+    while (i < text.length) {
+      const ch = text[i];
+      if (ch === "\uFF08" || ch === "(") {
+        let depth = 0;
+        let j = i;
+        while (j < text.length) {
+          const c = text[j];
+          if (c === "\uFF08" || c === "(") depth++;
+          else if (c === "\uFF09" || c === ")") {
+            depth--;
+            if (depth === 0) break;
+          }
+          j++;
+        }
+        if (depth === 0 && j < text.length) {
+          const inner = text.slice(i + 1, j);
+          if (isStatDeltaParenthetical(inner)) {
+            result = result.replace(/[ \t\u3000]+$/, "");
+            changed = true;
+            i = j + 1;
+            continue;
+          }
+        }
       }
-      changed = true;
-      return "";
-    });
+      result += ch;
+      i++;
+    }
     if (!changed) return text;
-    return stripped.replace(/[ \t\u3000]+([。、！？!?])/g, "$1").replace(/[ \t]{2,}/g, " ").trim();
+    return result.replace(/[ \t\u3000]+([。、！？!?])/g, "$1").replace(/[ \t]{2,}/g, " ").trim();
   }
   function toJapaneseSpeechReading(displayText, options) {
     if (!displayText) {
@@ -3052,22 +3094,10 @@
         mapSpokenIndexToDisplay: () => 0
       };
     }
-    const safeDisplay = stripLoneSurrogates(displayText).replace(/\uFFFD/g, "");
+    const safeDisplay = stripStatDeltaParentheticals(stripLoneSurrogates(displayText).replace(/\uFFFD/g, ""));
     const preserveSpaces = Boolean(options?.preserveHalfWidthSpaces);
     const dictMatcher = options?.mode === "neural_with_user_dict" ? null : options?.mode === "neural" ? NEURAL_DICT_MATCHER : FULL_DICT_MATCHER;
     const candidates = [];
-    PARENTHETICAL_RE.lastIndex = 0;
-    let pm;
-    while ((pm = PARENTHETICAL_RE.exec(safeDisplay)) !== null) {
-      if (pm[0].length === 0) break;
-      if (isStatDeltaParenthetical(pm[2])) {
-        candidates.push({
-          start: pm.index,
-          end: pm.index + pm[0].length,
-          replacement: ""
-        });
-      }
-    }
     for (const rule of PATTERN_RULES) {
       if (preserveSpaces && (rule.re.source === " +(?![\u3002\u3001\uFF0C,\uFF01\uFF1F!?\u2026])" || rule.re.source === " +(?=[\u3002\u3001\uFF0C,\uFF01\uFF1F!?\u2026])")) {
         continue;
@@ -38951,6 +38981,7 @@
       this.btnGraphWidgetRotate.classList.toggle("active", enabled);
       this.btnGraphWidgetRotate.setAttribute("aria-pressed", enabled ? "true" : "false");
       this.btnGraphWidgetRotate.textContent = enabled ? "\u{1F504} \u81EA\u52D5" : "\u{1F504} \u624B\u52D5";
+      this.graphWidget.classList.toggle("auto-rotate-on", enabled);
     }
     setGraphRotateInterval(seconds) {
       const clean = Math.max(5, Math.min(60, Math.round(seconds / 5) * 5));

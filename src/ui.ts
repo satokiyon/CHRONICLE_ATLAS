@@ -3286,6 +3286,8 @@ export class AtlasUI {
     this.btnGraphWidgetRotate.classList.toggle('active', enabled);
     this.btnGraphWidgetRotate.setAttribute('aria-pressed', enabled ? 'true' : 'false');
     this.btnGraphWidgetRotate.textContent = enabled ? '🔄 自動' : '🔄 手動';
+    // 自動切替ON時は前/次ボタンを隠し、現在の指標バッジを前面・強調表示する
+    this.graphWidget.classList.toggle('auto-rotate-on', enabled);
   }
 
   public setGraphRotateInterval(seconds: number): void {

@@ -1337,16 +1337,18 @@ function toAsciiDigits(s: string): string {
   return s.replace(/[０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
 }
 
-const PARENTHETICAL_RE = /[ \t\u3000]*([（(])([^()（）]+)([）)])/g;
-
 const NON_STAT_UNIT_LABELS = new Set(['年', '月', '日', '世紀', '時', '分', '秒', '回', '次', '代']);
 
+const KNOWN_STAT_LABELS_RE =
+  /^(?:科学技術|科学|技術|魔導力|魔導|魔法力|魔法|文化力|文化|軍事力|軍事|経済力|経済|政治力|政治|安定度|安定|人口|領土|国力|秩序|治安|士気|戦力|威信)$/;
+
 const STAT_DELTA_ITEM_RE =
-  /(?:^|[、,，・･/／|｜;；\s])([一-龠々ヶァ-ヶーぁ-んA-Za-z_]+(?:[・･][一-龠々ヶァ-ヶーぁ-んA-Za-z_]+)?)\s*[+＋\-－−±]\s*[0-9０-９]+(?:\.[0-9０-９]+)?\s*(?:[%％]|pt|PT|点)?(?=$|[、,，・･/／|｜;；\s…\.など等ほか他])/g;
+  /(?:^|[、,，・･/／|｜;；\s（(])([一-龠々ヶァ-ヶーぁ-んA-Za-z_]+(?:[・･][一-龠々ヶァ-ヶーぁ-んA-Za-z_]+)?)\s*[+＋\-－−±]\s*[0-9０-９]+(?:\.[0-9０-９]+)?\s*(?:[%％]|pt|PT|点)?(?=$|[、,，・･/／|｜;；\s…\.（(）)など等ほか他])/g;
 
 /**
- * Returns true if the text inside `(...)` or `（...）` represents parameter/stat
- * change deltas such as `科学 +3、魔法 +10` or `科学技術+24・軍事力+12・文化+10`.
+ * 括弧内の文字列が数値付きパラメータ変動（例: `科学 +3、魔法 +10`, `安定-16・経済-14・軍事-10・世界的危機が再臨！`,
+ * `軍事+22・魔導+12・安定-18・政治-14（周辺国へ戦乱波及）`）を表すかどうかを判定する。
+ * 数値を含まない通常の文章括弧や人物・用語補足（例: `隊長アルト`, `経済・軍事・人口に大打撃…`）は false を返す。
  */
 export function isStatDeltaParenthetical(inner: string): boolean {
   const trimmed = inner.trim();
@@ -1356,16 +1358,26 @@ export function isStatDeltaParenthetical(inner: string): boolean {
   if (!body) return false;
 
   let matchCount = 0;
+  let knownStatMatchCount = 0;
   STAT_DELTA_ITEM_RE.lastIndex = 0;
   const remainder = body.replace(STAT_DELTA_ITEM_RE, (full, label: string) => {
     if (NON_STAT_UNIT_LABELS.has(label)) {
       return full;
     }
     matchCount++;
+    if (KNOWN_STAT_LABELS_RE.test(label)) {
+      knownStatMatchCount++;
+    }
     return ' ';
   });
 
   if (matchCount === 0) return false;
+
+  // 2項目以上の「ラベル±数値」または既知のゲームパラメータに対する「±数値」があれば、
+  // 補足文や入れ子括弧が混在していてもパラメータ変動括弧として除去対象にする
+  if (matchCount >= 2 || knownStatMatchCount >= 1) {
+    return true;
+  }
 
   const leftover = remainder
     .replace(/(?:その他|など|等|ほか|他)/g, '')
@@ -1375,23 +1387,48 @@ export function isStatDeltaParenthetical(inner: string): boolean {
 }
 
 /**
- * Strips parenthetical parameter/stat-delta phrases such as `(科学 +3、魔法 +10)` or
- * `（科学技術+24・軍事力+12・文化+10）` from narration text while preserving normal
- * narrative parentheticals (e.g. `（隊長アルト）`, `（オネイロマンシー）`).
+ * 入れ子括弧にも対応し、数値付きパラメータ変動を表す括弧表記を朗読・字幕テキストから除去する。
+ * 通常の物語括弧（例: `（隊長アルト）`, `（オネイロマンシー）`, 数値なし要約）はそのまま保持する。
  */
 export function stripStatDeltaParentheticals(text: string): string {
   if (!text) return '';
-  PARENTHETICAL_RE.lastIndex = 0;
+  let result = '';
   let changed = false;
-  const stripped = text.replace(PARENTHETICAL_RE, (full, _open: string, inner: string) => {
-    if (!isStatDeltaParenthetical(inner)) {
-      return full;
+  let i = 0;
+
+  while (i < text.length) {
+    const ch = text[i];
+    if (ch === '（' || ch === '(') {
+      // 対応する閉じ括弧をネスト深度を追跡して探索
+      let depth = 0;
+      let j = i;
+      while (j < text.length) {
+        const c = text[j];
+        if (c === '（' || c === '(') depth++;
+        else if (c === '）' || c === ')') {
+          depth--;
+          if (depth === 0) break;
+        }
+        j++;
+      }
+
+      if (depth === 0 && j < text.length) {
+        const inner = text.slice(i + 1, j);
+        if (isStatDeltaParenthetical(inner)) {
+          // 直前の余分なスペースも一緒に削る
+          result = result.replace(/[ \t\u3000]+$/, '');
+          changed = true;
+          i = j + 1;
+          continue;
+        }
+      }
     }
-    changed = true;
-    return '';
-  });
+    result += ch;
+    i++;
+  }
+
   if (!changed) return text;
-  return stripped
+  return result
     .replace(/[ \t\u3000]+([。、！？!?])/g, '$1')
     .replace(/[ \t]{2,}/g, ' ')
     .trim();
@@ -1432,8 +1469,8 @@ export function toJapaneseSpeechReading(
     };
   }
 
-  // 孤立サロゲート・置換文字が混入していた場合は事前に除去してTTSへ渡らないようにする
-  const safeDisplay = stripLoneSurrogates(displayText).replace(/\uFFFD/g, '');
+  // 孤立サロゲート・置換文字・数値付きパラメータ変動括弧が混入していた場合は事前に除去する
+  const safeDisplay = stripStatDeltaParentheticals(stripLoneSurrogates(displayText).replace(/\uFFFD/g, ''));
 
   const preserveSpaces = Boolean(options?.preserveHalfWidthSpaces);
   const dictMatcher =
@@ -1443,21 +1480,8 @@ export function toJapaneseSpeechReading(
         ? NEURAL_DICT_MATCHER
         : FULL_DICT_MATCHER;
 
-  // Collect all candidate replacements from stat-delta exclusions, pattern rules, and the kanji dictionary
+  // Collect all candidate replacements from pattern rules and the kanji dictionary
   const candidates: TokenMatch[] = [];
-
-  PARENTHETICAL_RE.lastIndex = 0;
-  let pm: RegExpExecArray | null;
-  while ((pm = PARENTHETICAL_RE.exec(safeDisplay)) !== null) {
-    if (pm[0].length === 0) break;
-    if (isStatDeltaParenthetical(pm[2])) {
-      candidates.push({
-        start: pm.index,
-        end: pm.index + pm[0].length,
-        replacement: '',
-      });
-    }
-  }
 
   for (const rule of PATTERN_RULES) {
     if (preserveSpaces && (rule.re.source === ' +(?![。、，,！？!?…])' || rule.re.source === ' +(?=[。、，,！？!?…])')) {

@@ -3652,5 +3652,96 @@
     "accent_type": 2,
     "word_type": "COMMON_NOUN",
     "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000020b": {
+    "surface": "深海神話",
+    "pronunciation": "シンカイシンワ",
+    "accent_type": 5,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000020c": {
+    "surface": "月光尾",
+    "pronunciation": "ゲッコウビ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000020d": {
+    "surface": "頭を垂れた",
+    "pronunciation": "コウベヲタレタ",
+    "accent_type": 5,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000020e": {
+    "surface": "頭を垂れて",
+    "pronunciation": "コウベヲタレテ",
+    "accent_type": 5,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000020f": {
+    "surface": "盛りに盛った",
+    "pronunciation": "モリニモッタ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-000000000210": {
+    "surface": "古道",
+    "pronunciation": "コドウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000211": {
+    "surface": "文明",
+    "pronunciation": "ブンメイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000212": {
+    "surface": "二分",
+    "pronunciation": "ニブン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000213": {
+    "surface": "昂った",
+    "pronunciation": "タカブッタ",
+    "accent_type": 3,
+    "word_type": "VERB",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000214": {
+    "surface": "昂ぶった",
+    "pronunciation": "タカブッタ",
+    "accent_type": 3,
+    "word_type": "VERB",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000215": {
+    "surface": "激昂",
+    "pronunciation": "ゲッコウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000216": {
+    "surface": "星海",
+    "pronunciation": "セイカイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000217": {
+    "surface": "荒野",
+    "pronunciation": "コウヤ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
   }
 }

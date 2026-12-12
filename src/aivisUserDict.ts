@@ -1,4 +1,5 @@
 /**
+ * 
  * CHRONICLE ATLAS 用 AivisSpeech Engine（VOICEVOX互換）ユーザー辞書定義。
  *
  * - AivisSpeech Engine 接続時に GET /user_dict と照合し、未登録語のみを自動登録する。
@@ -722,6 +723,21 @@ const RAW_AIVIS_USER_DICT: ReadonlyArray<RawEntry> = [
   ['途端', 'トタン', 0, 'COMMON_NOUN', 8],
   ['端末', 'タンマツ', 0, 'COMMON_NOUN', 8],
   ['極端', 'キョクタン', 2, 'COMMON_NOUN', 8],
+
+  // ---- 追加難読語・慣用表現 ----
+  ['深海神話', 'シンカイシンワ', 5, 'COMMON_NOUN', 8],
+  ['月光尾', 'ゲッコウビ', 3, 'COMMON_NOUN', 8],
+  ['頭を垂れた', 'コウベヲタレタ', 5, 'COMMON_NOUN', 9],
+  ['頭を垂れて', 'コウベヲタレテ', 5, 'COMMON_NOUN', 9],
+  ['盛りに盛った', 'モリニモッタ', 4, 'COMMON_NOUN', 9],
+  ['古道', 'コドウ', 0, 'COMMON_NOUN', 8],
+  ['文明', 'ブンメイ', 0, 'COMMON_NOUN', 8],
+  ['二分', 'ニブン', 0, 'COMMON_NOUN', 8],
+  ['昂った', 'タカブッタ', 3, 'VERB', 8],
+  ['昂ぶった', 'タカブッタ', 3, 'VERB', 8],
+  ['激昂', 'ゲッコウ', 0, 'COMMON_NOUN', 8],
+  ['星海', 'セイカイ', 0, 'COMMON_NOUN', 8],
+  ['荒野', 'コウヤ', 1, 'COMMON_NOUN', 8],
 ];
 
 // 重複を排除した正規リストを構築
