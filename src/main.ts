@@ -146,9 +146,22 @@ async function boot(): Promise<void> {
   const audio = new AtlasAudio();
 
   const DEFAULT_SPEED = 0.25;
+  const VALID_SAVED_SPEEDS = new Set<number>([0.05, 0.25, 0.5, 1, 2, 5, 10]);
   let screen: 'title' | 'playing' | 'gameover' = 'title';
   let speed = DEFAULT_SPEED;
+  let preferredSpeed: SpeedSetting = DEFAULT_SPEED;
+  let speedUserOverridden = false;
   let fullNarrationMode = false;
+
+  function parseSavedPlaybackSpeed(raw: string | null): SpeedSetting | null {
+    if (!raw) return null;
+    if (raw === 'full_narration') return 'full_narration';
+    const n = Number(raw);
+    if (Number.isFinite(n) && VALID_SAVED_SPEEDS.has(n)) {
+      return n;
+    }
+    return null;
+  }
   let autoFocusMode = true;
   let autoFocusBarVisible = true;
   let autoFocusPausedByUser = false;
@@ -841,7 +854,15 @@ async function boot(): Promise<void> {
     return fullNarrationMode ? 'full_narration' : speed;
   }
 
-  function applySpeedSetting(newSpeed: SpeedSetting): void {
+  function applySpeedSetting(newSpeed: SpeedSetting, persist = true): void {
+    if (persist) {
+      speedUserOverridden = true;
+      // 一時停止（0）は次回起動時の初期再生速度として保存しない
+      if (newSpeed !== 0) {
+        preferredSpeed = newSpeed;
+        saveSetting('playback_speed', String(newSpeed)).catch(() => {});
+      }
+    }
     if (newSpeed === 'full_narration') {
       fullNarrationMode = true;
       audio.setFullNarrationMode(true);
@@ -894,7 +915,7 @@ async function boot(): Promise<void> {
 
     // Pause progression while choosing a miracle
     if (!ui.isMiracleModalOpen()) {
-      speedBeforeMiracle = fullNarrationMode ? 'full_narration' : speed > 0 ? speed : DEFAULT_SPEED;
+      speedBeforeMiracle = fullNarrationMode ? 'full_narration' : speed > 0 ? speed : preferredSpeed;
     }
     pausedByModal = true;
     ui.updateSpeedButtons(0);
@@ -921,9 +942,9 @@ async function boot(): Promise<void> {
     // Unpause and automatically resume progression!
     pausedByModal = false;
     if (speedBeforeMiracle === 'full_narration') {
-      applySpeedSetting('full_narration');
+      applySpeedSetting('full_narration', false);
     } else {
-      applySpeedSetting(speedBeforeMiracle > 0 ? speedBeforeMiracle : DEFAULT_SPEED);
+      applySpeedSetting(speedBeforeMiracle > 0 ? speedBeforeMiracle : preferredSpeed, false);
     }
 
     focused = choice.target;
@@ -1386,12 +1407,23 @@ async function boot(): Promise<void> {
     if (screen === 'gameover') {
       screen = 'playing';
     }
-    fullNarrationMode = false;
-    audio.setFullNarrationMode(false);
     audio.setAutoFocusMode(autoFocusMode);
     audio.stopNarration();
-    speed = DEFAULT_SPEED;
-    ui.updateSpeedButtons(speed);
+    // 新しい世界も保存済みの再生速度で開始する
+    if (preferredSpeed === 'full_narration') {
+      fullNarrationMode = true;
+      audio.setFullNarrationMode(true);
+      if (!audio.isNarrationEnabled()) {
+        audio.setNarrationEnabled(true);
+        ui.setNarrationButtonState(true);
+      }
+      ui.updateSpeedButtons('full_narration');
+    } else {
+      fullNarrationMode = false;
+      audio.setFullNarrationMode(false);
+      speed = preferredSpeed > 0 ? preferredSpeed : DEFAULT_SPEED;
+      ui.updateSpeedButtons(speed);
+    }
     ui.showRuinTooltip(null, 0, 0);
 
     sim.onMajorEvent = (ev) => {
@@ -1649,11 +1681,11 @@ async function boot(): Promise<void> {
         syncWindowGame();
       },
       pause: () => {
-        applySpeedSetting(0);
+        applySpeedSetting(0, false);
       },
       resume: () => {
         if (!fullNarrationMode && speed === 0) {
-          applySpeedSetting(DEFAULT_SPEED);
+          applySpeedSetting(preferredSpeed, false);
         } else {
           ui.updateSpeedButtons(currentSpeedSetting());
           syncWindowGame();
@@ -2047,6 +2079,16 @@ async function boot(): Promise<void> {
     })
     .catch(() => {});
 
+  loadSetting('playback_speed')
+    .then((saved) => {
+      if (speedUserOverridden) return;
+      const parsed = parseSavedPlaybackSpeed(saved);
+      if (!parsed) return;
+      preferredSpeed = parsed;
+      applySpeedSetting(parsed, false);
+    })
+    .catch(() => {});
+
   loadSetting('night_mode')
     .then((saved) => {
       if (saved === '1' || saved === 'true') {
@@ -2191,9 +2233,9 @@ async function boot(): Promise<void> {
     if (e.key === ' ' && screen === 'playing' && !pausedByModal) {
       e.preventDefault();
       if (fullNarrationMode || speed > 0) {
-        applySpeedSetting(0);
+        applySpeedSetting(0, false);
       } else {
-        applySpeedSetting(DEFAULT_SPEED);
+        applySpeedSetting(preferredSpeed, false);
       }
     } else if (e.key === 'Escape') {
       ui.closeEventFilterPopover();

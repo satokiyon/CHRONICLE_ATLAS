@@ -34060,9 +34060,21 @@
     const renderer = new AtlasRenderer(canvas, sprites);
     const audio = new AtlasAudio();
     const DEFAULT_SPEED = 0.25;
+    const VALID_SAVED_SPEEDS = /* @__PURE__ */ new Set([0.05, 0.25, 0.5, 1, 2, 5, 10]);
     let screen = "title";
     let speed = DEFAULT_SPEED;
+    let preferredSpeed = DEFAULT_SPEED;
+    let speedUserOverridden = false;
     let fullNarrationMode = false;
+    function parseSavedPlaybackSpeed(raw) {
+      if (!raw) return null;
+      if (raw === "full_narration") return "full_narration";
+      const n = Number(raw);
+      if (Number.isFinite(n) && VALID_SAVED_SPEEDS.has(n)) {
+        return n;
+      }
+      return null;
+    }
     let autoFocusMode = true;
     let autoFocusBarVisible = true;
     let autoFocusPausedByUser = false;
@@ -34652,7 +34664,15 @@
     function currentSpeedSetting() {
       return fullNarrationMode ? "full_narration" : speed;
     }
-    function applySpeedSetting(newSpeed) {
+    function applySpeedSetting(newSpeed, persist = true) {
+      if (persist) {
+        speedUserOverridden = true;
+        if (newSpeed !== 0) {
+          preferredSpeed = newSpeed;
+          saveSetting("playback_speed", String(newSpeed)).catch(() => {
+          });
+        }
+      }
       if (newSpeed === "full_narration") {
         fullNarrationMode = true;
         audio.setFullNarrationMode(true);
@@ -34700,7 +34720,7 @@
       const target = resolveDefaultMiracleTarget(explicit);
       if (!target) return [];
       if (!ui.isMiracleModalOpen()) {
-        speedBeforeMiracle = fullNarrationMode ? "full_narration" : speed > 0 ? speed : DEFAULT_SPEED;
+        speedBeforeMiracle = fullNarrationMode ? "full_narration" : speed > 0 ? speed : preferredSpeed;
       }
       pausedByModal = true;
       ui.updateSpeedButtons(0);
@@ -34721,9 +34741,9 @@
       currentMiracleTarget = null;
       pausedByModal = false;
       if (speedBeforeMiracle === "full_narration") {
-        applySpeedSetting("full_narration");
+        applySpeedSetting("full_narration", false);
       } else {
-        applySpeedSetting(speedBeforeMiracle > 0 ? speedBeforeMiracle : DEFAULT_SPEED);
+        applySpeedSetting(speedBeforeMiracle > 0 ? speedBeforeMiracle : preferredSpeed, false);
       }
       focused = choice.target;
       focusedByAutoFocus = false;
@@ -35184,12 +35204,22 @@
       if (screen === "gameover") {
         screen = "playing";
       }
-      fullNarrationMode = false;
-      audio.setFullNarrationMode(false);
       audio.setAutoFocusMode(autoFocusMode);
       audio.stopNarration();
-      speed = DEFAULT_SPEED;
-      ui.updateSpeedButtons(speed);
+      if (preferredSpeed === "full_narration") {
+        fullNarrationMode = true;
+        audio.setFullNarrationMode(true);
+        if (!audio.isNarrationEnabled()) {
+          audio.setNarrationEnabled(true);
+          ui.setNarrationButtonState(true);
+        }
+        ui.updateSpeedButtons("full_narration");
+      } else {
+        fullNarrationMode = false;
+        audio.setFullNarrationMode(false);
+        speed = preferredSpeed > 0 ? preferredSpeed : DEFAULT_SPEED;
+        ui.updateSpeedButtons(speed);
+      }
       ui.showRuinTooltip(null, 0, 0);
       sim.onMajorEvent = (ev) => {
         if (screen !== "playing") return;
@@ -35430,11 +35460,11 @@
           syncWindowGame();
         },
         pause: () => {
-          applySpeedSetting(0);
+          applySpeedSetting(0, false);
         },
         resume: () => {
           if (!fullNarrationMode && speed === 0) {
-            applySpeedSetting(DEFAULT_SPEED);
+            applySpeedSetting(preferredSpeed, false);
           } else {
             ui.updateSpeedButtons(currentSpeedSetting());
             syncWindowGame();
@@ -35812,6 +35842,14 @@
       }
     }).catch(() => {
     });
+    loadSetting("playback_speed").then((saved) => {
+      if (speedUserOverridden) return;
+      const parsed = parseSavedPlaybackSpeed(saved);
+      if (!parsed) return;
+      preferredSpeed = parsed;
+      applySpeedSetting(parsed, false);
+    }).catch(() => {
+    });
     loadSetting("night_mode").then((saved) => {
       if (saved === "1" || saved === "true") {
         applyNightMode(true, false);
@@ -35923,9 +35961,9 @@
       if (e.key === " " && screen === "playing" && !pausedByModal) {
         e.preventDefault();
         if (fullNarrationMode || speed > 0) {
-          applySpeedSetting(0);
+          applySpeedSetting(0, false);
         } else {
-          applySpeedSetting(DEFAULT_SPEED);
+          applySpeedSetting(preferredSpeed, false);
         }
       } else if (e.key === "Escape") {
         ui.closeEventFilterPopover();
