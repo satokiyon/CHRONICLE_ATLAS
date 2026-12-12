@@ -149,7 +149,7 @@ async function boot(): Promise<void> {
   const audio = new AtlasAudio();
 
   const DEFAULT_SPEED = 0.25;
-  const VALID_SAVED_SPEEDS = new Set<number>([0.05, 0.25, 0.5, 1, 2, 5, 10]);
+  const VALID_SAVED_SPEEDS = new Set<number>([0.05, 0.07, 0.1, 0.25, 0.5, 1, 2, 5, 10]);
   let screen: 'title' | 'playing' | 'gameover' = 'title';
   let speed = DEFAULT_SPEED;
   let preferredSpeed: SpeedSetting = DEFAULT_SPEED;
