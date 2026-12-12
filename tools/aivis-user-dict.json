@@ -1839,5 +1839,789 @@
     "accent_type": 5,
     "word_type": "COMMON_NOUN",
     "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000108": {
+    "surface": "現る",
+    "pronunciation": "アラワル",
+    "accent_type": 3,
+    "word_type": "VERB",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000109": {
+    "surface": "万国",
+    "pronunciation": "バンコク",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000010a": {
+    "surface": "勅令",
+    "pronunciation": "チョクレイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000010b": {
+    "surface": "街から",
+    "pronunciation": "マチカラ",
+    "accent_type": 2,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000010c": {
+    "surface": "空前",
+    "pronunciation": "クウゼン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000010d": {
+    "surface": "万民",
+    "pronunciation": "バンミン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000010e": {
+    "surface": "高炉",
+    "pronunciation": "コウロ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000010f": {
+    "surface": "崩落",
+    "pronunciation": "ホウラク",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000110": {
+    "surface": "銀毛",
+    "pronunciation": "ギンモウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000111": {
+    "surface": "河原",
+    "pronunciation": "カワラ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000112": {
+    "surface": "硬石",
+    "pronunciation": "コウセキ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000113": {
+    "surface": "銀櫃",
+    "pronunciation": "ギンヒツ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000114": {
+    "surface": "天降る",
+    "pronunciation": "アマクダル",
+    "accent_type": 4,
+    "word_type": "VERB",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000115": {
+    "surface": "粗魔素",
+    "pronunciation": "ソマソ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000116": {
+    "surface": "星鉄",
+    "pronunciation": "セイテツ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000117": {
+    "surface": "星墜",
+    "pronunciation": "ホシオチ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000118": {
+    "surface": "天隕",
+    "pronunciation": "テンイン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000119": {
+    "surface": "天落",
+    "pronunciation": "テンラク",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000011a": {
+    "surface": "星脈",
+    "pronunciation": "セイミャク",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000011b": {
+    "surface": "星砂",
+    "pronunciation": "ホシズナ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000011c": {
+    "surface": "星屑",
+    "pronunciation": "ホシクズ",
+    "accent_type": 2,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000011d": {
+    "surface": "星導",
+    "pronunciation": "セイドウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000011e": {
+    "surface": "星石",
+    "pronunciation": "ホシイシ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000011f": {
+    "surface": "羽蛇",
+    "pronunciation": "ハネヘビ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000120": {
+    "surface": "霧海",
+    "pronunciation": "ムカイ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000121": {
+    "surface": "霧鯨",
+    "pronunciation": "キリクジラ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000122": {
+    "surface": "白灯台",
+    "pronunciation": "シロトウダイ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000123": {
+    "surface": "白鹿",
+    "pronunciation": "シロジカ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000124": {
+    "surface": "白亜",
+    "pronunciation": "ハクア",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000125": {
+    "surface": "白磁",
+    "pronunciation": "ハクジ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000126": {
+    "surface": "白銀",
+    "pronunciation": "ハクギン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000127": {
+    "surface": "白霧",
+    "pronunciation": "シロギリ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000128": {
+    "surface": "黒霧",
+    "pronunciation": "クロギリ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000129": {
+    "surface": "黒瘴",
+    "pronunciation": "コクショウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000012a": {
+    "surface": "黒炎",
+    "pronunciation": "コクエン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000012b": {
+    "surface": "漆黒",
+    "pronunciation": "シッコク",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000012c": {
+    "surface": "蒼龍",
+    "pronunciation": "ソウリュウ",
+    "accent_type": 0,
+    "word_type": "PROPER_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000012d": {
+    "surface": "蒼潮",
+    "pronunciation": "ソウチョウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000012e": {
+    "surface": "古龍",
+    "pronunciation": "コリュウ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000012f": {
+    "surface": "古竜",
+    "pronunciation": "コリュウ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000130": {
+    "surface": "巨竜",
+    "pronunciation": "キョリュウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000131": {
+    "surface": "竜鱗",
+    "pronunciation": "リュウリン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000132": {
+    "surface": "古箏",
+    "pronunciation": "コソウ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000133": {
+    "surface": "古樹",
+    "pronunciation": "コジュ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000134": {
+    "surface": "金樹",
+    "pronunciation": "キンジュ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000135": {
+    "surface": "灰燼",
+    "pronunciation": "カイジン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000136": {
+    "surface": "霊廟",
+    "pronunciation": "レイビョウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000137": {
+    "surface": "神寵",
+    "pronunciation": "シンチョウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000138": {
+    "surface": "神託",
+    "pronunciation": "シンタク",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000139": {
+    "surface": "祖霊",
+    "pronunciation": "ソレイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000013a": {
+    "surface": "鍛冶",
+    "pronunciation": "カジ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000013b": {
+    "surface": "精錬",
+    "pronunciation": "セイレン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000013c": {
+    "surface": "製鉄",
+    "pronunciation": "セイテツ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000013d": {
+    "surface": "採鉱",
+    "pronunciation": "サイコウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000013e": {
+    "surface": "析出",
+    "pronunciation": "セキシュツ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000013f": {
+    "surface": "炉火",
+    "pronunciation": "ロカ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000140": {
+    "surface": "盤石",
+    "pronunciation": "バンジャク",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000141": {
+    "surface": "岩窟",
+    "pronunciation": "ガンクツ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000142": {
+    "surface": "石笛",
+    "pronunciation": "イシブエ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000143": {
+    "surface": "石塚",
+    "pronunciation": "イシヅカ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000144": {
+    "surface": "石槍",
+    "pronunciation": "イシヤリ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000145": {
+    "surface": "石林",
+    "pronunciation": "セキリン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000146": {
+    "surface": "角笛",
+    "pronunciation": "ツノブエ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000147": {
+    "surface": "骨角",
+    "pronunciation": "コッカク",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000148": {
+    "surface": "獣骨",
+    "pronunciation": "ジュウコツ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000149": {
+    "surface": "布告",
+    "pronunciation": "フコク",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000014a": {
+    "surface": "禁令",
+    "pronunciation": "キンレイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000014b": {
+    "surface": "禁輸",
+    "pronunciation": "キンユ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000014c": {
+    "surface": "禁書",
+    "pronunciation": "キンショ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000014d": {
+    "surface": "禁術",
+    "pronunciation": "キンジュツ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000014e": {
+    "surface": "律令",
+    "pronunciation": "リツリョウ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000014f": {
+    "surface": "万人",
+    "pronunciation": "バンニン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000150": {
+    "surface": "万象",
+    "pronunciation": "バンショウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000151": {
+    "surface": "万世",
+    "pronunciation": "バンセイ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000152": {
+    "surface": "万物",
+    "pronunciation": "バンブツ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000153": {
+    "surface": "万年",
+    "pronunciation": "マンネン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000154": {
+    "surface": "大戦",
+    "pronunciation": "タイセン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000155": {
+    "surface": "大国",
+    "pronunciation": "タイコク",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000156": {
+    "surface": "大公国",
+    "pronunciation": "タイコウコク",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000157": {
+    "surface": "大嵐",
+    "pronunciation": "オオアラシ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000158": {
+    "surface": "千翼",
+    "pronunciation": "センヨク",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000159": {
+    "surface": "双月",
+    "pronunciation": "ソウゲツ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000015a": {
+    "surface": "聖塚",
+    "pronunciation": "セイヅカ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000015b": {
+    "surface": "空から",
+    "pronunciation": "ソラカラ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000015c": {
+    "surface": "水より",
+    "pronunciation": "ミズヨリ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000015d": {
+    "surface": "鉄より",
+    "pronunciation": "テツヨリ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000015e": {
+    "surface": "空こそ",
+    "pronunciation": "ソラコソ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000015f": {
+    "surface": "焦土",
+    "pronunciation": "ショウド",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000160": {
+    "surface": "灼熱",
+    "pronunciation": "シャクネツ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000161": {
+    "surface": "隆起",
+    "pronunciation": "リュウキ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000162": {
+    "surface": "飛空艇",
+    "pronunciation": "ヒクウテイ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000163": {
+    "surface": "古俗",
+    "pronunciation": "コゾク",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000164": {
+    "surface": "博し",
+    "pronunciation": "ハクシ",
+    "accent_type": 2,
+    "word_type": "VERB",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000165": {
+    "surface": "癒し手",
+    "pronunciation": "イヤシテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000166": {
+    "surface": "癒やし手",
+    "pronunciation": "イヤシテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000167": {
+    "surface": "紡ぎ手",
+    "pronunciation": "ツムギテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000168": {
+    "surface": "織り手",
+    "pronunciation": "オリテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000169": {
+    "surface": "導き手",
+    "pronunciation": "ミチビキテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000016a": {
+    "surface": "読み手",
+    "pronunciation": "ヨミテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000016b": {
+    "surface": "守り手",
+    "pronunciation": "マモリテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000016c": {
+    "surface": "歌い手",
+    "pronunciation": "ウタイテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000016d": {
+    "surface": "担い手",
+    "pronunciation": "ニナイテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000016e": {
+    "surface": "漕ぎ手",
+    "pronunciation": "コギテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000016f": {
+    "surface": "舞い手",
+    "pronunciation": "マイテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000170": {
+    "surface": "潜り手",
+    "pronunciation": "モグリテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000171": {
+    "surface": "聴き手",
+    "pronunciation": "キキテ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000172": {
+    "surface": "旗手",
+    "pronunciation": "キシュ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000173": {
+    "surface": "舵手",
+    "pronunciation": "ダシュ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000174": {
+    "surface": "名手",
+    "pronunciation": "メイシュ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000175": {
+    "surface": "御手",
+    "pronunciation": "ミテ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000176": {
+    "surface": "計算手",
+    "pronunciation": "ケイサンシュ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000177": {
+    "surface": "神殿",
+    "pronunciation": "シンデン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
   }
 }

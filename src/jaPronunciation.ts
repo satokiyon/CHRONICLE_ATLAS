@@ -1215,6 +1215,12 @@ const PATTERN_RULES: ReadonlyArray<{
     re: / +(?=[。、，,！？!?…])/g,
     replace: () => '',
   },
+  // 感嘆符・疑問符（三点リーダー直後のものを含む）は AivisSpeech 等のTTSで過剰な感情表現・
+  // 語尾の跳ね上げを引き起こすため、すべて句点へ統一する
+  {
+    re: /(?:……+|\.{3,}|…+)[！？!?]+|[！？!?]+/g,
+    replace: () => '。',
+  },
   // Ellipses -> gentle pause so TTS does not say "さんてんリーダー"
   {
     re: /……+|\.{3,}|…+/g,
@@ -1459,13 +1465,16 @@ export function toJapaneseSpeechReading(
 
   const appendSegment = (text: string, dStart: number, dEnd: number) => {
     if (!text) return;
-    // Collapse redundant consecutive commas / pauses at boundaries
+    // 境界で連続する読点・句点の重複を整理する（例: 「大崩壊！。」→「大崩壊。」）
     let cleaned = text;
     if (/[。、，,！？!?…]$/.test(spoken) && cleaned.startsWith('、')) {
       cleaned = cleaned.replace(/^、+/, '');
     }
-    if (!spoken && cleaned.startsWith('、')) {
-      cleaned = cleaned.replace(/^、+/, '');
+    if (spoken.endsWith('。') && cleaned.startsWith('。')) {
+      cleaned = cleaned.replace(/^。+/, '');
+    }
+    if (!spoken && /^[、。]+/.test(cleaned)) {
+      cleaned = cleaned.replace(/^[、。]+/, '');
     }
     if (!cleaned) return;
     const sStart = spoken.length;

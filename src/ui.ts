@@ -66,6 +66,9 @@ export interface UICallbacks {
   onRequestNewWorld: () => void;
   onConfirmNewWorld: () => void;
   onCancelNewWorld: () => void;
+  onRequestReturnTitle: () => void;
+  onConfirmReturnTitle: () => void;
+  onReturnTitleFromEnding: () => void;
   onSetSpeed: (speed: SpeedSetting) => void;
   onResetCamera: () => void;
   onToggleAudio: () => boolean;
@@ -234,6 +237,7 @@ export class AtlasUI {
   private archiveModal = document.getElementById('archive-modal')!;
   private archiveTitle = document.getElementById('archive-title')!;
   private btnArchiveNewWorld = document.getElementById('btn-archive-new-world')!;
+  private btnArchiveReturnTitle = document.getElementById('btn-archive-return-title')!;
   private endingBanner = document.getElementById('ending-banner')!;
   private endingEpilogue = document.getElementById('ending-epilogue')!;
   private endingSummaryGrid = document.getElementById('ending-summary-grid')!;
@@ -318,9 +322,12 @@ export class AtlasUI {
   private miracleGrid = document.getElementById('miracle-grid')!;
   private miracleSubtitle = document.getElementById('miracle-subtitle')!;
 
-  // Confirm New World & Past Worlds Modals
+  // Confirm New World / Return Title & Past Worlds Modals
   private confirmNewWorldModal = document.getElementById('confirm-new-world-modal')!;
+  private confirmNewWorldTitle = document.getElementById('confirm-new-world-title')!;
   private confirmNewWorldBody = document.getElementById('confirm-new-world-body')!;
+  private btnConfirmNewWorldOk = document.getElementById('btn-confirm-new-world-ok')!;
+  private confirmModalMode: 'new_world' | 'return_title' = 'new_world';
   private pastWorldsModal = document.getElementById('past-worlds-modal')!;
   private pastWorldsList = document.getElementById('past-worlds-list')!;
   private pastWorldsCountText = document.getElementById('past-worlds-count-text')!;
@@ -545,10 +552,13 @@ export class AtlasUI {
       this.cb.onPlayClick();
       this.cb.onRequestNewWorld();
     });
+    document.getElementById('btn-return-title')!.addEventListener('click', () => {
+      this.cb.onPlayClick();
+      this.cb.onRequestReturnTitle();
+    });
     this.btnAudio.addEventListener('click', () => {
       const muted = this.cb.onToggleAudio();
-      this.btnAudio.textContent = muted ? 'BGM: OFF' : 'BGM: ON';
-      this.btnAudio.classList.toggle('active', !muted);
+      this.setAudioButtonState(muted);
     });
     this.btnNightMode.addEventListener('click', () => {
       this.cb.onPlayClick();
@@ -854,6 +864,10 @@ export class AtlasUI {
       this.cb.onCloseArchive();
       this.cb.onRerollWorld();
     });
+    this.btnArchiveReturnTitle.addEventListener('click', () => {
+      this.cb.onPlayPageTurn();
+      this.cb.onReturnTitleFromEnding();
+    });
 
     document.getElementById('btn-graph-close')!.addEventListener('click', () => {
       this.cb.onPlayClick();
@@ -1033,9 +1047,13 @@ export class AtlasUI {
       this.cb.onPlayClick();
       this.cb.onCancelNewWorld();
     });
-    document.getElementById('btn-confirm-new-world-ok')!.addEventListener('click', () => {
+    this.btnConfirmNewWorldOk.addEventListener('click', () => {
       this.cb.onPlayPageTurn();
-      this.cb.onConfirmNewWorld();
+      if (this.confirmModalMode === 'return_title') {
+        this.cb.onConfirmReturnTitle();
+      } else {
+        this.cb.onConfirmNewWorld();
+      }
     });
     this.confirmNewWorldModal.addEventListener('click', (e) => {
       if (e.target === this.confirmNewWorldModal) this.cb.onCancelNewWorld();
@@ -1150,13 +1168,39 @@ export class AtlasUI {
     }
   }
 
+  public setBgmVolumeValue(vol: number): void {
+    const pct = Math.round(Math.max(0, Math.min(1, vol)) * 100);
+    this.bgmVolumeSlider.value = String(pct);
+  }
+
+  public setAudioButtonState(muted: boolean): void {
+    this.btnAudio.textContent = muted ? 'BGM: OFF' : 'BGM: ON';
+    this.btnAudio.classList.toggle('active', !muted);
+  }
+
   public openConfirmNewWorldModal(sim: WorldSimulation): void {
+    this.confirmModalMode = 'new_world';
     const aliveCount = sim.nations.filter((n) => n.alive).length;
     const y = Math.floor(sim.year);
     const era = sim.currentWorldEraName || getWorldEraName(y, sim.eraPhaseBoundaries);
+    this.confirmNewWorldTitle.textContent = '新しい世界を生成しますか？';
     this.confirmNewWorldBody.innerHTML = `
       現在の世界「<b>${esc(sim.worldName)}</b>」（紀元${y}年・${esc(era)}・現存${aliveCount}か国・記録${sim.events.length}件）を終了し、新しい世界地図を生成しますか？
     `;
+    this.btnConfirmNewWorldOk.textContent = '保存して新しい世界へ';
+    this.confirmNewWorldModal.classList.add('open');
+  }
+
+  public openConfirmReturnTitleModal(sim: WorldSimulation): void {
+    this.confirmModalMode = 'return_title';
+    const aliveCount = sim.nations.filter((n) => n.alive).length;
+    const y = Math.floor(sim.year);
+    const era = sim.currentWorldEraName || getWorldEraName(y, sim.eraPhaseBoundaries);
+    this.confirmNewWorldTitle.textContent = 'タイトル画面に戻りますか？';
+    this.confirmNewWorldBody.innerHTML = `
+      現在の世界「<b>${esc(sim.worldName)}</b>」（紀元${y}年・${esc(era)}・現存${aliveCount}か国・記録${sim.events.length}件）を終了し、タイトル画面に戻りますか？
+    `;
+    this.btnConfirmNewWorldOk.textContent = '保存してタイトルへ';
     this.confirmNewWorldModal.classList.add('open');
   }
 
@@ -2935,6 +2979,7 @@ export class AtlasUI {
       : '世界史クロニクル・アーカイブ';
 
     this.btnArchiveNewWorld.style.display = isEnding ? 'inline-block' : 'none';
+    this.btnArchiveReturnTitle.style.display = isEnding ? 'inline-block' : 'none';
 
     if (isEnding) {
       this.endingBanner.classList.add('visible');

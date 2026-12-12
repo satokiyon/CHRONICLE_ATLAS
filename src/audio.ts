@@ -1795,8 +1795,8 @@ export class AtlasAudio {
     this.applyRainTargetParams(0.25);
   }
 
-  public toggleMute(): boolean {
-    this.muted = !this.muted;
+  public setMuted(muted: boolean, fromUserGesture = false): boolean {
+    this.muted = muted;
     if (this.ctx && this.masterGain) {
       const now = this.ctx.currentTime;
       this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 1, now, 0.08);
@@ -1812,12 +1812,16 @@ export class AtlasAudio {
       this.eraBgm?.stop();
       this.stopNarration();
     } else if (this.wantPlayback) {
-      this.ensureAudioUnlocked(true);
+      this.ensureAudioUnlocked(fromUserGesture);
       this.eraBgm?.start();
       this.applyBgmTargetParams(0.35);
       this.applyRainTargetParams(0.6);
     }
     return this.muted;
+  }
+
+  public toggleMute(): boolean {
+    return this.setMuted(!this.muted, true);
   }
 
   public toggleNarration(): boolean {

@@ -1032,6 +1032,8 @@ export interface GameHandle {
     activeProhibitionsCount: number;
     diffusionCount: number;
     industryEventCount: number;
+    bgmVolume: number;
+    bgmMuted: boolean;
     narrationEnabled: boolean;
     narrationPreset: NarrationVoicePresetId;
     ttsEngine: TtsEngineId;

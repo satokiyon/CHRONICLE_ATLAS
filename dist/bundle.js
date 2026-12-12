@@ -266,7 +266,127 @@
     ["\u7B2C\u56DB\u6B21", "\u30C0\u30A4\u30E8\u30B8", 1, "COMMON_NOUN", 8],
     ["\u5F8B\u4EE4\u738B\u671D", "\u30EA\u30C4\u30EA\u30E7\u30A6\u30AA\u30A6\u30C1\u30E7\u30A6", 5, "COMMON_NOUN", 8],
     ["\u96F2\u4E0A\u738B\u671D", "\u30A6\u30F3\u30B8\u30E7\u30A6\u30AA\u30A6\u30C1\u30E7\u30A6", 5, "COMMON_NOUN", 8],
-    ["\u79D8\u8853\u5C16\u5854", "\u30D2\u30B8\u30E5\u30C4\u30BB\u30F3\u30C8\u30A6", 5, "COMMON_NOUN", 8]
+    ["\u79D8\u8853\u5C16\u5854", "\u30D2\u30B8\u30E5\u30C4\u30BB\u30F3\u30C8\u30A6", 5, "COMMON_NOUN", 8],
+    ["\u73FE\u308B", "\u30A2\u30E9\u30EF\u30EB", 3, "VERB", 8],
+    ["\u4E07\u56FD", "\u30D0\u30F3\u30B3\u30AF", 1, "COMMON_NOUN", 8],
+    ["\u52C5\u4EE4", "\u30C1\u30E7\u30AF\u30EC\u30A4", 0, "COMMON_NOUN", 8],
+    ["\u8857\u304B\u3089", "\u30DE\u30C1\u30AB\u30E9", 2, "COMMON_NOUN", 8],
+    ["\u73FE\u308B", "\u30A2\u30E9\u30EF\u30EB", 3, "VERB", 8],
+    ["\u4E07\u56FD", "\u30D0\u30F3\u30B3\u30AF", 1, "COMMON_NOUN", 8],
+    ["\u52C5\u4EE4", "\u30C1\u30E7\u30AF\u30EC\u30A4", 0, "COMMON_NOUN", 8],
+    ["\u8857\u304B\u3089", "\u30DE\u30C1\u30AB\u30E9", 2, "COMMON_NOUN", 8],
+    ["\u7A7A\u524D", "\u30AF\u30A6\u30BC\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u4E07\u6C11", "\u30D0\u30F3\u30DF\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u9AD8\u7089", "\u30B3\u30A6\u30ED", 1, "COMMON_NOUN", 8],
+    ["\u5D29\u843D", "\u30DB\u30A6\u30E9\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u9280\u6BDB", "\u30AE\u30F3\u30E2\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u6CB3\u539F", "\u30AB\u30EF\u30E9", 0, "COMMON_NOUN", 8],
+    ["\u786C\u77F3", "\u30B3\u30A6\u30BB\u30AD", 0, "COMMON_NOUN", 8],
+    // --- 傾向分析に基づく追加（造語・伝承・ファンタジー/SFの難読熟語） ---
+    ["\u9280\u6AC3", "\u30AE\u30F3\u30D2\u30C4", 0, "COMMON_NOUN", 8],
+    ["\u5929\u964D\u308B", "\u30A2\u30DE\u30AF\u30C0\u30EB", 4, "VERB", 8],
+    ["\u7C97\u9B54\u7D20", "\u30BD\u30DE\u30BD", 1, "COMMON_NOUN", 8],
+    ["\u661F\u9244", "\u30BB\u30A4\u30C6\u30C4", 0, "COMMON_NOUN", 8],
+    ["\u661F\u589C", "\u30DB\u30B7\u30AA\u30C1", 0, "COMMON_NOUN", 8],
+    ["\u5929\u9695", "\u30C6\u30F3\u30A4\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u5929\u843D", "\u30C6\u30F3\u30E9\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u661F\u8108", "\u30BB\u30A4\u30DF\u30E3\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u661F\u7802", "\u30DB\u30B7\u30BA\u30CA", 0, "COMMON_NOUN", 8],
+    ["\u661F\u5C51", "\u30DB\u30B7\u30AF\u30BA", 2, "COMMON_NOUN", 8],
+    ["\u661F\u5C0E", "\u30BB\u30A4\u30C9\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u661F\u77F3", "\u30DB\u30B7\u30A4\u30B7", 0, "COMMON_NOUN", 8],
+    ["\u7FBD\u86C7", "\u30CF\u30CD\u30D8\u30D3", 0, "COMMON_NOUN", 8],
+    ["\u9727\u6D77", "\u30E0\u30AB\u30A4", 1, "COMMON_NOUN", 8],
+    ["\u9727\u9BE8", "\u30AD\u30EA\u30AF\u30B8\u30E9", 3, "COMMON_NOUN", 8],
+    ["\u767D\u706F\u53F0", "\u30B7\u30ED\u30C8\u30A6\u30C0\u30A4", 3, "COMMON_NOUN", 8],
+    ["\u767D\u9E7F", "\u30B7\u30ED\u30B8\u30AB", 0, "COMMON_NOUN", 8],
+    ["\u767D\u4E9C", "\u30CF\u30AF\u30A2", 1, "COMMON_NOUN", 8],
+    ["\u767D\u78C1", "\u30CF\u30AF\u30B8", 1, "COMMON_NOUN", 8],
+    ["\u767D\u9280", "\u30CF\u30AF\u30AE\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u767D\u9727", "\u30B7\u30ED\u30AE\u30EA", 0, "COMMON_NOUN", 8],
+    ["\u9ED2\u9727", "\u30AF\u30ED\u30AE\u30EA", 0, "COMMON_NOUN", 8],
+    ["\u9ED2\u7634", "\u30B3\u30AF\u30B7\u30E7\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u9ED2\u708E", "\u30B3\u30AF\u30A8\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u6F06\u9ED2", "\u30B7\u30C3\u30B3\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u84BC\u9F8D", "\u30BD\u30A6\u30EA\u30E5\u30A6", 0, "PROPER_NOUN", 8],
+    ["\u84BC\u6F6E", "\u30BD\u30A6\u30C1\u30E7\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u53E4\u9F8D", "\u30B3\u30EA\u30E5\u30A6", 1, "COMMON_NOUN", 8],
+    ["\u53E4\u7ADC", "\u30B3\u30EA\u30E5\u30A6", 1, "COMMON_NOUN", 8],
+    ["\u5DE8\u7ADC", "\u30AD\u30E7\u30EA\u30E5\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u7ADC\u9C57", "\u30EA\u30E5\u30A6\u30EA\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u53E4\u7B8F", "\u30B3\u30BD\u30A6", 1, "COMMON_NOUN", 8],
+    ["\u53E4\u6A39", "\u30B3\u30B8\u30E5", 1, "COMMON_NOUN", 8],
+    ["\u91D1\u6A39", "\u30AD\u30F3\u30B8\u30E5", 1, "COMMON_NOUN", 8],
+    // --- 傾向分析に基づく追加（歴史・産業・政治・災害の専門二字熟語） ---
+    ["\u7070\u71FC", "\u30AB\u30A4\u30B8\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u970A\u5EDF", "\u30EC\u30A4\u30D3\u30E7\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u795E\u5BF5", "\u30B7\u30F3\u30C1\u30E7\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u795E\u8A17", "\u30B7\u30F3\u30BF\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u7956\u970A", "\u30BD\u30EC\u30A4", 0, "COMMON_NOUN", 8],
+    ["\u935B\u51B6", "\u30AB\u30B8", 1, "COMMON_NOUN", 8],
+    ["\u7CBE\u932C", "\u30BB\u30A4\u30EC\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u88FD\u9244", "\u30BB\u30A4\u30C6\u30C4", 0, "COMMON_NOUN", 8],
+    ["\u63A1\u9271", "\u30B5\u30A4\u30B3\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u6790\u51FA", "\u30BB\u30AD\u30B7\u30E5\u30C4", 0, "COMMON_NOUN", 8],
+    ["\u7089\u706B", "\u30ED\u30AB", 1, "COMMON_NOUN", 8],
+    ["\u76E4\u77F3", "\u30D0\u30F3\u30B8\u30E3\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u5CA9\u7A9F", "\u30AC\u30F3\u30AF\u30C4", 0, "COMMON_NOUN", 8],
+    ["\u77F3\u7B1B", "\u30A4\u30B7\u30D6\u30A8", 0, "COMMON_NOUN", 8],
+    ["\u77F3\u585A", "\u30A4\u30B7\u30C5\u30AB", 0, "COMMON_NOUN", 8],
+    ["\u77F3\u69CD", "\u30A4\u30B7\u30E4\u30EA", 0, "COMMON_NOUN", 8],
+    ["\u77F3\u6797", "\u30BB\u30AD\u30EA\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u89D2\u7B1B", "\u30C4\u30CE\u30D6\u30A8", 0, "COMMON_NOUN", 8],
+    ["\u9AA8\u89D2", "\u30B3\u30C3\u30AB\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u7363\u9AA8", "\u30B8\u30E5\u30A6\u30B3\u30C4", 0, "COMMON_NOUN", 8],
+    ["\u5E03\u544A", "\u30D5\u30B3\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u7981\u4EE4", "\u30AD\u30F3\u30EC\u30A4", 0, "COMMON_NOUN", 8],
+    ["\u7981\u8F38", "\u30AD\u30F3\u30E6", 0, "COMMON_NOUN", 8],
+    ["\u7981\u66F8", "\u30AD\u30F3\u30B7\u30E7", 0, "COMMON_NOUN", 8],
+    ["\u7981\u8853", "\u30AD\u30F3\u30B8\u30E5\u30C4", 1, "COMMON_NOUN", 8],
+    ["\u5F8B\u4EE4", "\u30EA\u30C4\u30EA\u30E7\u30A6", 1, "COMMON_NOUN", 8],
+    // --- 傾向分析に基づく追加（万・大・千・双・聖など音訓揺れ） ---
+    ["\u4E07\u4EBA", "\u30D0\u30F3\u30CB\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u4E07\u8C61", "\u30D0\u30F3\u30B7\u30E7\u30A6", 0, "COMMON_NOUN", 8],
+    ["\u4E07\u4E16", "\u30D0\u30F3\u30BB\u30A4", 1, "COMMON_NOUN", 8],
+    ["\u4E07\u7269", "\u30D0\u30F3\u30D6\u30C4", 1, "COMMON_NOUN", 8],
+    ["\u4E07\u5E74", "\u30DE\u30F3\u30CD\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u5927\u6226", "\u30BF\u30A4\u30BB\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u5927\u56FD", "\u30BF\u30A4\u30B3\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u5927\u516C\u56FD", "\u30BF\u30A4\u30B3\u30A6\u30B3\u30AF", 3, "COMMON_NOUN", 8],
+    ["\u5927\u5D50", "\u30AA\u30AA\u30A2\u30E9\u30B7", 3, "COMMON_NOUN", 8],
+    ["\u5343\u7FFC", "\u30BB\u30F3\u30E8\u30AF", 0, "COMMON_NOUN", 8],
+    ["\u53CC\u6708", "\u30BD\u30A6\u30B2\u30C4", 0, "COMMON_NOUN", 8],
+    ["\u8056\u585A", "\u30BB\u30A4\u30C5\u30AB", 0, "COMMON_NOUN", 8],
+    // --- 傾向分析に基づく追加（一字漢字＋助詞・熟字訓・文語表現） ---
+    ["\u7A7A\u304B\u3089", "\u30BD\u30E9\u30AB\u30E9", 1, "COMMON_NOUN", 8],
+    ["\u6C34\u3088\u308A", "\u30DF\u30BA\u30E8\u30EA", 0, "COMMON_NOUN", 8],
+    ["\u9244\u3088\u308A", "\u30C6\u30C4\u30E8\u30EA", 0, "COMMON_NOUN", 8],
+    ["\u7A7A\u3053\u305D", "\u30BD\u30E9\u30B3\u30BD", 1, "COMMON_NOUN", 8],
+    ["\u7126\u571F", "\u30B7\u30E7\u30A6\u30C9", 1, "COMMON_NOUN", 8],
+    ["\u707C\u71B1", "\u30B7\u30E3\u30AF\u30CD\u30C4", 0, "COMMON_NOUN", 8],
+    ["\u9686\u8D77", "\u30EA\u30E5\u30A6\u30AD", 1, "COMMON_NOUN", 8],
+    ["\u98DB\u7A7A\u8247", "\u30D2\u30AF\u30A6\u30C6\u30A4", 3, "COMMON_NOUN", 8],
+    ["\u53E4\u4FD7", "\u30B3\u30BE\u30AF", 1, "COMMON_NOUN", 8],
+    ["\u535A\u3057", "\u30CF\u30AF\u30B7", 2, "VERB", 8],
+    ["\u7652\u3057\u624B", "\u30A4\u30E4\u30B7\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u7652\u3084\u3057\u624B", "\u30A4\u30E4\u30B7\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u7D21\u304E\u624B", "\u30C4\u30E0\u30AE\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u7E54\u308A\u624B", "\u30AA\u30EA\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u5C0E\u304D\u624B", "\u30DF\u30C1\u30D3\u30AD\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u8AAD\u307F\u624B", "\u30E8\u30DF\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u5B88\u308A\u624B", "\u30DE\u30E2\u30EA\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u6B4C\u3044\u624B", "\u30A6\u30BF\u30A4\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u62C5\u3044\u624B", "\u30CB\u30CA\u30A4\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u6F15\u304E\u624B", "\u30B3\u30AE\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u821E\u3044\u624B", "\u30DE\u30A4\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u6F5C\u308A\u624B", "\u30E2\u30B0\u30EA\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u8074\u304D\u624B", "\u30AD\u30AD\u30C6", 0, "COMMON_NOUN", 8],
+    ["\u65D7\u624B", "\u30AD\u30B7\u30E5", 1, "COMMON_NOUN", 8],
+    ["\u8235\u624B", "\u30C0\u30B7\u30E5", 1, "COMMON_NOUN", 8],
+    ["\u540D\u624B", "\u30E1\u30A4\u30B7\u30E5", 1, "COMMON_NOUN", 8],
+    ["\u5FA1\u624B", "\u30DF\u30C6", 1, "COMMON_NOUN", 8],
+    ["\u8A08\u7B97\u624B", "\u30B1\u30A4\u30B5\u30F3\u30B7\u30E5", 3, "COMMON_NOUN", 8],
+    ["\u795E\u6BBF", "\u30B7\u30F3\u30C7\u30F3", 0, "COMMON_NOUN", 8]
   ];
   var seenSurfaces = /* @__PURE__ */ new Set();
   var AIVIS_USER_DICT_ENTRIES = RAW_AIVIS_USER_DICT.filter(
@@ -2452,6 +2572,12 @@
       re: / +(?=[。、，,！？!?…])/g,
       replace: () => ""
     },
+    // 感嘆符・疑問符（三点リーダー直後のものを含む）は AivisSpeech 等のTTSで過剰な感情表現・
+    // 語尾の跳ね上げを引き起こすため、すべて句点へ統一する
+    {
+      re: /(?:……+|\.{3,}|…+)[！？!?]+|[！？!?]+/g,
+      replace: () => "\u3002"
+    },
     // Ellipses -> gentle pause so TTS does not say "さんてんリーダー"
     {
       re: /……+|\.{3,}|…+/g,
@@ -2632,8 +2758,11 @@
       if (/[。、，,！？!?…]$/.test(spoken) && cleaned.startsWith("\u3001")) {
         cleaned = cleaned.replace(/^、+/, "");
       }
-      if (!spoken && cleaned.startsWith("\u3001")) {
-        cleaned = cleaned.replace(/^、+/, "");
+      if (spoken.endsWith("\u3002") && cleaned.startsWith("\u3002")) {
+        cleaned = cleaned.replace(/^。+/, "");
+      }
+      if (!spoken && /^[、。]+/.test(cleaned)) {
+        cleaned = cleaned.replace(/^[、。]+/, "");
       }
       if (!cleaned) return;
       const sStart = spoken.length;
@@ -5097,8 +5226,8 @@
       this.applyBgmTargetParams(0.12);
       this.applyRainTargetParams(0.25);
     }
-    toggleMute() {
-      this.muted = !this.muted;
+    setMuted(muted, fromUserGesture = false) {
+      this.muted = muted;
       if (this.ctx && this.masterGain) {
         const now = this.ctx.currentTime;
         this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 1, now, 0.08);
@@ -5115,12 +5244,15 @@
         this.eraBgm?.stop();
         this.stopNarration();
       } else if (this.wantPlayback) {
-        this.ensureAudioUnlocked(true);
+        this.ensureAudioUnlocked(fromUserGesture);
         this.eraBgm?.start();
         this.applyBgmTargetParams(0.35);
         this.applyRainTargetParams(0.6);
       }
       return this.muted;
+    }
+    toggleMute() {
+      return this.setMuted(!this.muted, true);
     }
     toggleNarration() {
       return this.setNarrationEnabled(!this.narrationEnabled);
@@ -30628,6 +30760,7 @@
     archiveModal = document.getElementById("archive-modal");
     archiveTitle = document.getElementById("archive-title");
     btnArchiveNewWorld = document.getElementById("btn-archive-new-world");
+    btnArchiveReturnTitle = document.getElementById("btn-archive-return-title");
     endingBanner = document.getElementById("ending-banner");
     endingEpilogue = document.getElementById("ending-epilogue");
     endingSummaryGrid = document.getElementById("ending-summary-grid");
@@ -30706,9 +30839,12 @@
     miracleTargetSelect = document.getElementById("miracle-target-select");
     miracleGrid = document.getElementById("miracle-grid");
     miracleSubtitle = document.getElementById("miracle-subtitle");
-    // Confirm New World & Past Worlds Modals
+    // Confirm New World / Return Title & Past Worlds Modals
     confirmNewWorldModal = document.getElementById("confirm-new-world-modal");
+    confirmNewWorldTitle = document.getElementById("confirm-new-world-title");
     confirmNewWorldBody = document.getElementById("confirm-new-world-body");
+    btnConfirmNewWorldOk = document.getElementById("btn-confirm-new-world-ok");
+    confirmModalMode = "new_world";
     pastWorldsModal = document.getElementById("past-worlds-modal");
     pastWorldsList = document.getElementById("past-worlds-list");
     pastWorldsCountText = document.getElementById("past-worlds-count-text");
@@ -30903,10 +31039,13 @@
         this.cb.onPlayClick();
         this.cb.onRequestNewWorld();
       });
+      document.getElementById("btn-return-title").addEventListener("click", () => {
+        this.cb.onPlayClick();
+        this.cb.onRequestReturnTitle();
+      });
       this.btnAudio.addEventListener("click", () => {
         const muted = this.cb.onToggleAudio();
-        this.btnAudio.textContent = muted ? "BGM: OFF" : "BGM: ON";
-        this.btnAudio.classList.toggle("active", !muted);
+        this.setAudioButtonState(muted);
       });
       this.btnNightMode.addEventListener("click", () => {
         this.cb.onPlayClick();
@@ -31199,6 +31338,10 @@
         this.cb.onCloseArchive();
         this.cb.onRerollWorld();
       });
+      this.btnArchiveReturnTitle.addEventListener("click", () => {
+        this.cb.onPlayPageTurn();
+        this.cb.onReturnTitleFromEnding();
+      });
       document.getElementById("btn-graph-close").addEventListener("click", () => {
         this.cb.onPlayClick();
         this.cb.onCloseGraph();
@@ -31372,9 +31515,13 @@
         this.cb.onPlayClick();
         this.cb.onCancelNewWorld();
       });
-      document.getElementById("btn-confirm-new-world-ok").addEventListener("click", () => {
+      this.btnConfirmNewWorldOk.addEventListener("click", () => {
         this.cb.onPlayPageTurn();
-        this.cb.onConfirmNewWorld();
+        if (this.confirmModalMode === "return_title") {
+          this.cb.onConfirmReturnTitle();
+        } else {
+          this.cb.onConfirmNewWorld();
+        }
       });
       this.confirmNewWorldModal.addEventListener("click", (e) => {
         if (e.target === this.confirmNewWorldModal) this.cb.onCancelNewWorld();
@@ -31470,13 +31617,36 @@
         this.autofocusStatusBar.classList.remove("visible", "subtle");
       }
     }
+    setBgmVolumeValue(vol) {
+      const pct = Math.round(Math.max(0, Math.min(1, vol)) * 100);
+      this.bgmVolumeSlider.value = String(pct);
+    }
+    setAudioButtonState(muted) {
+      this.btnAudio.textContent = muted ? "BGM: OFF" : "BGM: ON";
+      this.btnAudio.classList.toggle("active", !muted);
+    }
     openConfirmNewWorldModal(sim) {
+      this.confirmModalMode = "new_world";
       const aliveCount = sim.nations.filter((n) => n.alive).length;
       const y = Math.floor(sim.year);
       const era = sim.currentWorldEraName || getWorldEraName(y, sim.eraPhaseBoundaries);
+      this.confirmNewWorldTitle.textContent = "\u65B0\u3057\u3044\u4E16\u754C\u3092\u751F\u6210\u3057\u307E\u3059\u304B\uFF1F";
       this.confirmNewWorldBody.innerHTML = `
       \u73FE\u5728\u306E\u4E16\u754C\u300C<b>${esc(sim.worldName)}</b>\u300D\uFF08\u7D00\u5143${y}\u5E74\u30FB${esc(era)}\u30FB\u73FE\u5B58${aliveCount}\u304B\u56FD\u30FB\u8A18\u9332${sim.events.length}\u4EF6\uFF09\u3092\u7D42\u4E86\u3057\u3001\u65B0\u3057\u3044\u4E16\u754C\u5730\u56F3\u3092\u751F\u6210\u3057\u307E\u3059\u304B\uFF1F
     `;
+      this.btnConfirmNewWorldOk.textContent = "\u4FDD\u5B58\u3057\u3066\u65B0\u3057\u3044\u4E16\u754C\u3078";
+      this.confirmNewWorldModal.classList.add("open");
+    }
+    openConfirmReturnTitleModal(sim) {
+      this.confirmModalMode = "return_title";
+      const aliveCount = sim.nations.filter((n) => n.alive).length;
+      const y = Math.floor(sim.year);
+      const era = sim.currentWorldEraName || getWorldEraName(y, sim.eraPhaseBoundaries);
+      this.confirmNewWorldTitle.textContent = "\u30BF\u30A4\u30C8\u30EB\u753B\u9762\u306B\u623B\u308A\u307E\u3059\u304B\uFF1F";
+      this.confirmNewWorldBody.innerHTML = `
+      \u73FE\u5728\u306E\u4E16\u754C\u300C<b>${esc(sim.worldName)}</b>\u300D\uFF08\u7D00\u5143${y}\u5E74\u30FB${esc(era)}\u30FB\u73FE\u5B58${aliveCount}\u304B\u56FD\u30FB\u8A18\u9332${sim.events.length}\u4EF6\uFF09\u3092\u7D42\u4E86\u3057\u3001\u30BF\u30A4\u30C8\u30EB\u753B\u9762\u306B\u623B\u308A\u307E\u3059\u304B\uFF1F
+    `;
+      this.btnConfirmNewWorldOk.textContent = "\u4FDD\u5B58\u3057\u3066\u30BF\u30A4\u30C8\u30EB\u3078";
       this.confirmNewWorldModal.classList.add("open");
     }
     closeConfirmNewWorldModal() {
@@ -32846,6 +33016,7 @@
     openArchive(sim, isEnding) {
       this.archiveTitle.textContent = isEnding ? "\u4E94\u5343\u5E74\u306E\u4E16\u754C\u53F2 \u2014 \u30A8\u30F3\u30C7\u30A3\u30F3\u30B0\u632F\u308A\u8FD4\u308A" : "\u4E16\u754C\u53F2\u30AF\u30ED\u30CB\u30AF\u30EB\u30FB\u30A2\u30FC\u30AB\u30A4\u30D6";
       this.btnArchiveNewWorld.style.display = isEnding ? "inline-block" : "none";
+      this.btnArchiveReturnTitle.style.display = isEnding ? "inline-block" : "none";
       if (isEnding) {
         this.endingBanner.classList.add("visible");
         const longestNation = [...sim.nations].sort(
@@ -33905,6 +34076,8 @@
     }
     let compactMode = false;
     let compactModeUserOverridden = false;
+    let bgmVolumeUserOverridden = false;
+    let bgmMutedUserOverridden = false;
     let fontSize = "normal";
     let graphWidgetVisible = false;
     let graphWidgetUserOverridden = false;
@@ -34131,6 +34304,59 @@
       if (sim) {
         syncWindowGame();
       }
+    }
+    function applyBgmVolume(vol, persist = true) {
+      const clamped = Math.max(0, Math.min(1, Math.round(vol * 100) / 100));
+      if (persist) {
+        bgmVolumeUserOverridden = true;
+      }
+      audio.setBgmVolume(clamped);
+      ui.setBgmVolumeValue(clamped);
+      if (persist) {
+        saveSetting("bgm_volume", String(clamped)).catch(() => {
+        });
+      }
+      if (sim) {
+        syncWindowGame();
+      }
+    }
+    function applyBgmMuted(muted, persist = true, fromUserGesture = false) {
+      if (persist) {
+        bgmMutedUserOverridden = true;
+      }
+      const nextMuted = audio.setMuted(muted, fromUserGesture);
+      ui.setAudioButtonState(nextMuted);
+      if (persist) {
+        saveSetting("bgm_muted", nextMuted ? "1" : "0").catch(() => {
+        });
+      }
+      if (sim) {
+        syncWindowGame();
+      }
+      return nextMuted;
+    }
+    function returnToTitleFlow(saveSnapshot) {
+      ui.closeEventFilterPopover();
+      ui.closeTtsSettingsPopover();
+      ui.closeConfirmNewWorldModal();
+      ui.closePastWorldsModal();
+      ui.closeBook();
+      ui.closeHeroCodex();
+      ui.closeGraph();
+      ui.closeArchive();
+      if (ui.isMiracleModalOpen()) {
+        ui.closeMiracleModal();
+        currentMiracleChoices = [];
+        currentMiracleTarget = null;
+      }
+      pausedByModal = false;
+      if (saveSnapshot) {
+        saveCurrentWorldSnapshot();
+      }
+      screen = "title";
+      ui.showTitle(true);
+      initWorld(makeFreshSeed());
+      syncWindowGame();
     }
     function applyFontSize(size, persist = true) {
       const valid = size === "large" || size === "xlarge" ? size : "normal";
@@ -34552,6 +34778,21 @@
         pausedByModal = isAnyBlockingModalOpen();
         syncWindowGame();
       },
+      onRequestReturnTitle: () => {
+        if (sim && (sim.year >= 1 || sim.events.length > 0)) {
+          pausedByModal = true;
+          ui.openConfirmReturnTitleModal(sim);
+          syncWindowGame();
+        } else {
+          returnToTitleFlow(false);
+        }
+      },
+      onConfirmReturnTitle: () => {
+        returnToTitleFlow(true);
+      },
+      onReturnTitleFromEnding: () => {
+        returnToTitleFlow(false);
+      },
       onSetSpeed: (newSpeed) => {
         audio.unlockAndStart();
         applySpeedSetting(newSpeed);
@@ -34566,7 +34807,7 @@
       },
       onToggleAudio: () => {
         audio.unlockAndStart();
-        return audio.toggleMute();
+        return applyBgmMuted(!audio.isMuted(), true, true);
       },
       onToggleNightMode: () => {
         audio.unlockAndStart();
@@ -34734,7 +34975,7 @@
       },
       onSetBgmVolume: (vol) => {
         audio.unlockAndStart();
-        audio.setBgmVolume(vol);
+        applyBgmVolume(vol, true);
       },
       onOpenMiracleModal: (target) => {
         audio.unlockAndStart();
@@ -35131,6 +35372,8 @@
           activeProhibitionsCount: sim.nations.filter((n) => n.alive && Boolean(n.activeProhibition)).length,
           diffusionCount: sim.diffusionCount,
           industryEventCount: sim.industryEventCount,
+          bgmVolume: audio.getBgmVolume(),
+          bgmMuted: audio.isMuted(),
           narrationEnabled: audio.isNarrationEnabled(),
           narrationPreset: audio.getNarrationPreset(),
           ttsEngine: audio.getTtsEngine(),
@@ -35547,6 +35790,25 @@
         audio.setTtsApiKey("gemini", saved);
         syncTtsSettingsUi();
         if (sim) syncWindowGame();
+      }
+    }).catch(() => {
+    });
+    ui.setBgmVolumeValue(audio.getBgmVolume());
+    ui.setAudioButtonState(audio.isMuted());
+    loadSetting("bgm_volume").then((saved) => {
+      if (bgmVolumeUserOverridden || saved === null) return;
+      const n = Number(saved);
+      if (Number.isFinite(n) && n >= 0 && n <= 1) {
+        applyBgmVolume(n, false);
+      }
+    }).catch(() => {
+    });
+    loadSetting("bgm_muted").then((saved) => {
+      if (bgmMutedUserOverridden || saved === null) return;
+      if (saved === "1" || saved === "true") {
+        applyBgmMuted(true, false, false);
+      } else if (saved === "0" || saved === "false") {
+        applyBgmMuted(false, false, false);
       }
     }).catch(() => {
     });

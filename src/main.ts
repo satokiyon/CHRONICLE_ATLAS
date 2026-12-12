@@ -168,6 +168,8 @@ async function boot(): Promise<void> {
 
   let compactMode = false;
   let compactModeUserOverridden = false;
+  let bgmVolumeUserOverridden = false;
+  let bgmMutedUserOverridden = false;
   let fontSize: FontSizeSetting = 'normal';
   let graphWidgetVisible = false;
   let graphWidgetUserOverridden = false;
@@ -426,6 +428,63 @@ async function boot(): Promise<void> {
     if (sim) {
       syncWindowGame();
     }
+  }
+
+  // BGMボリュームを音声エンジン・UI・永続ストレージへ同期する
+  function applyBgmVolume(vol: number, persist = true): void {
+    const clamped = Math.max(0, Math.min(1, Math.round(vol * 100) / 100));
+    if (persist) {
+      bgmVolumeUserOverridden = true;
+    }
+    audio.setBgmVolume(clamped);
+    ui.setBgmVolumeValue(clamped);
+    if (persist) {
+      saveSetting('bgm_volume', String(clamped)).catch(() => {});
+    }
+    if (sim) {
+      syncWindowGame();
+    }
+  }
+
+  // BGMのON/OFF（ミュート状態）を音声エンジン・UI・永続ストレージへ同期する
+  function applyBgmMuted(muted: boolean, persist = true, fromUserGesture = false): boolean {
+    if (persist) {
+      bgmMutedUserOverridden = true;
+    }
+    const nextMuted = audio.setMuted(muted, fromUserGesture);
+    ui.setAudioButtonState(nextMuted);
+    if (persist) {
+      saveSetting('bgm_muted', nextMuted ? '1' : '0').catch(() => {});
+    }
+    if (sim) {
+      syncWindowGame();
+    }
+    return nextMuted;
+  }
+
+  // タイトル画面へ復帰する共通フロー（朗読は停止し、BGMの状態は維持する）
+  function returnToTitleFlow(saveSnapshot: boolean): void {
+    ui.closeEventFilterPopover();
+    ui.closeTtsSettingsPopover();
+    ui.closeConfirmNewWorldModal();
+    ui.closePastWorldsModal();
+    ui.closeBook();
+    ui.closeHeroCodex();
+    ui.closeGraph();
+    ui.closeArchive();
+    if (ui.isMiracleModalOpen()) {
+      ui.closeMiracleModal();
+      currentMiracleChoices = [];
+      currentMiracleTarget = null;
+    }
+    pausedByModal = false;
+    if (saveSnapshot) {
+      saveCurrentWorldSnapshot();
+    }
+    screen = 'title';
+    ui.showTitle(true);
+    initWorld(makeFreshSeed());
+    syncWindowGame();
   }
 
   function applyFontSize(size: FontSizeSetting, persist = true): void {
@@ -922,6 +981,21 @@ async function boot(): Promise<void> {
       pausedByModal = isAnyBlockingModalOpen();
       syncWindowGame();
     },
+    onRequestReturnTitle: () => {
+      if (sim && (sim.year >= 1 || sim.events.length > 0)) {
+        pausedByModal = true;
+        ui.openConfirmReturnTitleModal(sim);
+        syncWindowGame();
+      } else {
+        returnToTitleFlow(false);
+      }
+    },
+    onConfirmReturnTitle: () => {
+      returnToTitleFlow(true);
+    },
+    onReturnTitleFromEnding: () => {
+      returnToTitleFlow(false);
+    },
     onSetSpeed: (newSpeed) => {
       audio.unlockAndStart();
       applySpeedSetting(newSpeed);
@@ -936,7 +1010,7 @@ async function boot(): Promise<void> {
     },
     onToggleAudio: () => {
       audio.unlockAndStart();
-      return audio.toggleMute();
+      return applyBgmMuted(!audio.isMuted(), true, true);
     },
     onToggleNightMode: () => {
       audio.unlockAndStart();
@@ -1095,7 +1169,7 @@ async function boot(): Promise<void> {
     },
     onSetBgmVolume: (vol) => {
       audio.unlockAndStart();
-      audio.setBgmVolume(vol);
+      applyBgmVolume(vol, true);
     },
     onOpenMiracleModal: (target) => {
       audio.unlockAndStart();
@@ -1517,6 +1591,8 @@ async function boot(): Promise<void> {
         activeProhibitionsCount: sim.nations.filter((n) => n.alive && Boolean(n.activeProhibition)).length,
         diffusionCount: sim.diffusionCount,
         industryEventCount: sim.industryEventCount,
+        bgmVolume: audio.getBgmVolume(),
+        bgmMuted: audio.isMuted(),
         narrationEnabled: audio.isNarrationEnabled(),
         narrationPreset: audio.getNarrationPreset(),
         ttsEngine: audio.getTtsEngine(),
@@ -1942,6 +2018,31 @@ async function boot(): Promise<void> {
         audio.setTtsApiKey('gemini', saved);
         syncTtsSettingsUi();
         if (sim) syncWindowGame();
+      }
+    })
+    .catch(() => {});
+
+  // 初期状態のBGM音量・ミュート表示をUIに同期する
+  ui.setBgmVolumeValue(audio.getBgmVolume());
+  ui.setAudioButtonState(audio.isMuted());
+
+  loadSetting('bgm_volume')
+    .then((saved) => {
+      if (bgmVolumeUserOverridden || saved === null) return;
+      const n = Number(saved);
+      if (Number.isFinite(n) && n >= 0 && n <= 1) {
+        applyBgmVolume(n, false);
+      }
+    })
+    .catch(() => {});
+
+  loadSetting('bgm_muted')
+    .then((saved) => {
+      if (bgmMutedUserOverridden || saved === null) return;
+      if (saved === '1' || saved === 'true') {
+        applyBgmMuted(true, false, false);
+      } else if (saved === '0' || saved === 'false') {
+        applyBgmMuted(false, false, false);
       }
     })
     .catch(() => {});
