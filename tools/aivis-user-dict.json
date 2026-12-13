@@ -4317,5 +4317,117 @@
     "accent_type": 1,
     "word_type": "COMMON_NOUN",
     "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000026a": {
+    "surface": "羽ペン",
+    "pronunciation": "ハネペン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000026b": {
+    "surface": "大河母神",
+    "pronunciation": "タイガボシン",
+    "accent_type": 4,
+    "word_type": "PROPER_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000026c": {
+    "surface": "母神",
+    "pronunciation": "ボシン",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000026d": {
+    "surface": "錬金坩堝",
+    "pronunciation": "レンキンルツボ",
+    "accent_type": 5,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000026e": {
+    "surface": "坩堝",
+    "pronunciation": "ルツボ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000026f": {
+    "surface": "錬成室",
+    "pronunciation": "レンセイシツ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000270": {
+    "surface": "錬成",
+    "pronunciation": "レンセイ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000271": {
+    "surface": "高品質",
+    "pronunciation": "コウヒンシツ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000272": {
+    "surface": "薬液",
+    "pronunciation": "ヤクエキ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000273": {
+    "surface": "秘術",
+    "pronunciation": "ヒジュツ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000274": {
+    "surface": "炉壁",
+    "pronunciation": "ロヘキ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000275": {
+    "surface": "紋様",
+    "pronunciation": "モンヨウ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000276": {
+    "surface": "神話級",
+    "pronunciation": "シンワキュウ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000277": {
+    "surface": "遺物",
+    "pronunciation": "イブツ",
+    "accent_type": 1,
+    "word_type": "COMMON_NOUN",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000278": {
+    "surface": "蘇り",
+    "pronunciation": "ヨミガエリ",
+    "accent_type": 4,
+    "word_type": "VERB",
+    "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-000000000279": {
+    "surface": "潤った",
+    "pronunciation": "ウルオッタ",
+    "accent_type": 3,
+    "word_type": "VERB",
+    "priority": 8
   }
 }
