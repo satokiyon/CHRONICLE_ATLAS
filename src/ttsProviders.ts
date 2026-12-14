@@ -293,6 +293,146 @@ export function resolveAivisSpeechEffectiveParams(
   };
 }
 
+export interface WavEdgeSilenceInfo {
+  leadingSilenceSec: number;
+  trailingSilenceSec: number;
+  durationSec: number;
+}
+
+/**
+ * 16-bit PCM WAV バッファの先頭・末尾の無音秒数を軽量に計測する。
+ * 話者モデルごとの波形余白差を吸収し、文間の一呼吸を自動補完するために使用する。
+ */
+export function measureWavEdgeSilenceSec(
+  audioData: ArrayBuffer,
+  thresholdNormalized = 0.01
+): WavEdgeSilenceInfo | null {
+  if (!audioData || audioData.byteLength < 44) return null;
+  const view = new DataView(audioData);
+
+  // RIFF / WAVE ヘッダ検証
+  if (
+    view.getUint32(0, false) !== 0x52494646 || // "RIFF"
+    view.getUint32(8, false) !== 0x57415645 // "WAVE"
+  ) {
+    return null;
+  }
+
+  let audioFormat = 0;
+  let numChannels = 0;
+  let sampleRate = 0;
+  let bitsPerSample = 0;
+  let dataOffset = -1;
+  let dataSize = 0;
+
+  let offset = 12;
+  const byteLen = audioData.byteLength;
+  while (offset + 8 <= byteLen) {
+    const chunkId = view.getUint32(offset, false);
+    const chunkSize = view.getUint32(offset + 4, true);
+    const bodyStart = offset + 8;
+    const bodyEnd = Math.min(byteLen, bodyStart + chunkSize);
+
+    if (chunkId === 0x666d7420 && bodyEnd - bodyStart >= 16) {
+      // "fmt "
+      audioFormat = view.getUint16(bodyStart, true);
+      numChannels = view.getUint16(bodyStart + 2, true);
+      sampleRate = view.getUint32(bodyStart + 4, true);
+      bitsPerSample = view.getUint16(bodyStart + 14, true);
+    } else if (chunkId === 0x64617461) {
+      // "data"
+      dataOffset = bodyStart;
+      dataSize = Math.max(0, bodyEnd - bodyStart);
+      if (sampleRate > 0) break;
+    }
+
+    // WAV チャンクは偶数バイト境界にパディングされる
+    const paddedSize = chunkSize + (chunkSize & 1);
+    const nextOffset = bodyStart + paddedSize;
+    if (nextOffset <= offset) break;
+    offset = nextOffset;
+  }
+
+  // 非圧縮 16-bit PCM のみ対応（AivisSpeech の標準出力形式）
+  if (audioFormat !== 1 || bitsPerSample !== 16 || numChannels < 1 || sampleRate <= 0 || dataOffset < 0) {
+    return null;
+  }
+
+  const bytesPerFrame = numChannels * 2;
+  const frameCount = Math.floor(dataSize / bytesPerFrame);
+  if (frameCount <= 0) {
+    return { leadingSilenceSec: 0, trailingSilenceSec: 0, durationSec: 0 };
+  }
+
+  const thresholdInt16 = Math.max(1, Math.round(32768 * Math.max(0.0005, Math.min(0.25, thresholdNormalized))));
+  const durationSec = frameCount / sampleRate;
+
+  let firstActiveFrame = frameCount;
+  for (let f = 0; f < frameCount; f++) {
+    const base = dataOffset + f * bytesPerFrame;
+    let active = false;
+    for (let ch = 0; ch < numChannels; ch++) {
+      if (Math.abs(view.getInt16(base + ch * 2, true)) >= thresholdInt16) {
+        active = true;
+        break;
+      }
+    }
+    if (active) {
+      firstActiveFrame = f;
+      break;
+    }
+  }
+
+  if (firstActiveFrame === frameCount) {
+    // 全体が無音
+    return { leadingSilenceSec: durationSec, trailingSilenceSec: durationSec, durationSec };
+  }
+
+  let lastActiveFrame = firstActiveFrame;
+  for (let f = frameCount - 1; f >= firstActiveFrame; f--) {
+    const base = dataOffset + f * bytesPerFrame;
+    let active = false;
+    for (let ch = 0; ch < numChannels; ch++) {
+      if (Math.abs(view.getInt16(base + ch * 2, true)) >= thresholdInt16) {
+        active = true;
+        break;
+      }
+    }
+    if (active) {
+      lastActiveFrame = f;
+      break;
+    }
+  }
+
+  const leadingSilenceSec = firstActiveFrame / sampleRate;
+  const trailingSilenceSec = (frameCount - 1 - lastActiveFrame) / sampleRate;
+  return { leadingSilenceSec, trailingSilenceSec, durationSec };
+}
+
+const AIVIS_SENTENCE_END_RE = /[。！？!?][」』）)】\]]*$/;
+
+/**
+ * AivisSpeech のセグメント間で最低限確保したい無音間隔（秒）を算出する。
+ * 文末（。！？）では一呼吸（基準 0.45s）、読点等の途中分割では短め（基準 0.20s）とし、
+ * プリセット・ナイトモード・既存の「句読点の間（pauseLengthScale）」スライダーに連動させる。
+ */
+export function computeAivisTargetInterSegmentGapSec(
+  prevSegmentText: string,
+  effectiveParams: Pick<AivisSpeechEffectiveParams, 'pauseLengthScale'>,
+  nightMode: boolean
+): number {
+  const isSentenceEnd = AIVIS_SENTENCE_END_RE.test(prevSegmentText.trim());
+  const baseSec = isSentenceEnd ? 0.45 : 0.2;
+  const nightFactor = nightMode ? 1.12 : 1.0;
+  const scale = Number.isFinite(effectiveParams.pauseLengthScale)
+    ? Math.max(0.25, Math.min(3.0, effectiveParams.pauseLengthScale))
+    : 1.0;
+  const rawSec = baseSec * nightFactor * scale;
+  const minSec = isSentenceEnd ? 0.15 : 0.08;
+  const maxSec = isSentenceEnd ? 1.2 : 0.55;
+  return Number(Math.max(minSec, Math.min(maxSec, rawSec)).toFixed(3));
+}
+
 export function isValidTtsEngine(val: string): val is TtsEngineId {
   return val === 'browser' || val === 'google_cloud' || val === 'gemini' || val === 'aivisspeech';
 }

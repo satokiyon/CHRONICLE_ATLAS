@@ -5,6 +5,7 @@ import {
   toJapaneseSpeechReading,
 } from './jaPronunciation';
 import {
+  computeAivisTargetInterSegmentGapSec,
   DEFAULT_AIVISSPEECH_BASE_URL,
   DEFAULT_AIVISSPEECH_USER_ADJUSTMENTS,
   fetchAivisSpeechSpeakers,
@@ -16,6 +17,7 @@ import {
   initializeAivisSpeechSpeaker,
   isValidGoogleCloudVoice,
   isValidTtsEngine,
+  measureWavEdgeSilenceSec,
   normalizeAivisSpeechBaseUrl,
   normalizeApiKey,
   resolveAivisSpeechEffectiveParams,
@@ -456,30 +458,16 @@ export function splitSpeechUtteranceSegments(
 
 /**
  * AivisSpeech の低遅延・先読みパイプライン向けに朗読テキストを自然な文単位へ分割する。
- * - 句点（。！？!?）で基本分割し、1文目の合成完了までの待ち時間（TTFA）を最小化
- * - 75文字を超える長文は読点（、，…：；）で自然に分割
- * - 10文字未満の極端に短い断片は隣接文と結合してイントネーションの途切れを防ぐ
+ * - 句点（。！？!?）で原則 1 文ずつ分割し、短文であっても文末ごとに自然な一呼吸を確保する
+ *   （記号のみ・1文字だけの極端な断片のみ隣接文へ結合して合成崩れを防ぐ）
+ * - 75文字を超える長文は読点（、，…：；―—）で自然に分割し、極端に短い句断片のみ同一文内で結合する
  */
 export function splitAivisSpeechSegments(text: string, maxChars = 75, minChars = 10): string[] {
   const clean = text.trim();
   if (!clean) return [];
-  if (clean.length <= maxChars) {
-    // 短めの複数文でも、句点で2文以上に分かれていて前半が十分長ければ先読み効果を出す
-    const sentenceRe = /[^。！？!?]+[。！？!?]+[」』）)】\]]*|[^。！？!?]+$/g;
-    const raw = (clean.match(sentenceRe) ?? [clean]).map((s) => s.trim()).filter(Boolean);
-    if (raw.length <= 1) return [clean];
-    const mergedShort: string[] = [];
-    for (const part of raw) {
-      if (mergedShort.length > 0 && part.length < minChars) {
-        mergedShort[mergedShort.length - 1] += part;
-      } else if (mergedShort.length > 0 && mergedShort[mergedShort.length - 1].length < minChars) {
-        mergedShort[mergedShort.length - 1] += part;
-      } else {
-        mergedShort.push(part);
-      }
-    }
-    return mergedShort;
-  }
+
+  const countSubstantiveChars = (s: string): number =>
+    s.replace(/[\s。！？!?、，,…：；―—「」『』（）()【】\[\]]/g, '').length;
 
   const sentenceRe = /[^。！？!?]+[。！？!?]*[」』）)】\]]*|[。！？!?]+[」』）)】\]]*/g;
   const rawSentences: string[] = [];
@@ -487,47 +475,81 @@ export function splitAivisSpeechSegments(text: string, maxChars = 75, minChars =
   while ((m = sentenceRe.exec(clean)) !== null) {
     const s = m[0].trim();
     if (!s) continue;
-    if (s.length <= maxChars) {
-      rawSentences.push(s);
+    rawSentences.push(s);
+  }
+  if (rawSentences.length === 0) return [clean];
+
+  // 記号のみ・1文字だけの極端な断片のみ隣接文と結合し、2文字以上の実質内容がある文は独立保持する
+  const normalizedSentences: string[] = [];
+  for (const s of rawSentences) {
+    const substantiveLen = countSubstantiveChars(s);
+    if (normalizedSentences.length > 0 && substantiveLen < 2) {
+      normalizedSentences[normalizedSentences.length - 1] += s;
+    } else if (
+      normalizedSentences.length > 0 &&
+      countSubstantiveChars(normalizedSentences[normalizedSentences.length - 1]) < 2
+    ) {
+      normalizedSentences[normalizedSentences.length - 1] += s;
+    } else {
+      normalizedSentences.push(s);
+    }
+  }
+
+  const finalSegments: string[] = [];
+  const clauseRe = /[^、，,…：；―—]+[、，,…：；―—]*[」』）)】\]]*|[、，,…：；―—]+/g;
+
+  for (const sentence of normalizedSentences) {
+    if (sentence.length <= maxChars) {
+      finalSegments.push(sentence);
       continue;
     }
-    // 長文は読点・中黒・三点リーダー等で分割
-    const clauseRe = /[^、，,…：；―—]+[、，,…：；―—]*[」』）)】\]]*|[、，,…：；―—]+/g;
+
+    // 75文字を超える長文は読点・三点リーダー等で分割し、同一文内の極短断片だけ結合する
     const clauses: string[] = [];
     let cm: RegExpExecArray | null;
-    while ((cm = clauseRe.exec(s)) !== null) {
+    clauseRe.lastIndex = 0;
+    while ((cm = clauseRe.exec(sentence)) !== null) {
       const c = cm[0].trim();
       if (c) clauses.push(c);
     }
+
+    const packed: string[] = [];
     let buf = '';
     for (const c of clauses) {
       if (buf && buf.length + c.length > maxChars) {
-        rawSentences.push(buf);
+        packed.push(buf);
         buf = c;
       } else {
         buf += c;
       }
     }
-    if (buf) rawSentences.push(buf);
-  }
+    if (buf) packed.push(buf);
 
-  if (rawSentences.length === 0) return [clean];
+    const mergedClauses: string[] = [];
+    for (const seg of packed) {
+      if (
+        mergedClauses.length > 0 &&
+        seg.length < minChars &&
+        mergedClauses[mergedClauses.length - 1].length + seg.length <= maxChars + 12
+      ) {
+        mergedClauses[mergedClauses.length - 1] += seg;
+      } else if (
+        mergedClauses.length > 0 &&
+        mergedClauses[mergedClauses.length - 1].length < minChars &&
+        mergedClauses[mergedClauses.length - 1].length + seg.length <= maxChars + 12
+      ) {
+        mergedClauses[mergedClauses.length - 1] += seg;
+      } else {
+        mergedClauses.push(seg);
+      }
+    }
 
-  const merged: string[] = [];
-  for (const seg of rawSentences) {
-    if (merged.length > 0 && seg.length < minChars && merged[merged.length - 1].length + seg.length <= maxChars + 12) {
-      merged[merged.length - 1] += seg;
-    } else if (
-      merged.length > 0 &&
-      merged[merged.length - 1].length < minChars &&
-      merged[merged.length - 1].length + seg.length <= maxChars + 12
-    ) {
-      merged[merged.length - 1] += seg;
-    } else {
-      merged.push(seg);
+    for (const seg of mergedClauses) {
+      finalSegments.push(seg);
     }
   }
-  return merged.length > 0 ? merged : [clean];
+
+  return finalSegments.length > 0 ? finalSegments : [clean];
 }
 
 export class AtlasAudio {
@@ -2449,6 +2471,11 @@ export class AtlasAudio {
     const userDictSynced = this.aivisUserDictSyncedUrl === baseUrl;
     const styleId = resolvedStyle.styleId;
     const adjustmentsSnapshot = { ...this.aivisAdjustments };
+    const effectiveParams = resolveAivisSpeechEffectiveParams(
+      this.narrationPresetId,
+      this.nightMode,
+      adjustmentsSnapshot
+    );
     const voiceVariant = `${baseUrl}#${styleId}#d${userDictSynced ? 1 : 0}#${serializeAivisSpeechAdjustments(adjustmentsSnapshot)}`;
     const segments = splitAivisSpeechSegments(text);
     if (segments.length === 0) {
@@ -2516,18 +2543,20 @@ export class AtlasAudio {
       }
     };
 
+    const nowMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+
     // 1文目の合成を即時開始
-    let currentPromise: Promise<SegmentFetchOutcome> = fetchSegment(segments[0], ac.signal, false);
+    let currentOutcome: SegmentFetchOutcome = await fetchSegment(segments[0], ac.signal, false);
+    let lastTrailingSilenceSec = effectiveParams.postPhonemeLength;
 
     for (let i = 0; i < segments.length; i++) {
-      const outcome = await currentPromise;
       if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
         return;
       }
 
-      if (!outcome.ok) {
+      if (!currentOutcome.ok) {
         const remainingText = segments.slice(i).join('');
-        fallbackToBrowser(outcome.error, remainingText);
+        fallbackToBrowser(currentOutcome.error, remainingText);
         return;
       }
 
@@ -2535,6 +2564,10 @@ export class AtlasAudio {
         this.lastTtsFallbackReason = null;
         this.onTtsStatusChange?.();
       }
+
+      const currentSilence = measureWavEdgeSilenceSec(currentOutcome.audio.audioData);
+      const currentTrailingSec = currentSilence?.trailingSilenceSec ?? effectiveParams.postPhonemeLength;
+      lastTrailingSilenceSec = currentTrailingSec;
 
       // 現在の文の再生と同時に、次文（最終文なら次キューイベントの1文目）を裏で先読み合成する
       let nextPromise: Promise<SegmentFetchOutcome> | null = null;
@@ -2552,9 +2585,9 @@ export class AtlasAudio {
 
       try {
         await this.playAivisSpeechSegmentBuffer(
-          outcome.audio.audioData,
-          outcome.audio.mimeType,
-          outcome.audio.volumeScale,
+          currentOutcome.audio.audioData,
+          currentOutcome.audio.mimeType,
+          currentOutcome.audio.volumeScale,
           segments[i],
           text,
           preset,
@@ -2576,17 +2609,79 @@ export class AtlasAudio {
       }
 
       if (nextPromise) {
-        currentPromise = nextPromise;
+        const segEndedAt = nowMs();
+        const nextOutcome = await nextPromise;
+        if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+          return;
+        }
+
+        // 話者モデルの波形余白差を吸収するため、実際の前後無音＋先読み待機時間の不足分だけ一呼吸補う
+        if (nextOutcome.ok) {
+          const elapsedWaitSec = Math.max(0, (nowMs() - segEndedAt) / 1000);
+          const nextSilence = measureWavEdgeSilenceSec(nextOutcome.audio.audioData);
+          const nextLeadingSec = nextSilence?.leadingSilenceSec ?? effectiveParams.prePhonemeLength;
+          const targetGapSec = computeAivisTargetInterSegmentGapSec(
+            segments[i],
+            effectiveParams,
+            this.nightMode
+          );
+          const remainingWaitSec = targetGapSec - (currentTrailingSec + elapsedWaitSec + nextLeadingSec);
+          if (remainingWaitSec >= 0.015) {
+            await this.waitAivisSegmentPause(Math.round(remainingWaitSec * 1000), token);
+            if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+              return;
+            }
+          }
+        }
+        currentOutcome = nextOutcome;
       }
     }
 
-    // 1つのイベントの全文再生が完了した瞬間に字幕を消去し、次イベントまたは待機へ移行する
+    // 1つのイベントの全文再生が完了した瞬間に字幕を消去し、次イベントがある場合は一呼吸おいてから移行する
     if (token !== this.speechToken) return;
     this.clearSpeechTimers();
     this.stopActiveExternalAudio();
     this.clearSubtitleState(true);
+
+    if (this.narrationQueue.length > 0 && this.narrationEnabled && !this.muted) {
+      const lastTargetGapSec = computeAivisTargetInterSegmentGapSec(
+        segments[segments.length - 1],
+        effectiveParams,
+        this.nightMode
+      );
+      const eventBoundaryWaitSec =
+        lastTargetGapSec - (lastTrailingSilenceSec + effectiveParams.prePhonemeLength);
+      if (eventBoundaryWaitSec >= 0.015) {
+        await this.waitAivisSegmentPause(Math.round(eventBoundaryWaitSec * 1000), token);
+        if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+          return;
+        }
+      }
+    }
+
     this.isSpeaking = false;
     this.advanceQueueOrRestore();
+  }
+
+  /**
+   * AivisSpeech セグメント間の自然な一呼吸を待機する。
+   * clearSpeechTimers() や speechToken 変更で安全に中断される。
+   */
+  private waitAivisSegmentPause(delayMs: number, token: number): Promise<void> {
+    const safeMs = Math.max(0, Math.min(2500, Math.round(delayMs)));
+    if (safeMs <= 0 || token !== this.speechToken || !this.narrationEnabled || this.muted) {
+      return Promise.resolve();
+    }
+    return new Promise<void>((resolve) => {
+      if (this.segmentContinueTimer !== null) {
+        window.clearTimeout(this.segmentContinueTimer);
+        this.segmentContinueTimer = null;
+      }
+      this.segmentContinueTimer = window.setTimeout(() => {
+        this.segmentContinueTimer = null;
+        resolve();
+      }, safeMs);
+    });
   }
 
   /**

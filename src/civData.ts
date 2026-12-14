@@ -360,19 +360,36 @@ export const NATION_PALETTES: Array<{ color: string; fillRgba: string; borderCol
 const NATION_PREFIXES = [
   'アウレ', 'ヴァル', 'セレナ', 'カルド', 'ミスト', 'ソル', 'ルミア', 'オリオン',
   'エルダ', 'ノヴァ', 'ゼフィ', 'クロノ', 'アルカ', 'フェリ', 'ヴェス', 'レムリ',
+  // 古典・地中海・北欧・ケルト風
+  'イリリア', 'カレド', 'サルマ', 'トラキ', 'パルミ', 'フェニキ', 'ミケネ', 'ラティ',
+  'ロドス', 'エトル', 'ヌミディ', 'カルタ', 'コリント', 'テッサ', 'イオニ', 'アルゴ',
+  'シラク', 'ダキア', 'ガリア', 'ヒベル',
+  // ファンタジー・星辰・神秘風
+  'アスト', 'エリュシ', 'オベロ', 'クリスタ', 'シルヴァ', 'セフィ', 'ドラゴ', 'ネビュ',
+  'ハルシ', 'ファルコ', 'ベルガ', 'マーリ', 'ユグド', 'ラピス', 'リュミ', 'ロザリ',
+  'ヴァルハ', 'エメラ', 'ガーネ', 'サファ',
   // Asian-inspired fictional prefixes
   '瑞龍', '翠嵐', '朱雀', '玄武', '蓬莱', '天翔', '青蓮', '白鳳', '蒼穹', '琉球', '雲南', '飛鳥',
   '福知山', 'フクチ',
-  // Mesoamerican & Andean-inspired fictional prefixes
+  '彩雲', '玉龍', '朝霧', '夕凪', '花月', '星河', '銀嶺', '蒼月', '紅蓮', '青嵐',
+  '白露', '紫苑', '若葉', '秋水', '冬星',
+  // Mesoamerican, Andean & Pacific-inspired fictional prefixes
   'ケツァ', 'テオ', 'クスコ', 'チチェ', 'インティ', 'パチャ', 'マヤカ', 'オシディ', 'トナティ', 'ワスカ',
+  'アステ', 'オルメ', 'チムー', 'ナスカ', 'モチェ', 'サポテ', 'タヒチ', 'サモア', 'トンガ', 'ラパヌイ',
+  'パラオ', 'フィジ',
   // Undersea / Abyssal-inspired fictional prefixes
   'ネレイ', 'コラル', 'アビサ', 'トリト', 'ペラギ', 'シレン', '潮音', '蒼溝', '真珠', '海淵',
-  // Russian-inspired fictional prefixes
+  // Russian & Central Asian-inspired fictional prefixes
   'ノヴゴロ', 'ヴェリキ', 'スヴェト', 'ヴォルガ', 'カレリ', 'タイガ', '白夜', '極光',
-  // Middle Eastern-inspired fictional prefixes
+  'ヴァリャ', 'キエフ', 'スーズダ', 'トヴェリ', 'ペルミ', 'バイカル', 'ウラル', 'アルタイ',
+  'ソグド', 'バクトリ', 'ホラズム', 'フェルガ',
+  // Middle Eastern & African-inspired fictional prefixes
   'アル・ザハ', 'サマル', 'バグダ', 'クァマル', 'イスファ', 'シラズ', '隊商', '星砂',
+  'ダマスカ', 'アレッポ', 'カイロ', 'フェズ', 'マラケ', 'アクスム', 'ヌビア', 'クシュ',
+  'ソンガイ', 'シドン',
   // Indian & Pakistani-inspired fictional prefixes
   'インドラ', 'ヴァラナ', 'ラホール', 'ガンジ', 'マウリ', 'シンド', '黄金蓮', '紅玉',
+  'グプタ', 'チョーラ', 'パンジャ', 'デカン', 'ベンガル', 'セイロン',
 ];
 
 const NATION_ROOTS = [
@@ -382,6 +399,11 @@ const NATION_ROOTS = [
   '洲', '京', '嶺', '海', '華', 'テペク', 'パン', 'コトラン', 'ワシ', 'マリス', 'アビス', 'リーフ',
   // Russian / Middle Eastern / Indian & Pakistani roots
   'グラード', 'スラヴ', 'アバード', 'スタン', 'プール', 'ナーガル',
+  // 拡張後半パーツ（多様な文化圏の響き）
+  'リス', 'ラス', 'レン', 'ロン', 'ナール', 'メル', 'セル', 'オン', 'アン', 'ヴォル',
+  'カル', 'タル', 'ダル', 'パル', 'ベル', 'フェル', 'ミラ', 'ゾラ', 'テラ', 'アリア',
+  'オニア', 'エニア', 'ウリア', 'アルム', 'エルム', 'ガルド', 'ヘイム', 'ブルク', 'ホルム', 'ダルム',
+  'カント', 'マント', 'ランド', 'ヴァー', 'トリア', 'ダリア',
 ];
 
 const CITY_PREFIXES = [
@@ -392,6 +414,18 @@ const CITY_PREFIXES = [
   'アウル', 'セレス', 'リヴェラ', 'テオカル', 'クスカ', 'アビサル',
   // Russian / Middle Eastern / Indian & Pakistani city prefixes
   '白夜', 'クレムリ', '針葉', '隊商宿', '幾何星', '薔薇水', '紅玉宮', '階段井戸', '香辛料',
+  // 拡張和風・東洋風都市接頭辞
+  '若草', '桜坂', '松風', '楓橋', '梅園', '柳川', '杉並', '桐生', '桂木', '楠木',
+  '藤沢', '萩原', '芦屋', '菊川', '椿谷', '霞野', '雪見', '雨晴', '虹橋', '雲海',
+  '星野', '月見', '日向', '東雲', '初霜', '小春', '清流', '湧水', '泉谷', '滝見',
+  '岩清水', '緑丘', '青葉', '赤坂', '黄金坂', '白浜', '黒潮', '砂浜', '塩浜', '千鳥',
+  '鶴見', '鷹巣', '蛍沢', '鈴鹿', '琴平', '鏡湖', '玉川', '宝塚', '錦帯',
+  // 拡張カタカナ都市接頭辞（西洋・地中海・北欧・中東・南アジア風）
+  'ベルナ', 'カルモ', 'ラヴェン', 'オルカ', 'シエラ', 'モンテ', 'ヴァレ', 'コルサ', 'フィレン', 'ヴェネ',
+  'パレル', 'ナポリ', 'リヨン', 'トゥール', 'ブレスト', 'ガロン', 'セビリア', 'トレド', 'グラナ', 'コルド',
+  'リスボ', 'ポルト', 'ブルージュ', 'ゲント', 'リューベ', 'ブレーメ', 'プラハ', 'クラク', 'タリン', 'リガ',
+  'ベルゲン', 'オスロ', 'マルメ', 'ルンド', 'アテネ', 'スパル', 'デルフィ', 'ペトラ', 'バスラ', 'モスル',
+  'アデン', 'マスカ', 'ムルタ', 'アグラ', 'ジャイプ',
 ];
 
 const CITY_SUFFIXES = [
@@ -572,13 +606,24 @@ export function pick<T>(arr: readonly T[], rng: () => number): T {
 
 export const EARLY_SETTLEMENT_SUFFIXES = ['集落', '村', '都市', '文明'] as const;
 
-// シンプルで覚えやすい国名（約75%）を作るための語幹・短い政体サフィックス
+// シンプルで覚えやすい国名を作るための語幹・短い政体サフィックス
 const SIMPLE_NATION_STEMS = [
   'インドラ', 'マヤ', 'アウレ', 'ヴァル', 'セレナ', 'カルド', 'ミスト', 'ソル', 'ルミア', 'オリオン',
   'エルダ', 'ノヴァ', 'ゼフィ', 'クロノ', 'アルカ', 'フェリ', 'ヴェス', 'レムリ',
   '瑞龍', '翠嵐', '朱雀', '玄武', '蓬莱', '天翔', '青蓮', '白鳳', '蒼穹', '飛鳥', '福知山',
   'クスコ', 'インティ', 'パチャ', 'ネレイ', 'トリト', 'シレン', '潮音', '海淵',
   'ヴォルガ', 'タイガ', '白夜', '極光', 'サマル', 'バグダ', 'シラズ', '星砂', 'ラホール', 'ガンジ', 'シンド', '星辰',
+  // 拡張シンプル国名語幹（多様な文化圏）
+  'イリリア', 'カレド', 'サルマ', 'トラキ', 'パルミ', 'フェニキ', 'ミケネ', 'ラティ', 'ロドス', 'エトル',
+  'カルタ', 'コリント', 'テッサ', 'イオニ', 'アルゴ', 'シラク', 'ダキア', 'ガリア', 'ヒベル', 'シドン',
+  'アスト', 'エリュシ', 'オベロ', 'クリスタ', 'シルヴァ', 'セフィ', 'ドラゴ', 'ネビュ', 'ハルシ', 'ファルコ',
+  'ベルガ', 'マーリ', 'ユグド', 'ラピス', 'リュミ', 'ロザリ', 'ヴァルハ', 'エメラ', 'ガーネ', 'サファ',
+  '彩雲', '玉龍', '朝霧', '夕凪', '花月', '星河', '銀嶺', '蒼月', '紅蓮', '青嵐',
+  '白露', '紫苑', '若葉', '秋水', '冬星',
+  'アステ', 'オルメ', 'チムー', 'ナスカ', 'モチェ', 'サポテ', 'タヒチ', 'サモア', 'トンガ', 'ラパヌイ', 'パラオ', 'フィジ',
+  'キエフ', 'スーズダ', 'トヴェリ', 'ペルミ', 'バイカル', 'ウラル', 'アルタイ', 'ソグド', 'バクトリ', 'ホラズム', 'フェルガ',
+  'ダマスカ', 'アレッポ', 'カイロ', 'フェズ', 'マラケ', 'アクスム', 'ヌビア', 'クシュ', 'ソンガイ',
+  'グプタ', 'チョーラ', 'パンジャ', 'デカン', 'ベンガル', 'セイロン',
 ] as const;
 
 const SIMPLE_NATION_SUFFIXES = ['国', '領', '朝', '王国', '帝国', '公国', '連邦', '共和国'] as const;
@@ -599,77 +644,467 @@ const STANDALONE_SIMPLE_NATIONS: ReadonlyArray<{ stem: string; fullName: string 
   { stem: 'マヤ', fullName: 'マヤ領' },
 ];
 
+// 表記違いの同源語を同一キーへ正規化するためのマップ（同一世界内での重複を防止）
+const NAME_WORD_CANONICAL_MAP: Readonly<Record<string, string>> = {
+  フクチ: '福知山',
+  マヤカ: 'マヤ',
+  クスカ: 'クスコ',
+  アウル: 'アウレ',
+  アビサル: 'アビサ',
+  アビス: 'アビサ',
+  セレス: 'セレナ',
+  テオカル: 'テオ',
+  真珠環: '真珠',
+  紅玉宮: '紅玉',
+  隊商宿: '隊商',
+  太陽段: '太陽',
+  カルタゴ: 'カルタ',
+};
+
+/** 固有語を同源語グループの正規化キーへ変換する */
+export function normalizeNameWord(word: string): string {
+  const trimmed = word.trim();
+  return NAME_WORD_CANONICAL_MAP[trimmed] ?? trimmed;
+}
+
+// 政体サフィックス・都市サフィックス内に含まれ得る固有語（2文字以上）を網羅したリスト
+const DISTINCTIVE_WORDS_FOR_EMBEDDED_CHECK: readonly string[] = (() => {
+  const set = new Set<string>();
+  const addIfDistinctive = (w: string): void => {
+    if (w.length >= 2) set.add(w);
+  };
+  for (const w of SIMPLE_NATION_STEMS) addIfDistinctive(w);
+  for (const w of NATION_PREFIXES) addIfDistinctive(w);
+  for (const w of CITY_PREFIXES) addIfDistinctive(w);
+  for (const entry of STANDALONE_SIMPLE_NATIONS) addIfDistinctive(entry.stem);
+  // アーキタイプのサフィックス固有の象徴語
+  for (const w of ['太陽', '大汗', 'オアシス', '金砂', '月影', '鉄床', '翡翠', '結縄', '珊瑚', '海溝', '蒼海', 'ツァーリ', '白夜', 'タイガ', 'スルタン', '星辰', 'カリフ', '隊商', 'マハラジャ', '香辛料', '蒼穹']) {
+    addIfDistinctive(w);
+  }
+  // 長い語から先にマッチできるよう降順ソート
+  return Array.from(set).sort((a, b) => b.length - a.length);
+})();
+
+/** 文字列（サフィックスや災厄国名など）に含まれる既知の固有語の正規化キーを抽出する */
+export function extractKnownNameWordsFromText(text: string): string[] {
+  const found = new Set<string>();
+  for (const w of DISTINCTIVE_WORDS_FOR_EMBEDDED_CHECK) {
+    if (text.includes(w)) {
+      found.add(normalizeNameWord(w));
+    }
+  }
+  return Array.from(found);
+}
+
+/** 候補語が既使用の固有語セットと衝突するかを判定する */
+function hasWordConflict(word: string, usedWords: ReadonlySet<string>): boolean {
+  const norm = normalizeNameWord(word);
+  if (usedWords.has(norm)) return true;
+  for (const embedded of extractKnownNameWordsFromText(word)) {
+    if (usedWords.has(embedded)) return true;
+  }
+  // 3文字以上の造語・固有語同士が強い包含関係にある場合も衝突とみなす
+  if (norm.length >= 3) {
+    for (const used of usedWords) {
+      if (used.length >= 3 && (norm.includes(used) || used.includes(norm))) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/** 固有語配列を正規化して使用済みセットへ登録する */
+export function registerUsedNameWords(words: Iterable<string>, usedWords: Set<string>): void {
+  for (const w of words) {
+    if (!w) continue;
+    usedWords.add(normalizeNameWord(w));
+    for (const embedded of extractKnownNameWordsFromText(w)) {
+      usedWords.add(embedded);
+    }
+  }
+}
+
+// --- プロシージャル造語ジェネレータ（枯渇防止 ＆ 周回プレイの新鮮さ確保） ---
+type ProceduralStyle = 'western' | 'steppe' | 'desert' | 'ocean' | 'astral';
+
+const PROCEDURAL_SYLLABLES: Record<
+  ProceduralStyle,
+  {
+    onsets: readonly string[];
+    middles: readonly string[];
+    endings: readonly string[];
+  }
+> = {
+  western: {
+    onsets: ['ア', 'アル', 'ヴァ', 'エル', 'オ', 'カ', 'ガ', 'ク', 'サ', 'セ', 'テ', 'ド', 'バ', 'ファ', 'ベ', 'マ', 'ル', 'レ', 'ロ', 'ヴィ'],
+    middles: ['ラ', 'リ', 'ル', 'レ', 'ロ', 'ナ', 'ニ', 'ネ', 'サ', 'シ', 'タ', 'ティ', 'ダ', 'デ', 'メ', 'ミ', 'カ', 'キ', 'ヴェ'],
+    endings: ['リア', 'ニア', 'ディア', 'ティア', 'シア', 'ノス', 'リス', 'ラス', 'レン', 'ロン', 'オン', 'アン', 'メル', 'セル', 'ヴェン', 'ナール'],
+  },
+  steppe: {
+    onsets: ['カ', 'ガ', 'タ', 'ダ', 'バ', 'ボ', 'サ', 'ザ', 'ヤ', 'ヴ', 'ト', 'ド', 'ク', 'グ', 'マ', 'ナ', 'ハ', 'ラ'],
+    middles: ['ラ', 'ル', 'ザ', 'サ', 'タ', 'ダ', 'バ', 'ガ', 'マ', 'ナ', 'リ', 'ロ', 'ト'],
+    endings: ['カン', 'タン', 'ラン', 'ザン', 'スク', 'ルグ', 'ト', 'ダ', 'ラ', 'ヤ', 'ゴル', 'バル', 'カル', 'ヴァ'],
+  },
+  desert: {
+    onsets: ['ザ', 'ハ', 'サ', 'カ', 'タ', 'バ', 'マ', 'ナ', 'ラ', 'ア', 'イ', 'ファ', 'シ', 'ジ', 'ダ', 'ヤ'],
+    middles: ['ハ', 'ラ', 'マ', 'サ', 'ナ', 'ダ', 'バ', 'ディ', 'リ', 'ル', 'カ', 'タ', 'ジ'],
+    endings: ['ラン', 'ラード', 'ール', 'ーン', 'バード', 'マル', 'ダル', 'サル', 'ヤ', 'ラ', 'ニ', 'リ'],
+  },
+  ocean: {
+    onsets: ['ナ', 'マ', 'コ', 'ペ', 'ラ', 'シ', 'テ', 'カ', 'パ', 'オ', 'ア', 'リ', 'ル', 'ミ', 'ソ', 'タ'],
+    middles: ['ラ', 'リ', 'ル', 'ロ', 'ナ', 'ニ', 'ノ', 'マ', 'ミ', 'タ', 'ト', 'カ', 'コ', 'ウ'],
+    endings: ['ラ', 'リ', 'ロ', 'ナ', 'ノ', 'ア', 'オ', 'リス', 'ロス', 'ティア', 'ネア', 'リア', 'マ', 'モ'],
+  },
+  astral: {
+    onsets: ['ア', 'エ', 'オ', 'ゼ', 'ゾ', 'ネ', 'ノ', 'ル', 'リ', 'ク', 'シ', 'セ', 'ソ', 'テ', 'ヴェ', 'フォ', 'プ'],
+    middles: ['ス', 'ズ', 'ラ', 'リ', 'ル', 'ノ', 'ネ', 'ミ', 'メ', 'ト', 'ティ', 'ク', 'キ', 'オ'],
+    endings: ['オン', 'イオン', 'ノス', 'リス', 'ティア', 'シア', 'クス', 'ニクス', 'リア', 'ラ', 'ス', 'ン'],
+  },
+};
+
+const CITY_PROCEDURAL_ONSETS = [
+  'ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'ガ', 'キ', 'ク', 'コ',
+  'サ', 'ザ', 'シ', 'セ', 'ソ', 'タ', 'ダ', 'テ', 'ト', 'ナ',
+  'ニ', 'ノ', 'ハ', 'バ', 'パ', 'フ', 'ベ', 'ボ', 'マ', 'ミ',
+  'メ', 'モ', 'ラ', 'リ', 'ル', 'レ', 'ロ', 'ヴァ', 'ヴェ', 'ファ',
+] as const;
+
+const CITY_PROCEDURAL_TAILS = [
+  'ルナ', 'レナ', 'ラノ', 'リモ', 'ロナ', 'カノ', 'キア', 'クナ', 'コラ', 'サノ',
+  'シア', 'セラ', 'ソラ', 'タノ', 'ティア', 'テラ', 'トラ', 'ナラ', 'ニア', 'ノラ',
+  'ハラ', 'バノ', 'パラ', 'ビオ', 'ベラ', 'ボラ', 'マノ', 'ミア', 'メラ', 'モナ',
+  'ラノ', 'リア', 'ルモ', 'レノ', 'ロア', 'ヴァ', 'ヴェ', 'デル', 'ネル', 'ベル',
+  'メル', 'カル', 'サル', 'タル', 'パル', 'バル', 'ガル', 'ナル', 'マル', 'ラル',
+] as const;
+
+function hasUnnaturalKatakanaPattern(word: string): boolean {
+  if (word.length < 3 || word.length > 6) return true;
+  if (/^[ンーッ]/.test(word)) return true;
+  if (/(.)\1/.test(word)) return true;
+  if (/([ンーッ][ンーッ])|ン[ラリルレロ]?ン/.test(word)) return true;
+  return false;
+}
+
+function pickProceduralStyleForArchetype(archetype: CivArchetype, rng: () => number): ProceduralStyle {
+  if (rng() < 0.3) {
+    return pick(['western', 'steppe', 'desert', 'ocean', 'astral'] as const, rng);
+  }
+  if (archetype.genre === 'scifi') return 'astral';
+  if (archetype.id === 'steppe_confederacy' || archetype.id === 'taiga_tsardom') return 'steppe';
+  if (archetype.id === 'sun_dynasty' || archetype.id === 'oasis_sultanate' || archetype.id === 'monsoon_maharaja') return 'desert';
+  if (
+    archetype.id === 'maritime_republic' ||
+    archetype.id === 'monsoon_thalassocracy' ||
+    archetype.id === 'coral_abyssal_dominion' ||
+    archetype.id === 'jade_pyramid_league' ||
+    archetype.id === 'condor_terrace_empire'
+  ) {
+    return 'ocean';
+  }
+  return 'western';
+}
+
+/** 音韻パターンから発音しやすい架空の国名語幹を自動生成する */
+export function generateProceduralNationStem(
+  rng: () => number,
+  usedWords: ReadonlySet<string>,
+  archetype?: CivArchetype
+): string | null {
+  const baseStyle = archetype
+    ? pickProceduralStyleForArchetype(archetype, rng)
+    : pick(['western', 'steppe', 'desert', 'ocean', 'astral'] as const, rng);
+  const allStyles: readonly ProceduralStyle[] = ['western', 'steppe', 'desert', 'ocean', 'astral'];
+
+  for (let attempt = 0; attempt < 120; attempt++) {
+    const style = attempt < 80 ? baseStyle : pick(allStyles, rng);
+    const table = PROCEDURAL_SYLLABLES[style];
+    const useMiddle = rng() < 0.45;
+    const candidate = useMiddle
+      ? `${pick(table.onsets, rng)}${pick(table.middles, rng)}${pick(table.endings, rng)}`
+      : `${pick(table.onsets, rng)}${pick(table.endings, rng)}`;
+    if (hasUnnaturalKatakanaPattern(candidate)) continue;
+    if (hasWordConflict(candidate, usedWords)) continue;
+    return candidate;
+  }
+  return null;
+}
+
+/** 都市名向けの軽快なカタカナ地名語幹を自動生成する */
+export function generateProceduralCityPrefix(
+  rng: () => number,
+  usedWords: ReadonlySet<string>
+): string | null {
+  for (let attempt = 0; attempt < 120; attempt++) {
+    const candidate = `${pick(CITY_PROCEDURAL_ONSETS, rng)}${pick(CITY_PROCEDURAL_TAILS, rng)}`;
+    if (candidate.length < 3 || candidate.length > 4) continue;
+    if (hasUnnaturalKatakanaPattern(candidate)) continue;
+    if (hasWordConflict(candidate, usedWords)) continue;
+    return candidate;
+  }
+  return null;
+}
+
 export interface GeneratedNationIdentity {
   stem: string;
   name: string;
   plannedNationName: string;
 }
 
-export function generateNationIdentity(
+function pickCompatibleArchetypeSuffix(
   archetype: CivArchetype,
+  usedWords: ReadonlySet<string>,
+  localUsedNorms: ReadonlySet<string>,
+  rng: () => number
+): string {
+  const compatible = archetype.nameSuffixes.filter((suf) => {
+    const embedded = extractKnownNameWordsFromText(suf);
+    return embedded.every((w) => !usedWords.has(w) && !localUsedNorms.has(w));
+  });
+  if (compatible.length > 0) return pick(compatible, rng);
+  return pick(SIMPLE_NATION_SUFFIXES, rng);
+}
+
+function finalizeNationIdentity(
+  stem: string,
+  fullName: string,
+  wordsToRegister: readonly string[],
   usedNames: Set<string>,
+  usedWords: Set<string>,
   rng: () => number,
   isEarlySettlement: boolean
-): GeneratedNationIdentity {
-  // 約75%の確率でシンプルな国名（インドラ国・スルタン朝・マヤ領等）を生成し、残り25%で重厚な複合国名を生成
-  const preferSimple = rng() < 0.75;
-
-  for (let i = 0; i < 60; i++) {
-    let stem: string;
-    let fullName: string;
-
-    if (preferSimple && i < 40) {
-      if (rng() < 0.14) {
-        const picked = pick(STANDALONE_SIMPLE_NATIONS, rng);
-        stem = picked.stem;
-        fullName = picked.fullName;
-      } else {
-        stem = pick(SIMPLE_NATION_STEMS, rng);
-        const simpleSuffix = pick(SIMPLE_NATION_SUFFIXES, rng);
-        fullName = `${stem}${simpleSuffix}`;
-      }
-    } else {
-      stem = pick(NATION_PREFIXES, rng) + pick(NATION_ROOTS, rng);
-      const fullSuffix = pick(archetype.nameSuffixes, rng);
-      fullName = `${stem}${fullSuffix}`;
-    }
-
-    if (isEarlySettlement) {
-      const earlyPool = stem.endsWith('ポリス')
-        ? (['集落', '村', '文明'] as const)
-        : EARLY_SETTLEMENT_SUFFIXES;
-      const earlySuffix = pick(earlyPool, rng);
+): GeneratedNationIdentity | null {
+  if (isEarlySettlement) {
+    const earlyPool = stem.endsWith('ポリス')
+      ? (['集落', '村', '文明'] as const)
+      : EARLY_SETTLEMENT_SUFFIXES;
+    const shuffledEarly = [...earlyPool].sort(() => rng() - 0.5);
+    for (const earlySuffix of shuffledEarly) {
       const earlyName = `${stem}${earlySuffix}`;
       if (!usedNames.has(earlyName) && !usedNames.has(fullName)) {
         usedNames.add(earlyName);
         usedNames.add(fullName);
+        registerUsedNameWords(wordsToRegister, usedWords);
+        return { stem, name: earlyName, plannedNationName: fullName };
+      }
+    }
+    return null;
+  }
+  if (!usedNames.has(fullName)) {
+    usedNames.add(fullName);
+    registerUsedNameWords(wordsToRegister, usedWords);
+    return { stem, name: fullName, plannedNationName: fullName };
+  }
+  return null;
+}
+
+export function generateNationIdentity(
+  archetype: CivArchetype,
+  usedNames: Set<string>,
+  rng: () => number,
+  isEarlySettlement: boolean,
+  usedWords?: Set<string>
+): GeneratedNationIdentity {
+  const wordTracker = usedWords ?? new Set<string>();
+
+  const trySimple = (): GeneratedNationIdentity | null => {
+    // 14%で単独シンプル国名（スルタン朝・白夜朝など）を優先試行
+    if (rng() < 0.14) {
+      const availStandalone = STANDALONE_SIMPLE_NATIONS.filter(
+        (entry) => !hasWordConflict(entry.stem, wordTracker) && !usedNames.has(entry.fullName)
+      );
+      if (availStandalone.length > 0) {
+        const picked = pick(availStandalone, rng);
+        const res = finalizeNationIdentity(
+          picked.stem,
+          picked.fullName,
+          [picked.stem, picked.fullName],
+          usedNames,
+          wordTracker,
+          rng,
+          isEarlySettlement
+        );
+        if (res) return res;
+      }
+    }
+
+    const availStems = SIMPLE_NATION_STEMS.filter((s) => !hasWordConflict(s, wordTracker));
+    if (availStems.length === 0) return null;
+
+    for (let tries = 0; tries < 20; tries++) {
+      const stem = pick(availStems, rng);
+      const suffix = pick(SIMPLE_NATION_SUFFIXES, rng);
+      const fullName = `${stem}${suffix}`;
+      const res = finalizeNationIdentity(
+        stem,
+        fullName,
+        [stem],
+        usedNames,
+        wordTracker,
+        rng,
+        isEarlySettlement
+      );
+      if (res) return res;
+    }
+    return null;
+  };
+
+  const tryCompound = (): GeneratedNationIdentity | null => {
+    const availPrefixes = NATION_PREFIXES.filter((p) => !hasWordConflict(p, wordTracker));
+    if (availPrefixes.length === 0) return null;
+
+    const availRoots = NATION_ROOTS.filter((r) => !hasWordConflict(r, wordTracker));
+    if (availRoots.length === 0) return null;
+
+    for (let tries = 0; tries < 25; tries++) {
+      const prefix = pick(availPrefixes, rng);
+      const prefixNorm = normalizeNameWord(prefix);
+      const compatibleRoots = availRoots.filter((r) => normalizeNameWord(r) !== prefixNorm);
+      if (compatibleRoots.length === 0) continue;
+      const root = pick(compatibleRoots, rng);
+      const rootNorm = normalizeNameWord(root);
+      const localNorms = new Set<string>([prefixNorm, rootNorm]);
+      const fullSuffix = pickCompatibleArchetypeSuffix(archetype, wordTracker, localNorms, rng);
+      const stem = `${prefix}${root}`;
+      const fullName = `${stem}${fullSuffix}`;
+      const res = finalizeNationIdentity(
+        stem,
+        fullName,
+        [prefix, root, fullSuffix],
+        usedNames,
+        wordTracker,
+        rng,
+        isEarlySettlement
+      );
+      if (res) return res;
+    }
+    return null;
+  };
+
+  const tryProcedural = (): GeneratedNationIdentity | null => {
+    for (let tries = 0; tries < 25; tries++) {
+      const stem = generateProceduralNationStem(rng, wordTracker, archetype);
+      if (!stem) return null;
+      const localNorms = new Set<string>([normalizeNameWord(stem)]);
+      const useArchSuffix = rng() < 0.35;
+      const suffix = useArchSuffix
+        ? pickCompatibleArchetypeSuffix(archetype, wordTracker, localNorms, rng)
+        : pick(SIMPLE_NATION_SUFFIXES, rng);
+      const fullName = `${stem}${suffix}`;
+      const res = finalizeNationIdentity(
+        stem,
+        fullName,
+        [stem, suffix],
+        usedNames,
+        wordTracker,
+        rng,
+        isEarlySettlement
+      );
+      if (res) return res;
+    }
+    return null;
+  };
+
+  // 約20%で新鮮なプロシージャル造語、約60%でシンプル国名、約20%で複合国名を試行し、枯渇時は他枠へ自動フォールバック
+  const roll = rng();
+  const order =
+    roll < 0.2
+      ? [tryProcedural, trySimple, tryCompound]
+      : roll < 0.8
+        ? [trySimple, tryCompound, tryProcedural]
+        : [tryCompound, trySimple, tryProcedural];
+
+  for (const fn of order) {
+    const result = fn();
+    if (result) return result;
+  }
+
+  // 万が一すべて枯渇した場合の最終安全フォールバック（完全一致重複を回避）
+  for (let idx = 1; idx <= 200; idx++) {
+    const stem = generateProceduralNationStem(rng, new Set<string>(), archetype) ?? `星域${idx}`;
+    const fullName = `${stem}${pick(SIMPLE_NATION_SUFFIXES, rng)}`;
+    if (isEarlySettlement) {
+      const earlyName = `${stem}${pick(EARLY_SETTLEMENT_SUFFIXES, rng)}`;
+      if (!usedNames.has(earlyName) && !usedNames.has(fullName)) {
+        usedNames.add(earlyName);
+        usedNames.add(fullName);
+        registerUsedNameWords([stem], wordTracker);
         return { stem, name: earlyName, plannedNationName: fullName };
       }
     } else if (!usedNames.has(fullName)) {
       usedNames.add(fullName);
+      registerUsedNameWords([stem], wordTracker);
       return { stem, name: fullName, plannedNationName: fullName };
     }
   }
-  const stem = `新${pick(SIMPLE_NATION_STEMS, rng)}`;
-  const fullName = `${stem}${pick(SIMPLE_NATION_SUFFIXES, rng)}`;
-  usedNames.add(fullName);
-  if (isEarlySettlement) {
-    const earlyName = `${stem}${pick(EARLY_SETTLEMENT_SUFFIXES, rng)}`;
-    usedNames.add(earlyName);
-    return { stem, name: earlyName, plannedNationName: fullName };
-  }
-  return { stem, name: fullName, plannedNationName: fullName };
+  const emergencyStem = `新域${usedNames.size + 1}`;
+  const emergencyFull = `${emergencyStem}国`;
+  usedNames.add(emergencyFull);
+  return { stem: emergencyStem, name: emergencyFull, plannedNationName: emergencyFull };
 }
 
 export function generateNationName(
   archetype: CivArchetype,
   usedNames: Set<string>,
-  rng: () => number
+  rng: () => number,
+  usedWords?: Set<string>
 ): string {
-  return generateNationIdentity(archetype, usedNames, rng, false).name;
+  return generateNationIdentity(archetype, usedNames, rng, false, usedWords).name;
 }
 
-export function generateCityName(usedNames: Set<string>, rng: () => number): string {
+export function generateCityName(
+  usedNames: Set<string>,
+  rng: () => number,
+  usedWords?: Set<string>
+): string {
+  const wordTracker = usedWords ?? new Set<string>();
+
+  const pickCompatibleCitySuffix = (prefixNorm: string): string => {
+    const compatible = CITY_SUFFIXES.filter((suf) => {
+      const embedded = extractKnownNameWordsFromText(suf);
+      return embedded.every((w) => !wordTracker.has(w) && w !== prefixNorm);
+    });
+    return compatible.length > 0 ? pick(compatible, rng) : pick(['の都', '港', '市', '郷', '関'] as const, rng);
+  };
+
+  const tryFixedCity = (): string | null => {
+    const availPrefixes = CITY_PREFIXES.filter((p) => !hasWordConflict(p, wordTracker));
+    if (availPrefixes.length === 0) return null;
+    for (let i = 0; i < 20; i++) {
+      const prefix = pick(availPrefixes, rng);
+      const suffix = pickCompatibleCitySuffix(normalizeNameWord(prefix));
+      const name = `${prefix}${suffix}`;
+      if (!usedNames.has(name)) {
+        usedNames.add(name);
+        registerUsedNameWords([prefix, suffix], wordTracker);
+        return name;
+      }
+    }
+    return null;
+  };
+
+  const tryProceduralCity = (): string | null => {
+    for (let i = 0; i < 25; i++) {
+      const prefix = generateProceduralCityPrefix(rng, wordTracker);
+      if (!prefix) return null;
+      const suffix = pickCompatibleCitySuffix(normalizeNameWord(prefix));
+      const name = `${prefix}${suffix}`;
+      if (!usedNames.has(name)) {
+        usedNames.add(name);
+        registerUsedNameWords([prefix, suffix], wordTracker);
+        return name;
+      }
+    }
+    return null;
+  };
+
+  // 約20%で新鮮なプロシージャル都市名、80%で固定プール（枯渇時は自動でプロシージャルへ移行）
+  const order = rng() < 0.2 ? [tryProceduralCity, tryFixedCity] : [tryFixedCity, tryProceduralCity];
+  for (const fn of order) {
+    const name = fn();
+    if (name) return name;
+  }
+
   for (let i = 0; i < 30; i++) {
     const name = `${pick(CITY_PREFIXES, rng)}${pick(CITY_SUFFIXES, rng)}`;
     if (!usedNames.has(name)) {
@@ -677,7 +1112,9 @@ export function generateCityName(usedNames: Set<string>, rng: () => number): str
       return name;
     }
   }
-  return `第${usedNames.size + 1}都市`;
+  const fallback = `第${usedNames.size + 1}都市`;
+  usedNames.add(fallback);
+  return fallback;
 }
 
 const MYTHIC_PERSON_EPITHETS: Record<string, string[]> = {

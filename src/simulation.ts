@@ -38,6 +38,7 @@ import {
   MYTHIC_PERSON_ROLES,
   NATION_PALETTES,
   PERSON_ROLES,
+  extractKnownNameWordsFromText,
   generateArtStyle,
   generateCityName,
   generateMusicStyle,
@@ -49,6 +50,7 @@ import {
   getHeroRoleCategory,
   getWorldEraName,
   pick,
+  registerUsedNameWords,
 } from './civData';
 import { pickCrisisTemplate } from './crisisData';
 import { pickCultureCrossroads } from './cultureEvents';
@@ -234,6 +236,7 @@ export class WorldSimulation {
 
   private usedNationNames = new Set<string>();
   private usedCityNames = new Set<string>();
+  private usedNameWords = new Set<string>();
   private usedWorldEraIds = new Set<string>();
   private usedDungeonNames = new Set<string>();
   private usedLegendIds = new Set<string>();
@@ -375,11 +378,11 @@ export class WorldSimulation {
     const nationIdx = this.nations.length;
     const palette = NATION_PALETTES[nationIdx % NATION_PALETTES.length];
     const isMythicDawn = year < this.mythicDawnEndYear && (!this.activeWorldEra || this.activeWorldEra.template.phase === 0);
-    const identity = generateNationIdentity(archetype, this.usedNationNames, this.rng, isMythicDawn);
+    const identity = generateNationIdentity(archetype, this.usedNationNames, this.rng, isMythicDawn, this.usedNameWords);
     const name = identity.name;
     const id = this.uid('nat');
     const capitalId = this.uid('city');
-    const capitalName = generateCityName(this.usedCityNames, this.rng);
+    const capitalName = generateCityName(this.usedCityNames, this.rng, this.usedNameWords);
     const wx = gx * this.map.cellSize + this.map.cellSize * 0.5;
     const wy = gy * this.map.cellSize + this.map.cellSize * 0.5;
     const hasRiver = this.map.riverFlow[gy * this.map.gridW + gx] > 0.1 || this.map.biomes[gy * this.map.gridW + gx] === 'fertile_basin';
@@ -1115,7 +1118,7 @@ export class WorldSimulation {
           if (this.cities.some((c) => Math.hypot(c.gx - gx, c.gy - gy) < 12)) continue;
 
           const cityId = this.uid('city');
-          const cityName = generateCityName(this.usedCityNames, this.rng);
+          const cityName = generateCityName(this.usedCityNames, this.rng, this.usedNameWords);
           const wx = gx * this.map.cellSize + 5;
           const wy = gy * this.map.cellSize + 5;
           const newCity: City = {
@@ -3701,7 +3704,7 @@ export class WorldSimulation {
     const newName =
       nation.plannedNationName && nation.plannedNationName !== nation.name
         ? nation.plannedNationName
-        : generateNationName(arch, this.usedNationNames, this.rng);
+        : generateNationName(arch, this.usedNationNames, this.rng, this.usedNameWords);
     this.usedNationNames.add(newName);
 
     const oldName = this.renameNation(nation, newName, curYear, '国家樹立・建国宣言');
@@ -5017,11 +5020,13 @@ export class WorldSimulation {
     const spec = profile.nationSpec;
     const nationIdx = this.nations.length;
     const name = pickCalamityNationName(spec, this.usedNationNames, this.rng);
+    registerUsedNameWords(extractKnownNameWordsFromText(name), this.usedNameWords);
     const id = this.uid('nat');
     const capitalId = this.uid('city');
     const unusedCaps = spec.capitalNames.filter((c) => !this.usedCityNames.has(c));
     const capitalName = unusedCaps.length > 0 ? pick(unusedCaps, this.rng) : `${pick(spec.capitalNames, this.rng)}・新都`;
     this.usedCityNames.add(capitalName);
+    registerUsedNameWords(extractKnownNameWordsFromText(capitalName), this.usedNameWords);
 
     const gx = Math.max(2, Math.min(this.map.gridW - 3, crisis.epicenterGx));
     const gy = Math.max(2, Math.min(this.map.gridH - 3, crisis.epicenterGy));
@@ -6518,7 +6523,7 @@ export class WorldSimulation {
             if (b === 'mountain' || b === 'snow_peak') continue;
             if (this.cities.some((c) => Math.hypot(c.gx - gx, c.gy - gy) < 9)) continue;
             const cityId = this.uid('city');
-            const cityName = generateCityName(this.usedCityNames, this.rng);
+            const cityName = generateCityName(this.usedCityNames, this.rng, this.usedNameWords);
             const wx = gx * this.map.cellSize + 5;
             const wy = gy * this.map.cellSize + 5;
             builtCity = {

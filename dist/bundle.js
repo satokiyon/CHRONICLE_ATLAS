@@ -6,25 +6,29 @@
     ["\u967D\u708E\u306E\u5869\u539F", "\u30AB\u30B2\u30ED\u30A6\u30CE\u30B7\u30AA\u30D0\u30E9", 0, "PROPER_NOUN", 8],
     ["\u5869\u539F", "\u30B7\u30AA\u30D0\u30E9", 0, "PROPER_NOUN", 7],
     ["\u745E\u9F8D", "\u30BA\u30A4\u30EA\u30E5\u30A6", 0, "PROPER_NOUN", 8],
+    ["\u7389\u9F8D", "\u30AE\u30E7\u30AF\u30EA\u30E5\u30A6", 0, "PROPER_NOUN", 9],
+    ["\u51AC\u661F", "\u30D5\u30E6\u30DC\u30B7", 0, "PROPER_NOUN", 9],
+    ["\u8679\u6A4B", "\u30CB\u30B8\u30D0\u30B7", 0, "PROPER_NOUN", 8],
+    ["\u661F\u57DF", "\u30BB\u30A4\u30A4\u30AD", 0, "COMMON_NOUN", 9],
     ["\u7FE0\u5D50", "\u30B9\u30A4\u30E9\u30F3", 0, "PROPER_NOUN", 8],
-    ["\u6731\u96C0", "\u30B9\u30B6\u30AF", 1, "PROPER_NOUN", 8],
-    ["\u7384\u6B66", "\u30B2\u30F3\u30D6", 1, "PROPER_NOUN", 8],
+    ["\u6731\u96C0", "\u30B9\u30B6\u30AF", 1, "PROPER_NOUN", 9],
+    ["\u7384\u6B66", "\u30B2\u30F3\u30D6", 1, "PROPER_NOUN", 9],
     ["\u84EC\u83B1", "\u30DB\u30A6\u30E9\u30A4", 0, "PROPER_NOUN", 8],
     ["\u5929\u7FD4", "\u30C6\u30F3\u30B7\u30E7\u30A6", 0, "PROPER_NOUN", 8],
-    ["\u9752\u84EE", "\u30BB\u30A4\u30EC\u30F3", 0, "PROPER_NOUN", 8],
+    ["\u9752\u84EE", "\u30BB\u30A4\u30EC\u30F3", 0, "PROPER_NOUN", 9],
     ["\u767D\u9CF3", "\u30CF\u30AF\u30DB\u30A6", 0, "PROPER_NOUN", 8],
     ["\u84BC\u7A79", "\u30BD\u30A6\u30AD\u30E5\u30A6", 0, "COMMON_NOUN", 8],
     ["\u98DB\u9CE5", "\u30A2\u30B9\u30AB", 1, "PROPER_NOUN", 8],
     ["\u798F\u77E5\u5C71", "\u30D5\u30AF\u30C1\u30E4\u30DE", 3, "PROPER_NOUN", 8],
-    ["\u6F6E\u97F3", "\u30B7\u30AA\u30CD", 0, "PROPER_NOUN", 8],
+    ["\u6F6E\u97F3", "\u30B7\u30AA\u30CD", 0, "PROPER_NOUN", 9],
     ["\u84BC\u6E9D", "\u30BD\u30A6\u30B3\u30A6", 0, "PROPER_NOUN", 8],
     ["\u6D77\u6DF5", "\u30AB\u30A4\u30A8\u30F3", 0, "COMMON_NOUN", 8],
     ["\u6975\u5149", "\u30AD\u30E7\u30C3\u30B3\u30A6", 0, "COMMON_NOUN", 8],
     ["\u9EC4\u91D1\u84EE", "\u30AA\u30A6\u30B4\u30F3\u30EC\u30F3", 0, "PROPER_NOUN", 8],
     ["\u7D05\u7389", "\u30B3\u30A6\u30AE\u30E7\u30AF", 1, "COMMON_NOUN", 8],
-    ["\u7D05\u7389\u5BAE", "\u30B3\u30A6\u30AE\u30E7\u30AF\u30AD\u30E5\u30A6", 0, "PROPER_NOUN", 8],
-    ["\u767D\u6CB3", "\u30B7\u30E9\u30AB\u30EF", 0, "PROPER_NOUN", 8],
-    ["\u91D1\u7802", "\u30AD\u30F3\u30B5", 1, "PROPER_NOUN", 8],
+    ["\u7D05\u7389\u5BAE", "\u30B3\u30A6\u30AE\u30E7\u30AF\u30AD\u30E5\u30A6", 0, "PROPER_NOUN", 10],
+    ["\u767D\u6CB3", "\u30B7\u30E9\u30AB\u30EF", 0, "PROPER_NOUN", 9],
+    ["\u91D1\u7802", "\u30AD\u30F3\u30B5", 1, "PROPER_NOUN", 9],
     ["\u661F\u898B", "\u30DB\u30B7\u30DF", 0, "PROPER_NOUN", 8],
     ["\u84BC\u6E2F", "\u30BD\u30A6\u30B3\u30A6", 0, "PROPER_NOUN", 8],
     ["\u7FE1\u7FE0", "\u30D2\u30B9\u30A4", 0, "COMMON_NOUN", 8],
@@ -32,7 +36,7 @@
     ["\u6708\u5F71", "\u30C4\u30AD\u30AB\u30B2", 0, "COMMON_NOUN", 8],
     ["\u9244\u5E8A", "\u30AB\u30CA\u30C8\u30B3", 0, "COMMON_NOUN", 8],
     ["\u98A8\u898B", "\u30AB\u30B6\u30DF", 0, "PROPER_NOUN", 8],
-    ["\u9727\u5CF0", "\u30AD\u30EA\u30DF\u30CD", 0, "PROPER_NOUN", 8],
+    ["\u9727\u5CF0", "\u30AD\u30EA\u30DF\u30CD", 0, "PROPER_NOUN", 9],
     ["\u73CA\u745A", "\u30B5\u30F3\u30B4", 1, "COMMON_NOUN", 8],
     ["\u7425\u73C0", "\u30B3\u30CF\u30AF", 0, "COMMON_NOUN", 8],
     ["\u9280\u6A4B", "\u30AE\u30F3\u30AD\u30E7\u30A6", 0, "PROPER_NOUN", 8],
@@ -57,6 +61,100 @@
     ["\u84BC\u5929\u9818", "\u30BD\u30A6\u30C6\u30F3\u30EA\u30E7\u30A6", 0, "PROPER_NOUN", 8],
     ["\u7FE0\u6A39\u9818", "\u30B9\u30A4\u30B8\u30E5\u30EA\u30E7\u30A6", 0, "PROPER_NOUN", 8],
     ["\u5B9D\u8239\u9818", "\u30BF\u30AB\u30E9\u30D6\u30CD\u30EA\u30E7\u30A6", 0, "PROPER_NOUN", 8],
+    ["\u91CF\u5B50\u8A55\u8B70\u9023\u90A6", "\u30EA\u30E7\u30A6\u30B7\u30D2\u30E7\u30A6\u30AE\u30EC\u30F3\u30DD\u30A6", 0, "PROPER_NOUN", 9],
+    // 結合時の誤読防止用 国名・都市名・特異点地名パーツ
+    ["\u795E\u6BBF\u90FD", "\u30B7\u30F3\u30C7\u30F3\u30C8", 0, "PROPER_NOUN", 9],
+    ["\u57CE\u585E\u90FD", "\u30B8\u30E7\u30A6\u30B5\u30A4\u30C8", 0, "PROPER_NOUN", 9],
+    ["\u5BAE\u6BBF\u5E02", "\u30AD\u30E5\u30A6\u30C7\u30F3\u30B7", 0, "PROPER_NOUN", 9],
+    ["\u6D77\u6E9D\u57CE", "\u30AB\u30A4\u30B3\u30A6\u30B8\u30E7\u30A6", 0, "PROPER_NOUN", 9],
+    ["\u6BB5\u4E18\u5E02", "\u30C0\u30F3\u30AD\u30E5\u30A6\u30B7", 0, "PROPER_NOUN", 9],
+    ["\u767A\u5149\u8C9D", "\u30CF\u30C3\u30B3\u30A6\u30AC\u30A4", 0, "PROPER_NOUN", 9],
+    ["\u5E7E\u4F55\u661F", "\u30AD\u30AB\u30BB\u30A4", 0, "PROPER_NOUN", 9],
+    ["\u7AF9\u6797", "\u30C1\u30AF\u30EA\u30F3", 0, "COMMON_NOUN", 9],
+    ["\u84BC\u6708", "\u30BD\u30A6\u30B2\u30C4", 0, "PROPER_NOUN", 9],
+    ["\u96F2\u5357", "\u30A6\u30F3\u30CA\u30F3", 0, "PROPER_NOUN", 9],
+    ["\u5F69\u96F2", "\u30B5\u30A4\u30A6\u30F3", 0, "PROPER_NOUN", 9],
+    ["\u661F\u6CB3", "\u30BB\u30A4\u30AC", 0, "PROPER_NOUN", 9],
+    ["\u82B1\u6708", "\u30AB\u30B2\u30C4", 0, "PROPER_NOUN", 9],
+    ["\u671D\u9727", "\u30A2\u30B5\u30AE\u30EA", 0, "PROPER_NOUN", 9],
+    ["\u971E\u91CE", "\u30AB\u30B9\u30DF\u30CE", 0, "PROPER_NOUN", 9],
+    ["\u93E1\u6E56", "\u30AD\u30E7\u30A6\u30B3", 0, "PROPER_NOUN", 9],
+    ["\u6771\u96F2", "\u30B7\u30CE\u30CE\u30E1", 0, "PROPER_NOUN", 9],
+    ["\u9EC4\u91D1\u5742", "\u30AA\u30A6\u30B4\u30F3\u30B6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u9326\u5E2F", "\u30AD\u30F3\u30BF\u30A4", 0, "PROPER_NOUN", 9],
+    ["\u9DF9\u5DE3", "\u30BF\u30AB\u30CE\u30B9", 0, "PROPER_NOUN", 9],
+    ["\u67F3\u5DDD", "\u30E4\u30CA\u30AC\u30EF", 0, "PROPER_NOUN", 9],
+    ["\u6953\u6A4B", "\u30AB\u30A8\u30C7\u30D0\u30B7", 0, "PROPER_NOUN", 9],
+    ["\u86CD\u6CA2", "\u30DB\u30BF\u30EB\u30B6\u30EF", 0, "PROPER_NOUN", 9],
+    ["\u685C\u5742", "\u30B5\u30AF\u30E9\u30B6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u767D\u6D5C", "\u30B7\u30E9\u30CF\u30DE", 0, "PROPER_NOUN", 9],
+    ["\u6842\u6728", "\u30AB\u30C4\u30E9\u30AE", 0, "PROPER_NOUN", 9],
+    ["\u6960\u6728", "\u30AF\u30B9\u30CE\u30AD", 0, "PROPER_NOUN", 9],
+    ["\u693F\u8C37", "\u30C4\u30D0\u30AD\u30C0\u30CB", 0, "PROPER_NOUN", 9],
+    ["\u96E8\u6674", "\u30A2\u30E1\u30CF\u30EC", 0, "PROPER_NOUN", 9],
+    ["\u968A\u5546\u5BBF", "\u30BF\u30A4\u30B7\u30E7\u30A6\u30E4\u30C9", 0, "COMMON_NOUN", 9],
+    ["\u771F\u73E0\u74B0", "\u30B7\u30F3\u30B8\u30E5\u30AB\u30F3", 0, "PROPER_NOUN", 9],
+    ["\u79CB\u6C34", "\u30B7\u30E5\u30A6\u30B9\u30A4", 0, "PROPER_NOUN", 9],
+    ["\u6C88\u6CA1\u5185\u6D77", "\u30C1\u30F3\u30DC\u30C4\u30CA\u30A4\u30AB\u30A4", 0, "PROPER_NOUN", 9],
+    ["\u78C1\u5834\u7570\u5E38\u5E2F", "\u30B8\u30D0\u30A4\u30B8\u30E7\u30A6\u30BF\u30A4", 0, "PROPER_NOUN", 9],
+    ["\u9B54\u5D50", "\u30DE\u30E9\u30F3", 1, "COMMON_NOUN", 9],
+    ["\u5674\u51FA\u5B54", "\u30D5\u30F3\u30B7\u30E5\u30C4\u30B3\u30A6", 3, "COMMON_NOUN", 9],
+    ["\u7070\u51A0", "\u30AB\u30A4\u30AB\u30F3", 0, "PROPER_NOUN", 9],
+    // 漢字同士の結合で誤分割・音訓崩れが起きる国名・都市名の語句単位登録
+    ["\u84BC\u6708\u6751", "\u30BD\u30A6\u30B2\u30C4\u30E0\u30E9", 0, "PROPER_NOUN", 9],
+    ["\u84BC\u6708\u6D32", "\u30BD\u30A6\u30B2\u30C4\u30B7\u30E5\u30A6", 0, "PROPER_NOUN", 9],
+    ["\u96F2\u5357\u4EAC", "\u30A6\u30F3\u30CA\u30F3\u30AD\u30E7\u30A6", 0, "PROPER_NOUN", 9],
+    ["\u96F2\u5357\u6D77", "\u30A6\u30F3\u30CA\u30F3\u30AB\u30A4", 0, "PROPER_NOUN", 9],
+    ["\u5F69\u96F2\u6D77", "\u30B5\u30A4\u30A6\u30F3\u30AB\u30A4", 0, "PROPER_NOUN", 9],
+    ["\u671D\u9727\u6D77", "\u30A2\u30B5\u30AE\u30EA\u30AB\u30A4", 0, "PROPER_NOUN", 9],
+    ["\u82B1\u6708\u4EAC", "\u30AB\u30B2\u30C4\u30AD\u30E7\u30A6", 0, "PROPER_NOUN", 9],
+    ["\u51AC\u661F\u6D77", "\u30D5\u30E6\u30DC\u30B7\u30AB\u30A4", 0, "PROPER_NOUN", 9],
+    ["\u767D\u6CB3\u6D25", "\u30B7\u30E9\u30AB\u30EF\u30C4", 0, "PROPER_NOUN", 9],
+    ["\u91D1\u7802\u90F7", "\u30AD\u30F3\u30B5\u30AD\u30E7\u30A6", 0, "PROPER_NOUN", 9],
+    ["\u6681\u6E2F", "\u30A2\u30AB\u30C4\u30AD\u30B3\u30A6", 0, "PROPER_NOUN", 9],
+    ["\u7AF9\u6797\u4EAC", "\u30C1\u30AF\u30EA\u30F3\u30AD\u30E7\u30A6", 0, "PROPER_NOUN", 9],
+    ["\u685C\u5742\u6D25", "\u30B5\u30AF\u30E9\u30B6\u30AB\u30C4", 0, "PROPER_NOUN", 9],
+    ["\u6749\u4E26\u306E\u90FD", "\u30B9\u30AE\u30CA\u30DF\u30CE\u30DF\u30E4\u30B3", 0, "PROPER_NOUN", 9],
+    // 複合国名語幹「〇〇華」（単独「華」の誤爆を避けるため語句単位登録）
+    ["\u745E\u9F8D\u83EF", "\u30BA\u30A4\u30EA\u30E5\u30A6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u7FE0\u5D50\u83EF", "\u30B9\u30A4\u30E9\u30F3\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u6731\u96C0\u83EF", "\u30B9\u30B6\u30AF\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u7384\u6B66\u83EF", "\u30B2\u30F3\u30D6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u84EC\u83B1\u83EF", "\u30DB\u30A6\u30E9\u30A4\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u5929\u7FD4\u83EF", "\u30C6\u30F3\u30B7\u30E7\u30A6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u9752\u84EE\u83EF", "\u30BB\u30A4\u30EC\u30F3\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u767D\u9CF3\u83EF", "\u30CF\u30AF\u30DB\u30A6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u84BC\u7A79\u83EF", "\u30BD\u30A6\u30AD\u30E5\u30A6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u7409\u7403\u83EF", "\u30EA\u30E5\u30A6\u30AD\u30E5\u30A6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u96F2\u5357\u83EF", "\u30A6\u30F3\u30CA\u30F3\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u98DB\u9CE5\u83EF", "\u30A2\u30B9\u30AB\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u798F\u77E5\u5C71\u83EF", "\u30D5\u30AF\u30C1\u30E4\u30DE\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u5F69\u96F2\u83EF", "\u30B5\u30A4\u30A6\u30F3\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u7389\u9F8D\u83EF", "\u30AE\u30E7\u30AF\u30EA\u30E5\u30A6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u671D\u9727\u83EF", "\u30A2\u30B5\u30AE\u30EA\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u5915\u51EA\u83EF", "\u30E6\u30A6\u30CA\u30AE\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u82B1\u6708\u83EF", "\u30AB\u30B2\u30C4\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u661F\u6CB3\u83EF", "\u30BB\u30A4\u30AC\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u9280\u5DBA\u83EF", "\u30AE\u30F3\u30EC\u30A4\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u84BC\u6708\u83EF", "\u30BD\u30A6\u30B2\u30C4\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u9752\u5D50\u83EF", "\u30A2\u30AA\u30A2\u30E9\u30B7\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u767D\u9732\u83EF", "\u30B7\u30E9\u30C4\u30E6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u7D2B\u82D1\u83EF", "\u30B7\u30AA\u30F3\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u82E5\u8449\u83EF", "\u30EF\u30AB\u30D0\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u79CB\u6C34\u83EF", "\u30B7\u30E5\u30A6\u30B9\u30A4\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u51AC\u661F\u83EF", "\u30D5\u30E6\u30DC\u30B7\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u6F6E\u97F3\u83EF", "\u30B7\u30AA\u30CD\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u84BC\u6E9D\u83EF", "\u30BD\u30A6\u30B3\u30A6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u771F\u73E0\u83EF", "\u30B7\u30F3\u30B8\u30E5\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u6D77\u6DF5\u83EF", "\u30AB\u30A4\u30A8\u30F3\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u767D\u591C\u83EF", "\u30D3\u30E3\u30AF\u30E4\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u6975\u5149\u83EF", "\u30AD\u30E7\u30C3\u30B3\u30A6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u968A\u5546\u83EF", "\u30BF\u30A4\u30B7\u30E7\u30A6\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u661F\u7802\u83EF", "\u30DB\u30B7\u30BA\u30CA\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u9EC4\u91D1\u84EE\u83EF", "\u30AA\u30A6\u30B4\u30F3\u30EC\u30F3\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u7D05\u7389\u83EF", "\u30B3\u30A6\u30AE\u30E7\u30AF\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u661F\u8FB0\u83EF", "\u30BB\u30A4\u30B7\u30F3\u30AB", 0, "PROPER_NOUN", 9],
+    ["\u5927\u6C57\u83EF", "\u30C0\u30A4\u30AB\u30F3\u30AB", 0, "PROPER_NOUN", 9],
     // --- 人名・英雄・奇才・天才・二つ名（civData.ts） ---
     ["\u660E\u862D", "\u30E1\u30A4\u30E9\u30F3", 0, "PROPER_NOUN", 8],
     ["\u7384\u5B97", "\u30B2\u30F3\u30BD\u30A6", 1, "PROPER_NOUN", 8],
@@ -77,7 +175,7 @@
     ["\u5929\u7FD4\u4E38", "\u30C6\u30F3\u30B7\u30E7\u30A6\u30DE\u30EB", 4, "PROPER_NOUN", 8],
     ["\u9ED2\u9244", "\u30AF\u30ED\u30AC\u30CD", 0, "PROPER_NOUN", 8],
     ["\u6708\u8A60", "\u30C4\u30AF\u30E8\u30DF", 2, "PROPER_NOUN", 8],
-    ["\u7D2B\u82D1", "\u30B7\u30AA\u30F3", 1, "PROPER_NOUN", 8],
+    ["\u7D2B\u82D1", "\u30B7\u30AA\u30F3", 1, "PROPER_NOUN", 9],
     ["\u7D05\u84EE\u83EF", "\u30B0\u30EC\u30F3\u30B2", 2, "PROPER_NOUN", 8],
     ["\u767D\u9732", "\u30B7\u30E9\u30C4\u30E6", 2, "PROPER_NOUN", 8],
     ["\u5915\u51EA", "\u30E6\u30A6\u30CA\u30AE", 0, "PROPER_NOUN", 8],
@@ -271,10 +369,6 @@
     ["\u4E07\u56FD", "\u30D0\u30F3\u30B3\u30AF", 1, "COMMON_NOUN", 8],
     ["\u52C5\u4EE4", "\u30C1\u30E7\u30AF\u30EC\u30A4", 0, "COMMON_NOUN", 8],
     ["\u8857\u304B\u3089", "\u30DE\u30C1\u30AB\u30E9", 2, "COMMON_NOUN", 8],
-    ["\u73FE\u308B", "\u30A2\u30E9\u30EF\u30EB", 3, "VERB", 8],
-    ["\u4E07\u56FD", "\u30D0\u30F3\u30B3\u30AF", 1, "COMMON_NOUN", 8],
-    ["\u52C5\u4EE4", "\u30C1\u30E7\u30AF\u30EC\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u8857\u304B\u3089", "\u30DE\u30C1\u30AB\u30E9", 2, "COMMON_NOUN", 8],
     ["\u7A7A\u524D", "\u30AF\u30A6\u30BC\u30F3", 0, "COMMON_NOUN", 8],
     ["\u4E07\u6C11", "\u30D0\u30F3\u30DF\u30F3", 0, "COMMON_NOUN", 8],
     ["\u9AD8\u7089", "\u30B3\u30A6\u30ED", 1, "COMMON_NOUN", 8],
@@ -423,7 +517,6 @@
     ["\u671D", "\u30C1\u30E7\u30A6", 1, "SUFFIX", 7],
     ["\u546A\u5263", "\u30B8\u30E5\u30B1\u30F3", 0, "COMMON_NOUN", 8],
     // ---- 600パターンイベント拡充で追加された難読語・生物・工芸・歴史軍事用語 ----
-    ["\u785D\u5B50", "\u30AC\u30E9\u30B9", 0, "COMMON_NOUN", 8],
     ["\u785D\u5B50\u8CEA", "\u30AC\u30E9\u30B9\u30B7\u30C4", 3, "COMMON_NOUN", 8],
     ["\u785D\u5B50\u5DE5\u82B8", "\u30AC\u30E9\u30B9\u30B3\u30A6\u30B2\u30A4", 4, "COMMON_NOUN", 8],
     ["\u785D\u5B50\u7D30\u5DE5", "\u30AC\u30E9\u30B9\u30B6\u30A4\u30AF", 4, "COMMON_NOUN", 8],
@@ -458,13 +551,11 @@
     ["\u5E72\u6208", "\u30AB\u30F3\u30AB", 1, "COMMON_NOUN", 8],
     ["\u72ED\u9698", "\u30AD\u30E7\u30A6\u30A2\u30A4", 0, "COMMON_NOUN", 8],
     ["\u5879\u58D5", "\u30B6\u30F3\u30B4\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u7C12\u596A", "\u30B5\u30F3\u30C0\u30C4", 0, "COMMON_NOUN", 8],
     ["\u50ED\u79F0", "\u30BB\u30F3\u30B7\u30E7\u30A6", 0, "COMMON_NOUN", 8],
     ["\u63A8\u6234", "\u30B9\u30A4\u30BF\u30A4", 0, "COMMON_NOUN", 8],
     ["\u5408\u90A6", "\u30AC\u30C3\u30DD\u30A6", 0, "COMMON_NOUN", 8],
     ["\u8B72\u4F4D", "\u30B8\u30E7\u30A6\u30A4", 1, "COMMON_NOUN", 8],
     ["\u615F\u54ED", "\u30C9\u30A6\u30B3\u30AF", 0, "COMMON_NOUN", 8],
-    ["\u7070\u71FC", "\u30AB\u30A4\u30B8\u30F3", 0, "COMMON_NOUN", 8],
     ["\u5782\u6D8E", "\u30B9\u30A4\u30BC\u30F3", 0, "COMMON_NOUN", 8],
     ["\u6063\u610F\u7684", "\u30B7\u30A4\u30C6\u30AD", 0, "ADJECTIVE", 8],
     ["\u9811\u8FF7", "\u30AC\u30F3\u30E1\u30A4", 0, "COMMON_NOUN", 8],
@@ -478,20 +569,14 @@
     ["\u6BBF\u8ECD", "\u30C7\u30F3\u30B0\u30F3", 0, "COMMON_NOUN", 8],
     ["\u8ECD\u95A5", "\u30B0\u30F3\u30D0\u30C4", 0, "COMMON_NOUN", 8],
     ["\u5272\u62E0", "\u30AB\u30C3\u30AD\u30E7", 1, "COMMON_NOUN", 8],
-    ["\u7FA4\u96C4\u5272\u62E0", "\u30B0\u30F3\u30E6\u30A6\u30AB\u30C3\u30AD\u30E7", 5, "COMMON_NOUN", 8],
-    ["\u74E6\u89E3", "\u30AC\u30AB\u30A4", 0, "COMMON_NOUN", 8],
     ["\u6212\u53B3\u4EE4", "\u30AB\u30A4\u30B2\u30F3\u30EC\u30A4", 3, "COMMON_NOUN", 8],
     ["\u5143\u5E25", "\u30B2\u30F3\u30B9\u30A4", 1, "COMMON_NOUN", 8],
     ["\u89B3\u5175\u5F0F", "\u30AB\u30F3\u30DA\u30A4\u30B7\u30AD", 3, "COMMON_NOUN", 8],
-    ["\u6442\u653F", "\u30BB\u30C3\u30B7\u30E7\u30A6", 1, "COMMON_NOUN", 8],
     ["\u5B97\u4E3B\u6A29", "\u30BD\u30A6\u30B7\u30E5\u30B1\u30F3", 3, "COMMON_NOUN", 8],
     ["\u5A01\u4EE4", "\u30A4\u30EC\u30A4", 0, "COMMON_NOUN", 8],
     ["\u9762\u5B50", "\u30E1\u30F3\u30C4", 0, "COMMON_NOUN", 8],
     ["\u62E0\u51FA", "\u30AD\u30E7\u30B7\u30E5\u30C4", 0, "COMMON_NOUN", 8],
     ["\u6C83\u91CE", "\u30E8\u30AF\u30E4", 1, "COMMON_NOUN", 8],
-    ["\u8C4A\u7A63", "\u30DB\u30A6\u30B8\u30E7\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u6CF0\u5E73", "\u30BF\u30A4\u30D8\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u704C\u6F11", "\u30AB\u30F3\u30AC\u30A4", 0, "COMMON_NOUN", 8],
     ["\u65BD\u7642\u9662", "\u30BB\u30EA\u30E7\u30A6\u30A4\u30F3", 2, "COMMON_NOUN", 8],
     ["\u6258\u9262\u50E7", "\u30BF\u30AF\u30CF\u30C4\u30BD\u30A6", 4, "COMMON_NOUN", 8],
     ["\u53E4\u7960", "\u30B3\u30B7", 1, "COMMON_NOUN", 8],
@@ -503,10 +588,8 @@
     ["\u97FB\u5F8B", "\u30A4\u30F3\u30EA\u30C4", 0, "COMMON_NOUN", 8],
     ["\u8B1D\u8089\u796D", "\u30B7\u30E3\u30CB\u30AF\u30B5\u30A4", 3, "COMMON_NOUN", 8],
     ["\u5927\u9418", "\u30AA\u30AA\u30AC\u30CD", 3, "COMMON_NOUN", 8],
-    ["\u92F3\u9020", "\u30C1\u30E5\u30A6\u30BE\u30A6", 0, "COMMON_NOUN", 8],
     ["\u91D1\u7B94", "\u30AD\u30F3\u30D1\u30AF", 0, "COMMON_NOUN", 8],
     ["\u6F06\u82B8", "\u30B7\u30C4\u30B2\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u7634\u6C17", "\u30B7\u30E7\u30A6\u30AD", 1, "COMMON_NOUN", 8],
     ["\u970A\u8108", "\u30EC\u30A4\u30DF\u30E3\u30AF", 0, "COMMON_NOUN", 8],
     ["\u970A\u5CF0", "\u30EC\u30A4\u30DB\u30A6", 0, "COMMON_NOUN", 8],
     ["\u8056\u907A\u7269", "\u30BB\u30A4\u30A4\u30D6\u30C4", 2, "COMMON_NOUN", 8],
@@ -524,142 +607,12 @@
     ["\u753A\u89E6\u308C\u5F79", "\u30DE\u30C1\u30D6\u30EC\u30E4\u30AF", 4, "COMMON_NOUN", 8],
     ["\u8B33\u3046", "\u30A6\u30BF\u30A6", 0, "VERB", 8],
     ["\u8B33\u308F\u308C", "\u30A6\u30BF\u30EF\u30EC", 0, "VERB", 8],
-    ["\u8B33\u6B4C", "\u30AA\u30A6\u30AB", 1, "COMMON_NOUN", 8],
     ["\u8882\u3092\u5206\u304B\u3061", "\u30BF\u30E2\u30C8\u30F2\u30EF\u30AB\u30C1", 5, "COMMON_NOUN", 8],
     ["\u5728\u51E6", "\u30A2\u30EA\u30AB", 0, "COMMON_NOUN", 8],
     ["\u7D19\u6F09\u304D", "\u30AB\u30DF\u30B9\u30AD", 0, "COMMON_NOUN", 8],
     ["\u6D77\u8C61", "\u30AB\u30A4\u30B7\u30E7\u30A6", 0, "COMMON_NOUN", 8],
     ["\u5E72\u6F5F", "\u30D2\u30AC\u30BF", 0, "COMMON_NOUN", 8],
     ["\u5165\u6C5F", "\u30A4\u30EA\u30A8", 0, "COMMON_NOUN", 8],
-    ["\u5CF6\u5DBC", "\u30C8\u30A6\u30B7\u30E7", 1, "COMMON_NOUN", 8],
-    ["\u6A4B\u982D\u5821", "\u30AD\u30E7\u30A6\u30C8\u30A6\u30DB", 3, "COMMON_NOUN", 8],
-    // ---- 「端（たん）」を含む語・慣用句（「端から端」「道端」「紙の端」等には影響しないよう語句単位で登録） ----
-    ["\u7AEF\u3092\u767A\u3057", "\u30BF\u30F3\u30F2\u30CF\u30C3\u30B7", 4, "COMMON_NOUN", 9],
-    ["\u7AEF\u3092\u767A\u3059\u308B", "\u30BF\u30F3\u30F2\u30CF\u30C3\u30B9\u30EB", 5, "COMMON_NOUN", 9],
-    ["\u7AEF\u3092\u958B\u304F", "\u30BF\u30F3\u30F2\u30D2\u30E9\u30AF", 4, "COMMON_NOUN", 9],
-    ["\u7AEF\u3092\u958B\u3044\u305F", "\u30BF\u30F3\u30F2\u30D2\u30E9\u30A4\u30BF", 4, "COMMON_NOUN", 9],
-    ["\u7AEF\u304C\u958B\u304B\u308C\u305F", "\u30BF\u30F3\u30AC\u30D2\u30E9\u30AB\u30EC\u30BF", 5, "COMMON_NOUN", 9],
-    ["\u767A\u7AEF", "\u30DB\u30C3\u30BF\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u767A\u7AEF\u4E4B\u8A18", "\u30DB\u30C3\u30BF\u30F3\u30CE\u30AD", 4, "PROPER_NOUN", 8],
-    ["\u5148\u7AEF", "\u30BB\u30F3\u30BF\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u6700\u5148\u7AEF", "\u30B5\u30A4\u30BB\u30F3\u30BF\u30F3", 3, "COMMON_NOUN", 8],
-    ["\u7570\u7AEF", "\u30A4\u30BF\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u7570\u7AEF\u5150", "\u30A4\u30BF\u30F3\u30B8", 2, "COMMON_NOUN", 8],
-    ["\u7570\u7AEF\u8996", "\u30A4\u30BF\u30F3\u30B7", 2, "COMMON_NOUN", 8],
-    ["\u7570\u7AEF\u5BE9\u554F", "\u30A4\u30BF\u30F3\u30B7\u30F3\u30E2\u30F3", 4, "COMMON_NOUN", 8],
-    ["\u9014\u7AEF", "\u30C8\u30BF\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u7AEF\u672B", "\u30BF\u30F3\u30DE\u30C4", 0, "COMMON_NOUN", 8],
-    ["\u6975\u7AEF", "\u30AD\u30E7\u30AF\u30BF\u30F3", 2, "COMMON_NOUN", 8],
-    // ---- 600パターンイベント拡充で追加された難読語・生物・工芸・歴史軍事用語 ----
-    ["\u785D\u5B50", "\u30AC\u30E9\u30B9", 0, "COMMON_NOUN", 8],
-    ["\u785D\u5B50\u8CEA", "\u30AC\u30E9\u30B9\u30B7\u30C4", 3, "COMMON_NOUN", 8],
-    ["\u785D\u5B50\u5DE5\u82B8", "\u30AC\u30E9\u30B9\u30B3\u30A6\u30B2\u30A4", 4, "COMMON_NOUN", 8],
-    ["\u785D\u5B50\u7D30\u5DE5", "\u30AC\u30E9\u30B9\u30B6\u30A4\u30AF", 4, "COMMON_NOUN", 8],
-    ["\u5F69\u5149\u785D\u5B50", "\u30B5\u30A4\u30B3\u30A6\u30AC\u30E9\u30B9", 5, "COMMON_NOUN", 8],
-    ["\u8725\u8734", "\u30C8\u30AB\u30B2", 0, "COMMON_NOUN", 8],
-    ["\u8679\u5F69\u8725\u8734", "\u30B3\u30A6\u30B5\u30A4\u30C8\u30AB\u30B2", 5, "COMMON_NOUN", 8],
-    ["\u8759\u8760", "\u30B3\u30A6\u30E2\u30EA", 1, "COMMON_NOUN", 8],
-    ["\u6D1E\u7A9F\u8759\u8760", "\u30C9\u30A6\u30AF\u30C4\u30B3\u30A6\u30E2\u30EA", 5, "COMMON_NOUN", 8],
-    ["\u9280\u7FC5\u8702", "\u30AE\u30F3\u30B7\u30D0\u30C1", 3, "COMMON_NOUN", 8],
-    ["\u9732\u7532\u4E80", "\u30ED\u30B3\u30A6\u30AC\u30E1", 3, "COMMON_NOUN", 8],
-    ["\u9280\u8E44\u9E7F", "\u30AE\u30F3\u30C6\u30A4\u30B8\u30AB", 4, "COMMON_NOUN", 8],
-    ["\u84BC\u7FFC", "\u30BD\u30A6\u30E8\u30AF", 0, "COMMON_NOUN", 8],
-    ["\u767D\u7FFC\u86FE", "\u30CF\u30AF\u30E8\u30AF\u30AC", 3, "COMMON_NOUN", 8],
-    ["\u7070\u82BD\u8349", "\u30AB\u30A4\u30AC\u30BD\u30A6", 3, "COMMON_NOUN", 8],
-    ["\u661F\u5C51\u862D", "\u30DB\u30B7\u30AF\u30BA\u30E9\u30F3", 4, "COMMON_NOUN", 8],
-    ["\u7434\u8349", "\u30B3\u30C8\u30B0\u30B5", 2, "COMMON_NOUN", 8],
-    ["\u7FE1\u7FE0\u82D4", "\u30D2\u30B9\u30A4\u30B4\u30B1", 3, "COMMON_NOUN", 8],
-    ["\u5730\u4E2D\u7A7F\u5B54\u7363", "\u30C1\u30C1\u30E5\u30A6\u30BB\u30F3\u30B3\u30A6\u30B8\u30E5\u30A6", 7, "COMMON_NOUN", 8],
-    ["\u7A7F\u5B54", "\u30BB\u30F3\u30B3\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u6FFE\u904E\u69FD", "\u30ED\u30AB\u30BD\u30A6", 2, "COMMON_NOUN", 8],
-    ["\u91C9\u85AC", "\u30E6\u30A6\u30E4\u30AF", 0, "COMMON_NOUN", 8],
-    ["\u540D\u7AAF", "\u30E1\u30A4\u30E8\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u7AAF\u5143", "\u30AB\u30DE\u30E2\u30C8", 0, "COMMON_NOUN", 8],
-    ["\u9326\u7E54", "\u30CB\u30B7\u30AD\u30AA\u30EA", 3, "COMMON_NOUN", 8],
-    ["\u99F1\u99DD", "\u30E9\u30AF\u30C0", 0, "COMMON_NOUN", 8],
-    ["\u6A47", "\u30BD\u30EA", 1, "COMMON_NOUN", 8],
-    ["\u7B4F", "\u30A4\u30AB\u30C0", 0, "COMMON_NOUN", 8],
-    ["\u936C", "\u30AF\u30EF", 2, "COMMON_NOUN", 8],
-    ["\u9AED", "\u30D2\u30B2", 0, "COMMON_NOUN", 8],
-    ["\u6797\u6A8E", "\u30EA\u30F3\u30B4", 0, "COMMON_NOUN", 8],
-    ["\u5C71\u7F8A", "\u30E4\u30AE", 1, "COMMON_NOUN", 8],
-    ["\u5E72\u6208", "\u30AB\u30F3\u30AB", 1, "COMMON_NOUN", 8],
-    ["\u72ED\u9698", "\u30AD\u30E7\u30A6\u30A2\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u5879\u58D5", "\u30B6\u30F3\u30B4\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u7C12\u596A", "\u30B5\u30F3\u30C0\u30C4", 0, "COMMON_NOUN", 8],
-    ["\u50ED\u79F0", "\u30BB\u30F3\u30B7\u30E7\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u63A8\u6234", "\u30B9\u30A4\u30BF\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u5408\u90A6", "\u30AC\u30C3\u30DD\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u8B72\u4F4D", "\u30B8\u30E7\u30A6\u30A4", 1, "COMMON_NOUN", 8],
-    ["\u615F\u54ED", "\u30C9\u30A6\u30B3\u30AF", 0, "COMMON_NOUN", 8],
-    ["\u7070\u71FC", "\u30AB\u30A4\u30B8\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u5782\u6D8E", "\u30B9\u30A4\u30BC\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u6063\u610F\u7684", "\u30B7\u30A4\u30C6\u30AD", 0, "ADJECTIVE", 8],
-    ["\u9811\u8FF7", "\u30AC\u30F3\u30E1\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u5C1A\u6B66", "\u30B7\u30E7\u30A6\u30D6", 1, "COMMON_NOUN", 8],
-    ["\u6B66\u65AD", "\u30D6\u30C0\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u67D4\u5F31", "\u30B8\u30E5\u30A6\u30B8\u30E3\u30AF", 0, "COMMON_NOUN", 8],
-    ["\u5100\u4ED7\u968A", "\u30AE\u30B8\u30E7\u30A6\u30BF\u30A4", 2, "COMMON_NOUN", 8],
-    ["\u54E8\u6212", "\u30B7\u30E7\u30A6\u30AB\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u5175\u7AD9", "\u30D8\u30A4\u30BF\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u5C6F\u7530", "\u30C8\u30F3\u30C7\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u6BBF\u8ECD", "\u30C7\u30F3\u30B0\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u8ECD\u95A5", "\u30B0\u30F3\u30D0\u30C4", 0, "COMMON_NOUN", 8],
-    ["\u5272\u62E0", "\u30AB\u30C3\u30AD\u30E7", 1, "COMMON_NOUN", 8],
-    ["\u7FA4\u96C4\u5272\u62E0", "\u30B0\u30F3\u30E6\u30A6\u30AB\u30C3\u30AD\u30E7", 5, "COMMON_NOUN", 8],
-    ["\u74E6\u89E3", "\u30AC\u30AB\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u6212\u53B3\u4EE4", "\u30AB\u30A4\u30B2\u30F3\u30EC\u30A4", 3, "COMMON_NOUN", 8],
-    ["\u5143\u5E25", "\u30B2\u30F3\u30B9\u30A4", 1, "COMMON_NOUN", 8],
-    ["\u89B3\u5175\u5F0F", "\u30AB\u30F3\u30DA\u30A4\u30B7\u30AD", 3, "COMMON_NOUN", 8],
-    ["\u6442\u653F", "\u30BB\u30C3\u30B7\u30E7\u30A6", 1, "COMMON_NOUN", 8],
-    ["\u5B97\u4E3B\u6A29", "\u30BD\u30A6\u30B7\u30E5\u30B1\u30F3", 3, "COMMON_NOUN", 8],
-    ["\u5A01\u4EE4", "\u30A4\u30EC\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u9762\u5B50", "\u30E1\u30F3\u30C4", 0, "COMMON_NOUN", 8],
-    ["\u62E0\u51FA", "\u30AD\u30E7\u30B7\u30E5\u30C4", 0, "COMMON_NOUN", 8],
-    ["\u6C83\u91CE", "\u30E8\u30AF\u30E4", 1, "COMMON_NOUN", 8],
-    ["\u8C4A\u7A63", "\u30DB\u30A6\u30B8\u30E7\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u6CF0\u5E73", "\u30BF\u30A4\u30D8\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u704C\u6F11", "\u30AB\u30F3\u30AC\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u65BD\u7642\u9662", "\u30BB\u30EA\u30E7\u30A6\u30A4\u30F3", 2, "COMMON_NOUN", 8],
-    ["\u6258\u9262\u50E7", "\u30BF\u30AF\u30CF\u30C4\u30BD\u30A6", 4, "COMMON_NOUN", 8],
-    ["\u53E4\u7960", "\u30B3\u30B7", 1, "COMMON_NOUN", 8],
-    ["\u5186\u84CB", "\u30A8\u30F3\u30AC\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u9418\u697C", "\u30B7\u30E7\u30A6\u30ED\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u5C16\u5854", "\u30BB\u30F3\u30C8\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u795D\u8A5E", "\u30CE\u30EA\u30C8", 0, "COMMON_NOUN", 8],
-    ["\u6717\u8AA6", "\u30ED\u30A6\u30B7\u30E7\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u97FB\u5F8B", "\u30A4\u30F3\u30EA\u30C4", 0, "COMMON_NOUN", 8],
-    ["\u8B1D\u8089\u796D", "\u30B7\u30E3\u30CB\u30AF\u30B5\u30A4", 3, "COMMON_NOUN", 8],
-    ["\u5927\u9418", "\u30AA\u30AA\u30AC\u30CD", 3, "COMMON_NOUN", 8],
-    ["\u92F3\u9020", "\u30C1\u30E5\u30A6\u30BE\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u91D1\u7B94", "\u30AD\u30F3\u30D1\u30AF", 0, "COMMON_NOUN", 8],
-    ["\u6F06\u82B8", "\u30B7\u30C4\u30B2\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u7634\u6C17", "\u30B7\u30E7\u30A6\u30AD", 1, "COMMON_NOUN", 8],
-    ["\u970A\u8108", "\u30EC\u30A4\u30DF\u30E3\u30AF", 0, "COMMON_NOUN", 8],
-    ["\u970A\u5CF0", "\u30EC\u30A4\u30DB\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u8056\u907A\u7269", "\u30BB\u30A4\u30A4\u30D6\u30C4", 2, "COMMON_NOUN", 8],
-    ["\u6D41\u5211\u5730", "\u30EB\u30B1\u30A4\u30C1", 2, "COMMON_NOUN", 8],
-    ["\u5927\u653F\u5949\u9084", "\u30BF\u30A4\u30BB\u30A4\u30DB\u30A6\u30AB\u30F3", 5, "COMMON_NOUN", 8],
-    ["\u51A4\u7F6A", "\u30A8\u30F3\u30B6\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u65E9\u4E16", "\u30BD\u30A6\u30BB\u30A4", 0, "COMMON_NOUN", 8],
-    ["\u706B\u84CB", "\u30D2\u30D6\u30BF", 0, "COMMON_NOUN", 8],
-    ["\u6226\u7AEF", "\u30BB\u30F3\u30BF\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u6025\u907D", "\u30AD\u30E5\u30A6\u30AD\u30E7", 1, "COMMON_NOUN", 8],
-    ["\u5E73\u548C\u88CF", "\u30D8\u30A4\u30EF\u30EA", 3, "COMMON_NOUN", 8],
-    ["\u5927\u4EF0", "\u30AA\u30AA\u30AE\u30E7\u30A6", 3, "COMMON_NOUN", 8],
-    ["\u53E3\u4E0A", "\u30B3\u30A6\u30B8\u30E7\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u7834\u9854", "\u30CF\u30AC\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u753A\u89E6\u308C\u5F79", "\u30DE\u30C1\u30D6\u30EC\u30E4\u30AF", 4, "COMMON_NOUN", 8],
-    ["\u8B33\u3046", "\u30A6\u30BF\u30A6", 0, "VERB", 8],
-    ["\u8B33\u308F\u308C", "\u30A6\u30BF\u30EF\u30EC", 0, "VERB", 8],
-    ["\u8B33\u6B4C", "\u30AA\u30A6\u30AB", 1, "COMMON_NOUN", 8],
-    ["\u8882\u3092\u5206\u304B\u3061", "\u30BF\u30E2\u30C8\u30F2\u30EF\u30AB\u30C1", 5, "COMMON_NOUN", 8],
-    ["\u5728\u51E6", "\u30A2\u30EA\u30AB", 0, "COMMON_NOUN", 8],
-    ["\u7D19\u6F09\u304D", "\u30AB\u30DF\u30B9\u30AD", 0, "COMMON_NOUN", 8],
-    ["\u6D77\u8C61", "\u30AB\u30A4\u30B7\u30E7\u30A6", 0, "COMMON_NOUN", 8],
-    ["\u5E72\u6F5F", "\u30D2\u30AC\u30BF", 0, "COMMON_NOUN", 8],
-    ["\u5165\u6C5F", "\u30A4\u30EA\u30A8", 0, "COMMON_NOUN", 8],
-    ["\u5CF6\u5DBC", "\u30C8\u30A6\u30B7\u30E7", 1, "COMMON_NOUN", 8],
     ["\u6A4B\u982D\u5821", "\u30AD\u30E7\u30A6\u30C8\u30A6\u30DB", 3, "COMMON_NOUN", 8],
     // ---- 「端（たん）」を含む語・慣用句（「端から端」「道端」「紙の端」等には影響しないよう語句単位で登録） ----
     ["\u7AEF\u3092\u767A\u3057", "\u30BF\u30F3\u30F2\u30CF\u30C3\u30B7", 4, "COMMON_NOUN", 9],
@@ -771,7 +724,6 @@
     ["\u6B74\u7A0B", "\u30EC\u30AD\u30C6\u30A4", 0, "COMMON_NOUN", 8],
     // --- 追加難読語（聖具・鉱物・生物・工芸・数詞） ---
     ["\u8056\u8863", "\u30BB\u30A4\u30A4", 1, "COMMON_NOUN", 8],
-    ["\u7D05\u7389", "\u30B3\u30A6\u30AE\u30E7\u30AF", 0, "COMMON_NOUN", 8],
     ["\u4E03\u8272", "\u30CA\u30CA\u30A4\u30ED", 2, "COMMON_NOUN", 8],
     ["\u9AA8\u91DD", "\u30B3\u30C3\u30B7\u30F3", 0, "COMMON_NOUN", 8],
     ["\u9AD8\u5C71", "\u30B3\u30A6\u30B6\u30F3", 1, "COMMON_NOUN", 8],
@@ -803,7 +755,60 @@
     ["\u9577\u8A69", "\u30CA\u30AC\u30A6\u30BF", 0, "COMMON_NOUN", 9],
     // --- 「刻（とき）」の読み分け（刻印・時刻等への誤爆を避けるため語句単位で登録） ---
     ["\u6E80\u6708\u306E\u523B", "\u30DE\u30F3\u30B2\u30C4\u30CE\u30C8\u30AD", 6, "COMMON_NOUN", 9],
-    ["\u904E\u304E\u53BB\u3063\u305F\u523B", "\u30B9\u30AE\u30B5\u30C3\u30BF\u30C8\u30AD", 3, "COMMON_NOUN", 9]
+    ["\u904E\u304E\u53BB\u3063\u305F\u523B", "\u30B9\u30AE\u30B5\u30C3\u30BF\u30C8\u30AD", 3, "COMMON_NOUN", 9],
+    // --- 個別追加（磐座） ---
+    ["\u78D0\u5EA7", "\u30A4\u30EF\u30AF\u30E9", 0, "COMMON_NOUN", 9],
+    // --- 傾向分析＋AivisSpeech実機検証に基づく一括追加（計44語） ---
+    // 神・聖・古の誤読
+    ["\u795E\u8056", "\u30B7\u30F3\u30BB\u30A4", 0, "COMMON_NOUN", 9],
+    ["\u8056\u6CC9", "\u30BB\u30A4\u30BB\u30F3", 0, "COMMON_NOUN", 9],
+    ["\u8056\u533B", "\u30BB\u30A4\u30A4", 1, "COMMON_NOUN", 9],
+    ["\u8056\u8ECD\u964D\u81E8", "\u30BB\u30A4\u30B0\u30F3\u30B3\u30A6\u30EA\u30F3", 5, "COMMON_NOUN", 9],
+    ["\u8056\u9E7F", "\u30BB\u30A4\u30ED\u30AF", 0, "COMMON_NOUN", 9],
+    ["\u53E4\u795E", "\u30B3\u30B7\u30F3", 1, "COMMON_NOUN", 9],
+    ["\u53E4\u6C11", "\u30B3\u30DF\u30F3", 1, "COMMON_NOUN", 9],
+    ["\u53E4\u5DFB", "\u30B3\u30AB\u30F3", 1, "COMMON_NOUN", 9],
+    ["\u53E4\u796D\u5FA9\u8208", "\u30B3\u30B5\u30A4\u30D5\u30C3\u30B3\u30A6", 4, "COMMON_NOUN", 9],
+    // 深海・太古・神話の誤読
+    ["\u592A\u967D\u795E\u8A71", "\u30BF\u30A4\u30E8\u30A6\u30B7\u30F3\u30EF", 5, "COMMON_NOUN", 9],
+    ["\u592A\u53E4\u7ADC", "\u30BF\u30A4\u30B3\u30EA\u30E5\u30A6", 3, "COMMON_NOUN", 9],
+    ["\u6DF1\u6D77\u6587\u660E", "\u30B7\u30F3\u30AB\u30A4\u30D6\u30F3\u30E1\u30A4", 5, "COMMON_NOUN", 9],
+    ["\u6DF1\u6D77\u771F\u73E0", "\u30B7\u30F3\u30AB\u30A4\u30B7\u30F3\u30B8\u30E5", 5, "COMMON_NOUN", 9],
+    ["\u6DF1\u6D77\u970A\u5EDF", "\u30B7\u30F3\u30AB\u30A4\u30EC\u30A4\u30D3\u30E7\u30A6", 5, "COMMON_NOUN", 9],
+    ["\u6DF1\u6D77\u8C9D", "\u30B7\u30F3\u30AB\u30A4\u30AC\u30A4", 4, "COMMON_NOUN", 9],
+    ["\u6DF1\u6D77\u6F6E\u6D41", "\u30B7\u30F3\u30AB\u30A4\u30C1\u30E7\u30A6\u30EA\u30E5\u30A6", 5, "COMMON_NOUN", 9],
+    // 幻想・架空複合語の誤読
+    ["\u53E4\u4EE3\u54F2\u4EBA", "\u30B3\u30C0\u30A4\u30C6\u30C4\u30B8\u30F3", 4, "COMMON_NOUN", 9],
+    ["\u84BC\u706B", "\u30BD\u30A6\u30AB", 1, "COMMON_NOUN", 9],
+    ["\u84BC\u7A79\u9CF3", "\u30BD\u30A6\u30AD\u30E5\u30A6\u30DB\u30A6", 4, "COMMON_NOUN", 9],
+    ["\u5929\u7A79\u9695\u9244", "\u30C6\u30F3\u30AD\u30E5\u30A6\u30A4\u30F3\u30C6\u30C4", 5, "COMMON_NOUN", 9],
+    ["\u5171\u9CF4\u9418\u697D", "\u30AD\u30E7\u30A6\u30E1\u30A4\u30B7\u30E7\u30A6\u30AC\u30AF", 5, "COMMON_NOUN", 9],
+    ["\u767D\u9285\u9418", "\u30CF\u30AF\u30C9\u30A6\u30B7\u30E7\u30A6", 4, "COMMON_NOUN", 9],
+    ["\u97FF\u9418", "\u30AD\u30E7\u30A6\u30B7\u30E7\u30A6", 0, "COMMON_NOUN", 9],
+    ["\u767D\u9280\u7FFC\u53F7", "\u30CF\u30AF\u30AE\u30F3\u30E8\u30AF\u30B4\u30A6", 5, "PROPER_NOUN", 9],
+    ["\u9ED2\u66DC\u77F3\u5203", "\u30B3\u30AF\u30E8\u30A6\u30BB\u30AD\u30B8\u30F3", 5, "COMMON_NOUN", 9],
+    ["\u9ED2\u6CB9\u5674\u51FA", "\u30B3\u30AF\u30E6\u30D5\u30F3\u30B7\u30E5\u30C4", 4, "COMMON_NOUN", 9],
+    // 歴史・数詞・動詞・文語の誤読
+    ["\u7A7F\u3063\u305F", "\u30A6\u30AC\u30C3\u30BF", 2, "VERB", 9],
+    ["\u6574\u30A4\u30DE\u30B7\u30BF", "\u30C8\u30C8\u30CE\u30A4\u30DE\u30B7\u30BF", 5, "COMMON_NOUN", 9],
+    ["\u4E09\u5703\u5236", "\u30B5\u30F3\u30DD\u30BB\u30A4", 3, "COMMON_NOUN", 9],
+    ["\u4E8C\u56FD", "\u30CB\u30B3\u30AF", 1, "COMMON_NOUN", 9],
+    ["\u4E00\u89D2", "\u30A4\u30C3\u30AB\u30AF", 0, "COMMON_NOUN", 9],
+    // 「〜の理（ことわり）」の読み分け
+    ["\u5927\u5730\u306E\u7406", "\u30C0\u30A4\u30C1\u30CE\u30B3\u30C8\u30EF\u30EA", 5, "COMMON_NOUN", 9],
+    ["\u661F\u8FB0\u306E\u7406", "\u30BB\u30A4\u30B7\u30F3\u30CE\u30B3\u30C8\u30EF\u30EA", 6, "COMMON_NOUN", 9],
+    ["\u661F\u3005\u306E\u7406", "\u30DB\u30B7\u30DC\u30B7\u30CE\u30B3\u30C8\u30EF\u30EA", 6, "COMMON_NOUN", 9],
+    ["\u81EA\u7136\u306E\u7406", "\u30B7\u30BC\u30F3\u30CE\u30B3\u30C8\u30EF\u30EA", 5, "COMMON_NOUN", 9],
+    ["\u661F\u306E\u7406", "\u30DB\u30B7\u30CE\u30B3\u30C8\u30EF\u30EA", 4, "COMMON_NOUN", 9],
+    ["\u4EBA\u306E\u7406", "\u30D2\u30C8\u30CE\u30B3\u30C8\u30EF\u30EA", 4, "COMMON_NOUN", 9],
+    // 詩的・和語読み（レビュー採用7語）
+    ["\u91D1\u7FBD", "\u30AD\u30F3\u30A6", 1, "COMMON_NOUN", 9],
+    ["\u767D\u5E79", "\u30B7\u30ED\u30DF\u30AD", 0, "COMMON_NOUN", 9],
+    ["\u9053\u6A19\u7960", "\u30C9\u30A6\u30D2\u30E7\u30A6\u30B7", 3, "COMMON_NOUN", 9],
+    ["\u6C34\u6676\u9418", "\u30B9\u30A4\u30B7\u30E7\u30A6\u30B7\u30E7\u30A6", 4, "COMMON_NOUN", 9],
+    ["\u767D\u9280\u7B1B", "\u30CF\u30AF\u30AE\u30F3\u30D6\u30A8", 4, "COMMON_NOUN", 9],
+    ["\u5B88\u8B77\u5927\u76FE", "\u30B7\u30E5\u30B4\u30AA\u30AA\u30C0\u30C6", 4, "COMMON_NOUN", 9],
+    ["\u711A\u304D\u706B\u306E\u8B21", "\u30BF\u30AD\u30D3\u30CE\u30A6\u30BF", 5, "COMMON_NOUN", 9]
   ];
   var seenSurfaces = /* @__PURE__ */ new Set();
   var AIVIS_USER_DICT_ENTRIES = RAW_AIVIS_USER_DICT.filter(
@@ -3521,6 +3526,99 @@
       postPhonemeLength: clampFinite(base.postPhonemeLength + adj.postPhonemeLength, 0.04, 0, 0.5, 2)
     };
   }
+  function measureWavEdgeSilenceSec(audioData, thresholdNormalized = 0.01) {
+    if (!audioData || audioData.byteLength < 44) return null;
+    const view = new DataView(audioData);
+    if (view.getUint32(0, false) !== 1380533830 || // "RIFF"
+    view.getUint32(8, false) !== 1463899717) {
+      return null;
+    }
+    let audioFormat = 0;
+    let numChannels = 0;
+    let sampleRate = 0;
+    let bitsPerSample = 0;
+    let dataOffset = -1;
+    let dataSize = 0;
+    let offset = 12;
+    const byteLen = audioData.byteLength;
+    while (offset + 8 <= byteLen) {
+      const chunkId = view.getUint32(offset, false);
+      const chunkSize = view.getUint32(offset + 4, true);
+      const bodyStart = offset + 8;
+      const bodyEnd = Math.min(byteLen, bodyStart + chunkSize);
+      if (chunkId === 1718449184 && bodyEnd - bodyStart >= 16) {
+        audioFormat = view.getUint16(bodyStart, true);
+        numChannels = view.getUint16(bodyStart + 2, true);
+        sampleRate = view.getUint32(bodyStart + 4, true);
+        bitsPerSample = view.getUint16(bodyStart + 14, true);
+      } else if (chunkId === 1684108385) {
+        dataOffset = bodyStart;
+        dataSize = Math.max(0, bodyEnd - bodyStart);
+        if (sampleRate > 0) break;
+      }
+      const paddedSize = chunkSize + (chunkSize & 1);
+      const nextOffset = bodyStart + paddedSize;
+      if (nextOffset <= offset) break;
+      offset = nextOffset;
+    }
+    if (audioFormat !== 1 || bitsPerSample !== 16 || numChannels < 1 || sampleRate <= 0 || dataOffset < 0) {
+      return null;
+    }
+    const bytesPerFrame = numChannels * 2;
+    const frameCount = Math.floor(dataSize / bytesPerFrame);
+    if (frameCount <= 0) {
+      return { leadingSilenceSec: 0, trailingSilenceSec: 0, durationSec: 0 };
+    }
+    const thresholdInt16 = Math.max(1, Math.round(32768 * Math.max(5e-4, Math.min(0.25, thresholdNormalized))));
+    const durationSec = frameCount / sampleRate;
+    let firstActiveFrame = frameCount;
+    for (let f = 0; f < frameCount; f++) {
+      const base = dataOffset + f * bytesPerFrame;
+      let active = false;
+      for (let ch = 0; ch < numChannels; ch++) {
+        if (Math.abs(view.getInt16(base + ch * 2, true)) >= thresholdInt16) {
+          active = true;
+          break;
+        }
+      }
+      if (active) {
+        firstActiveFrame = f;
+        break;
+      }
+    }
+    if (firstActiveFrame === frameCount) {
+      return { leadingSilenceSec: durationSec, trailingSilenceSec: durationSec, durationSec };
+    }
+    let lastActiveFrame = firstActiveFrame;
+    for (let f = frameCount - 1; f >= firstActiveFrame; f--) {
+      const base = dataOffset + f * bytesPerFrame;
+      let active = false;
+      for (let ch = 0; ch < numChannels; ch++) {
+        if (Math.abs(view.getInt16(base + ch * 2, true)) >= thresholdInt16) {
+          active = true;
+          break;
+        }
+      }
+      if (active) {
+        lastActiveFrame = f;
+        break;
+      }
+    }
+    const leadingSilenceSec = firstActiveFrame / sampleRate;
+    const trailingSilenceSec = (frameCount - 1 - lastActiveFrame) / sampleRate;
+    return { leadingSilenceSec, trailingSilenceSec, durationSec };
+  }
+  var AIVIS_SENTENCE_END_RE = /[。！？!?][」』）)】\]]*$/;
+  function computeAivisTargetInterSegmentGapSec(prevSegmentText, effectiveParams, nightMode) {
+    const isSentenceEnd = AIVIS_SENTENCE_END_RE.test(prevSegmentText.trim());
+    const baseSec = isSentenceEnd ? 0.45 : 0.2;
+    const nightFactor = nightMode ? 1.12 : 1;
+    const scale = Number.isFinite(effectiveParams.pauseLengthScale) ? Math.max(0.25, Math.min(3, effectiveParams.pauseLengthScale)) : 1;
+    const rawSec = baseSec * nightFactor * scale;
+    const minSec = isSentenceEnd ? 0.15 : 0.08;
+    const maxSec = isSentenceEnd ? 1.2 : 0.55;
+    return Number(Math.max(minSec, Math.min(maxSec, rawSec)).toFixed(3));
+  }
   function isValidTtsEngine(val) {
     return val === "browser" || val === "google_cloud" || val === "gemini" || val === "aivisspeech";
   }
@@ -4629,62 +4727,67 @@
   function splitAivisSpeechSegments(text, maxChars = 75, minChars = 10) {
     const clean = text.trim();
     if (!clean) return [];
-    if (clean.length <= maxChars) {
-      const sentenceRe2 = /[^。！？!?]+[。！？!?]+[」』）)】\]]*|[^。！？!?]+$/g;
-      const raw = (clean.match(sentenceRe2) ?? [clean]).map((s) => s.trim()).filter(Boolean);
-      if (raw.length <= 1) return [clean];
-      const mergedShort = [];
-      for (const part of raw) {
-        if (mergedShort.length > 0 && part.length < minChars) {
-          mergedShort[mergedShort.length - 1] += part;
-        } else if (mergedShort.length > 0 && mergedShort[mergedShort.length - 1].length < minChars) {
-          mergedShort[mergedShort.length - 1] += part;
-        } else {
-          mergedShort.push(part);
-        }
-      }
-      return mergedShort;
-    }
+    const countSubstantiveChars = (s) => s.replace(/[\s。！？!?、，,…：；―—「」『』（）()【】\[\]]/g, "").length;
     const sentenceRe = /[^。！？!?]+[。！？!?]*[」』）)】\]]*|[。！？!?]+[」』）)】\]]*/g;
     const rawSentences = [];
     let m;
     while ((m = sentenceRe.exec(clean)) !== null) {
       const s = m[0].trim();
       if (!s) continue;
-      if (s.length <= maxChars) {
-        rawSentences.push(s);
+      rawSentences.push(s);
+    }
+    if (rawSentences.length === 0) return [clean];
+    const normalizedSentences = [];
+    for (const s of rawSentences) {
+      const substantiveLen = countSubstantiveChars(s);
+      if (normalizedSentences.length > 0 && substantiveLen < 2) {
+        normalizedSentences[normalizedSentences.length - 1] += s;
+      } else if (normalizedSentences.length > 0 && countSubstantiveChars(normalizedSentences[normalizedSentences.length - 1]) < 2) {
+        normalizedSentences[normalizedSentences.length - 1] += s;
+      } else {
+        normalizedSentences.push(s);
+      }
+    }
+    const finalSegments = [];
+    const clauseRe = /[^、，,…：；―—]+[、，,…：；―—]*[」』）)】\]]*|[、，,…：；―—]+/g;
+    for (const sentence of normalizedSentences) {
+      if (sentence.length <= maxChars) {
+        finalSegments.push(sentence);
         continue;
       }
-      const clauseRe = /[^、，,…：；―—]+[、，,…：；―—]*[」』）)】\]]*|[、，,…：；―—]+/g;
       const clauses = [];
       let cm;
-      while ((cm = clauseRe.exec(s)) !== null) {
+      clauseRe.lastIndex = 0;
+      while ((cm = clauseRe.exec(sentence)) !== null) {
         const c = cm[0].trim();
         if (c) clauses.push(c);
       }
+      const packed = [];
       let buf = "";
       for (const c of clauses) {
         if (buf && buf.length + c.length > maxChars) {
-          rawSentences.push(buf);
+          packed.push(buf);
           buf = c;
         } else {
           buf += c;
         }
       }
-      if (buf) rawSentences.push(buf);
-    }
-    if (rawSentences.length === 0) return [clean];
-    const merged = [];
-    for (const seg of rawSentences) {
-      if (merged.length > 0 && seg.length < minChars && merged[merged.length - 1].length + seg.length <= maxChars + 12) {
-        merged[merged.length - 1] += seg;
-      } else if (merged.length > 0 && merged[merged.length - 1].length < minChars && merged[merged.length - 1].length + seg.length <= maxChars + 12) {
-        merged[merged.length - 1] += seg;
-      } else {
-        merged.push(seg);
+      if (buf) packed.push(buf);
+      const mergedClauses = [];
+      for (const seg of packed) {
+        if (mergedClauses.length > 0 && seg.length < minChars && mergedClauses[mergedClauses.length - 1].length + seg.length <= maxChars + 12) {
+          mergedClauses[mergedClauses.length - 1] += seg;
+        } else if (mergedClauses.length > 0 && mergedClauses[mergedClauses.length - 1].length < minChars && mergedClauses[mergedClauses.length - 1].length + seg.length <= maxChars + 12) {
+          mergedClauses[mergedClauses.length - 1] += seg;
+        } else {
+          mergedClauses.push(seg);
+        }
+      }
+      for (const seg of mergedClauses) {
+        finalSegments.push(seg);
       }
     }
-    return merged.length > 0 ? merged : [clean];
+    return finalSegments.length > 0 ? finalSegments : [clean];
   }
   var AtlasAudio = class {
     ctx = null;
@@ -6268,6 +6371,11 @@
       const userDictSynced = this.aivisUserDictSyncedUrl === baseUrl;
       const styleId = resolvedStyle.styleId;
       const adjustmentsSnapshot = { ...this.aivisAdjustments };
+      const effectiveParams = resolveAivisSpeechEffectiveParams(
+        this.narrationPresetId,
+        this.nightMode,
+        adjustmentsSnapshot
+      );
       const voiceVariant = `${baseUrl}#${styleId}#d${userDictSynced ? 1 : 0}#${serializeAivisSpeechAdjustments(adjustmentsSnapshot)}`;
       const segments = splitAivisSpeechSegments(text);
       if (segments.length === 0) {
@@ -6324,21 +6432,25 @@
           }
         }
       };
-      let currentPromise = fetchSegment(segments[0], ac.signal, false);
+      const nowMs = () => typeof performance !== "undefined" ? performance.now() : Date.now();
+      let currentOutcome = await fetchSegment(segments[0], ac.signal, false);
+      let lastTrailingSilenceSec = effectiveParams.postPhonemeLength;
       for (let i = 0; i < segments.length; i++) {
-        const outcome = await currentPromise;
         if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
           return;
         }
-        if (!outcome.ok) {
+        if (!currentOutcome.ok) {
           const remainingText = segments.slice(i).join("");
-          fallbackToBrowser(outcome.error, remainingText);
+          fallbackToBrowser(currentOutcome.error, remainingText);
           return;
         }
         if (this.lastTtsFallbackReason !== null) {
           this.lastTtsFallbackReason = null;
           this.onTtsStatusChange?.();
         }
+        const currentSilence = measureWavEdgeSilenceSec(currentOutcome.audio.audioData);
+        const currentTrailingSec = currentSilence?.trailingSilenceSec ?? effectiveParams.postPhonemeLength;
+        lastTrailingSilenceSec = currentTrailingSec;
         let nextPromise = null;
         if (i + 1 < segments.length) {
           nextPromise = fetchSegment(segments[i + 1], prefetchAc.signal, true);
@@ -6353,9 +6465,9 @@
         }
         try {
           await this.playAivisSpeechSegmentBuffer(
-            outcome.audio.audioData,
-            outcome.audio.mimeType,
-            outcome.audio.volumeScale,
+            currentOutcome.audio.audioData,
+            currentOutcome.audio.mimeType,
+            currentOutcome.audio.volumeScale,
             segments[i],
             text,
             preset,
@@ -6375,15 +6487,71 @@
           return;
         }
         if (nextPromise) {
-          currentPromise = nextPromise;
+          const segEndedAt = nowMs();
+          const nextOutcome = await nextPromise;
+          if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+            return;
+          }
+          if (nextOutcome.ok) {
+            const elapsedWaitSec = Math.max(0, (nowMs() - segEndedAt) / 1e3);
+            const nextSilence = measureWavEdgeSilenceSec(nextOutcome.audio.audioData);
+            const nextLeadingSec = nextSilence?.leadingSilenceSec ?? effectiveParams.prePhonemeLength;
+            const targetGapSec = computeAivisTargetInterSegmentGapSec(
+              segments[i],
+              effectiveParams,
+              this.nightMode
+            );
+            const remainingWaitSec = targetGapSec - (currentTrailingSec + elapsedWaitSec + nextLeadingSec);
+            if (remainingWaitSec >= 0.015) {
+              await this.waitAivisSegmentPause(Math.round(remainingWaitSec * 1e3), token);
+              if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+                return;
+              }
+            }
+          }
+          currentOutcome = nextOutcome;
         }
       }
       if (token !== this.speechToken) return;
       this.clearSpeechTimers();
       this.stopActiveExternalAudio();
       this.clearSubtitleState(true);
+      if (this.narrationQueue.length > 0 && this.narrationEnabled && !this.muted) {
+        const lastTargetGapSec = computeAivisTargetInterSegmentGapSec(
+          segments[segments.length - 1],
+          effectiveParams,
+          this.nightMode
+        );
+        const eventBoundaryWaitSec = lastTargetGapSec - (lastTrailingSilenceSec + effectiveParams.prePhonemeLength);
+        if (eventBoundaryWaitSec >= 0.015) {
+          await this.waitAivisSegmentPause(Math.round(eventBoundaryWaitSec * 1e3), token);
+          if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+            return;
+          }
+        }
+      }
       this.isSpeaking = false;
       this.advanceQueueOrRestore();
+    }
+    /**
+     * AivisSpeech セグメント間の自然な一呼吸を待機する。
+     * clearSpeechTimers() や speechToken 変更で安全に中断される。
+     */
+    waitAivisSegmentPause(delayMs, token) {
+      const safeMs = Math.max(0, Math.min(2500, Math.round(delayMs)));
+      if (safeMs <= 0 || token !== this.speechToken || !this.narrationEnabled || this.muted) {
+        return Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        if (this.segmentContinueTimer !== null) {
+          window.clearTimeout(this.segmentContinueTimer);
+          this.segmentContinueTimer = null;
+        }
+        this.segmentContinueTimer = window.setTimeout(() => {
+          this.segmentContinueTimer = null;
+          resolve();
+        }, safeMs);
+      });
     }
     /**
      * AivisSpeech の1セグメント分の WAV バッファを再生し、再生終了時に resolve する。
@@ -14920,6 +15088,48 @@
     "\u30D5\u30A7\u30EA",
     "\u30F4\u30A7\u30B9",
     "\u30EC\u30E0\u30EA",
+    // 古典・地中海・北欧・ケルト風
+    "\u30A4\u30EA\u30EA\u30A2",
+    "\u30AB\u30EC\u30C9",
+    "\u30B5\u30EB\u30DE",
+    "\u30C8\u30E9\u30AD",
+    "\u30D1\u30EB\u30DF",
+    "\u30D5\u30A7\u30CB\u30AD",
+    "\u30DF\u30B1\u30CD",
+    "\u30E9\u30C6\u30A3",
+    "\u30ED\u30C9\u30B9",
+    "\u30A8\u30C8\u30EB",
+    "\u30CC\u30DF\u30C7\u30A3",
+    "\u30AB\u30EB\u30BF",
+    "\u30B3\u30EA\u30F3\u30C8",
+    "\u30C6\u30C3\u30B5",
+    "\u30A4\u30AA\u30CB",
+    "\u30A2\u30EB\u30B4",
+    "\u30B7\u30E9\u30AF",
+    "\u30C0\u30AD\u30A2",
+    "\u30AC\u30EA\u30A2",
+    "\u30D2\u30D9\u30EB",
+    // ファンタジー・星辰・神秘風
+    "\u30A2\u30B9\u30C8",
+    "\u30A8\u30EA\u30E5\u30B7",
+    "\u30AA\u30D9\u30ED",
+    "\u30AF\u30EA\u30B9\u30BF",
+    "\u30B7\u30EB\u30F4\u30A1",
+    "\u30BB\u30D5\u30A3",
+    "\u30C9\u30E9\u30B4",
+    "\u30CD\u30D3\u30E5",
+    "\u30CF\u30EB\u30B7",
+    "\u30D5\u30A1\u30EB\u30B3",
+    "\u30D9\u30EB\u30AC",
+    "\u30DE\u30FC\u30EA",
+    "\u30E6\u30B0\u30C9",
+    "\u30E9\u30D4\u30B9",
+    "\u30EA\u30E5\u30DF",
+    "\u30ED\u30B6\u30EA",
+    "\u30F4\u30A1\u30EB\u30CF",
+    "\u30A8\u30E1\u30E9",
+    "\u30AC\u30FC\u30CD",
+    "\u30B5\u30D5\u30A1",
     // Asian-inspired fictional prefixes
     "\u745E\u9F8D",
     "\u7FE0\u5D50",
@@ -14935,7 +15145,22 @@
     "\u98DB\u9CE5",
     "\u798F\u77E5\u5C71",
     "\u30D5\u30AF\u30C1",
-    // Mesoamerican & Andean-inspired fictional prefixes
+    "\u5F69\u96F2",
+    "\u7389\u9F8D",
+    "\u671D\u9727",
+    "\u5915\u51EA",
+    "\u82B1\u6708",
+    "\u661F\u6CB3",
+    "\u9280\u5DBA",
+    "\u84BC\u6708",
+    "\u7D05\u84EE",
+    "\u9752\u5D50",
+    "\u767D\u9732",
+    "\u7D2B\u82D1",
+    "\u82E5\u8449",
+    "\u79CB\u6C34",
+    "\u51AC\u661F",
+    // Mesoamerican, Andean & Pacific-inspired fictional prefixes
     "\u30B1\u30C4\u30A1",
     "\u30C6\u30AA",
     "\u30AF\u30B9\u30B3",
@@ -14946,6 +15171,18 @@
     "\u30AA\u30B7\u30C7\u30A3",
     "\u30C8\u30CA\u30C6\u30A3",
     "\u30EF\u30B9\u30AB",
+    "\u30A2\u30B9\u30C6",
+    "\u30AA\u30EB\u30E1",
+    "\u30C1\u30E0\u30FC",
+    "\u30CA\u30B9\u30AB",
+    "\u30E2\u30C1\u30A7",
+    "\u30B5\u30DD\u30C6",
+    "\u30BF\u30D2\u30C1",
+    "\u30B5\u30E2\u30A2",
+    "\u30C8\u30F3\u30AC",
+    "\u30E9\u30D1\u30CC\u30A4",
+    "\u30D1\u30E9\u30AA",
+    "\u30D5\u30A3\u30B8",
     // Undersea / Abyssal-inspired fictional prefixes
     "\u30CD\u30EC\u30A4",
     "\u30B3\u30E9\u30EB",
@@ -14957,7 +15194,7 @@
     "\u84BC\u6E9D",
     "\u771F\u73E0",
     "\u6D77\u6DF5",
-    // Russian-inspired fictional prefixes
+    // Russian & Central Asian-inspired fictional prefixes
     "\u30CE\u30F4\u30B4\u30ED",
     "\u30F4\u30A7\u30EA\u30AD",
     "\u30B9\u30F4\u30A7\u30C8",
@@ -14966,7 +15203,19 @@
     "\u30BF\u30A4\u30AC",
     "\u767D\u591C",
     "\u6975\u5149",
-    // Middle Eastern-inspired fictional prefixes
+    "\u30F4\u30A1\u30EA\u30E3",
+    "\u30AD\u30A8\u30D5",
+    "\u30B9\u30FC\u30BA\u30C0",
+    "\u30C8\u30F4\u30A7\u30EA",
+    "\u30DA\u30EB\u30DF",
+    "\u30D0\u30A4\u30AB\u30EB",
+    "\u30A6\u30E9\u30EB",
+    "\u30A2\u30EB\u30BF\u30A4",
+    "\u30BD\u30B0\u30C9",
+    "\u30D0\u30AF\u30C8\u30EA",
+    "\u30DB\u30E9\u30BA\u30E0",
+    "\u30D5\u30A7\u30EB\u30AC",
+    // Middle Eastern & African-inspired fictional prefixes
     "\u30A2\u30EB\u30FB\u30B6\u30CF",
     "\u30B5\u30DE\u30EB",
     "\u30D0\u30B0\u30C0",
@@ -14975,6 +15224,16 @@
     "\u30B7\u30E9\u30BA",
     "\u968A\u5546",
     "\u661F\u7802",
+    "\u30C0\u30DE\u30B9\u30AB",
+    "\u30A2\u30EC\u30C3\u30DD",
+    "\u30AB\u30A4\u30ED",
+    "\u30D5\u30A7\u30BA",
+    "\u30DE\u30E9\u30B1",
+    "\u30A2\u30AF\u30B9\u30E0",
+    "\u30CC\u30D3\u30A2",
+    "\u30AF\u30B7\u30E5",
+    "\u30BD\u30F3\u30AC\u30A4",
+    "\u30B7\u30C9\u30F3",
     // Indian & Pakistani-inspired fictional prefixes
     "\u30A4\u30F3\u30C9\u30E9",
     "\u30F4\u30A1\u30E9\u30CA",
@@ -14983,7 +15242,13 @@
     "\u30DE\u30A6\u30EA",
     "\u30B7\u30F3\u30C9",
     "\u9EC4\u91D1\u84EE",
-    "\u7D05\u7389"
+    "\u7D05\u7389",
+    "\u30B0\u30D7\u30BF",
+    "\u30C1\u30E7\u30FC\u30E9",
+    "\u30D1\u30F3\u30B8\u30E3",
+    "\u30C7\u30AB\u30F3",
+    "\u30D9\u30F3\u30AC\u30EB",
+    "\u30BB\u30A4\u30ED\u30F3"
   ];
   var NATION_ROOTS = [
     "\u30EA\u30A2",
@@ -15021,7 +15286,44 @@
     "\u30A2\u30D0\u30FC\u30C9",
     "\u30B9\u30BF\u30F3",
     "\u30D7\u30FC\u30EB",
-    "\u30CA\u30FC\u30AC\u30EB"
+    "\u30CA\u30FC\u30AC\u30EB",
+    // 拡張後半パーツ（多様な文化圏の響き）
+    "\u30EA\u30B9",
+    "\u30E9\u30B9",
+    "\u30EC\u30F3",
+    "\u30ED\u30F3",
+    "\u30CA\u30FC\u30EB",
+    "\u30E1\u30EB",
+    "\u30BB\u30EB",
+    "\u30AA\u30F3",
+    "\u30A2\u30F3",
+    "\u30F4\u30A9\u30EB",
+    "\u30AB\u30EB",
+    "\u30BF\u30EB",
+    "\u30C0\u30EB",
+    "\u30D1\u30EB",
+    "\u30D9\u30EB",
+    "\u30D5\u30A7\u30EB",
+    "\u30DF\u30E9",
+    "\u30BE\u30E9",
+    "\u30C6\u30E9",
+    "\u30A2\u30EA\u30A2",
+    "\u30AA\u30CB\u30A2",
+    "\u30A8\u30CB\u30A2",
+    "\u30A6\u30EA\u30A2",
+    "\u30A2\u30EB\u30E0",
+    "\u30A8\u30EB\u30E0",
+    "\u30AC\u30EB\u30C9",
+    "\u30D8\u30A4\u30E0",
+    "\u30D6\u30EB\u30AF",
+    "\u30DB\u30EB\u30E0",
+    "\u30C0\u30EB\u30E0",
+    "\u30AB\u30F3\u30C8",
+    "\u30DE\u30F3\u30C8",
+    "\u30E9\u30F3\u30C9",
+    "\u30F4\u30A1\u30FC",
+    "\u30C8\u30EA\u30A2",
+    "\u30C0\u30EA\u30A2"
   ];
   var CITY_PREFIXES = [
     "\u767D\u6CB3",
@@ -15070,7 +15372,103 @@
     "\u8594\u8587\u6C34",
     "\u7D05\u7389\u5BAE",
     "\u968E\u6BB5\u4E95\u6238",
-    "\u9999\u8F9B\u6599"
+    "\u9999\u8F9B\u6599",
+    // 拡張和風・東洋風都市接頭辞
+    "\u82E5\u8349",
+    "\u685C\u5742",
+    "\u677E\u98A8",
+    "\u6953\u6A4B",
+    "\u6885\u5712",
+    "\u67F3\u5DDD",
+    "\u6749\u4E26",
+    "\u6850\u751F",
+    "\u6842\u6728",
+    "\u6960\u6728",
+    "\u85E4\u6CA2",
+    "\u8429\u539F",
+    "\u82A6\u5C4B",
+    "\u83CA\u5DDD",
+    "\u693F\u8C37",
+    "\u971E\u91CE",
+    "\u96EA\u898B",
+    "\u96E8\u6674",
+    "\u8679\u6A4B",
+    "\u96F2\u6D77",
+    "\u661F\u91CE",
+    "\u6708\u898B",
+    "\u65E5\u5411",
+    "\u6771\u96F2",
+    "\u521D\u971C",
+    "\u5C0F\u6625",
+    "\u6E05\u6D41",
+    "\u6E67\u6C34",
+    "\u6CC9\u8C37",
+    "\u6EDD\u898B",
+    "\u5CA9\u6E05\u6C34",
+    "\u7DD1\u4E18",
+    "\u9752\u8449",
+    "\u8D64\u5742",
+    "\u9EC4\u91D1\u5742",
+    "\u767D\u6D5C",
+    "\u9ED2\u6F6E",
+    "\u7802\u6D5C",
+    "\u5869\u6D5C",
+    "\u5343\u9CE5",
+    "\u9DB4\u898B",
+    "\u9DF9\u5DE3",
+    "\u86CD\u6CA2",
+    "\u9234\u9E7F",
+    "\u7434\u5E73",
+    "\u93E1\u6E56",
+    "\u7389\u5DDD",
+    "\u5B9D\u585A",
+    "\u9326\u5E2F",
+    // 拡張カタカナ都市接頭辞（西洋・地中海・北欧・中東・南アジア風）
+    "\u30D9\u30EB\u30CA",
+    "\u30AB\u30EB\u30E2",
+    "\u30E9\u30F4\u30A7\u30F3",
+    "\u30AA\u30EB\u30AB",
+    "\u30B7\u30A8\u30E9",
+    "\u30E2\u30F3\u30C6",
+    "\u30F4\u30A1\u30EC",
+    "\u30B3\u30EB\u30B5",
+    "\u30D5\u30A3\u30EC\u30F3",
+    "\u30F4\u30A7\u30CD",
+    "\u30D1\u30EC\u30EB",
+    "\u30CA\u30DD\u30EA",
+    "\u30EA\u30E8\u30F3",
+    "\u30C8\u30A5\u30FC\u30EB",
+    "\u30D6\u30EC\u30B9\u30C8",
+    "\u30AC\u30ED\u30F3",
+    "\u30BB\u30D3\u30EA\u30A2",
+    "\u30C8\u30EC\u30C9",
+    "\u30B0\u30E9\u30CA",
+    "\u30B3\u30EB\u30C9",
+    "\u30EA\u30B9\u30DC",
+    "\u30DD\u30EB\u30C8",
+    "\u30D6\u30EB\u30FC\u30B8\u30E5",
+    "\u30B2\u30F3\u30C8",
+    "\u30EA\u30E5\u30FC\u30D9",
+    "\u30D6\u30EC\u30FC\u30E1",
+    "\u30D7\u30E9\u30CF",
+    "\u30AF\u30E9\u30AF",
+    "\u30BF\u30EA\u30F3",
+    "\u30EA\u30AC",
+    "\u30D9\u30EB\u30B2\u30F3",
+    "\u30AA\u30B9\u30ED",
+    "\u30DE\u30EB\u30E1",
+    "\u30EB\u30F3\u30C9",
+    "\u30A2\u30C6\u30CD",
+    "\u30B9\u30D1\u30EB",
+    "\u30C7\u30EB\u30D5\u30A3",
+    "\u30DA\u30C8\u30E9",
+    "\u30D0\u30B9\u30E9",
+    "\u30E2\u30B9\u30EB",
+    "\u30A2\u30C7\u30F3",
+    "\u30DE\u30B9\u30AB",
+    "\u30E0\u30EB\u30BF",
+    "\u30A2\u30B0\u30E9",
+    "\u30B8\u30E3\u30A4\u30D7"
   ];
   var CITY_SUFFIXES = [
     "\u306E\u90FD",
@@ -15490,7 +15888,101 @@
     "\u30E9\u30DB\u30FC\u30EB",
     "\u30AC\u30F3\u30B8",
     "\u30B7\u30F3\u30C9",
-    "\u661F\u8FB0"
+    "\u661F\u8FB0",
+    // 拡張シンプル国名語幹（多様な文化圏）
+    "\u30A4\u30EA\u30EA\u30A2",
+    "\u30AB\u30EC\u30C9",
+    "\u30B5\u30EB\u30DE",
+    "\u30C8\u30E9\u30AD",
+    "\u30D1\u30EB\u30DF",
+    "\u30D5\u30A7\u30CB\u30AD",
+    "\u30DF\u30B1\u30CD",
+    "\u30E9\u30C6\u30A3",
+    "\u30ED\u30C9\u30B9",
+    "\u30A8\u30C8\u30EB",
+    "\u30AB\u30EB\u30BF",
+    "\u30B3\u30EA\u30F3\u30C8",
+    "\u30C6\u30C3\u30B5",
+    "\u30A4\u30AA\u30CB",
+    "\u30A2\u30EB\u30B4",
+    "\u30B7\u30E9\u30AF",
+    "\u30C0\u30AD\u30A2",
+    "\u30AC\u30EA\u30A2",
+    "\u30D2\u30D9\u30EB",
+    "\u30B7\u30C9\u30F3",
+    "\u30A2\u30B9\u30C8",
+    "\u30A8\u30EA\u30E5\u30B7",
+    "\u30AA\u30D9\u30ED",
+    "\u30AF\u30EA\u30B9\u30BF",
+    "\u30B7\u30EB\u30F4\u30A1",
+    "\u30BB\u30D5\u30A3",
+    "\u30C9\u30E9\u30B4",
+    "\u30CD\u30D3\u30E5",
+    "\u30CF\u30EB\u30B7",
+    "\u30D5\u30A1\u30EB\u30B3",
+    "\u30D9\u30EB\u30AC",
+    "\u30DE\u30FC\u30EA",
+    "\u30E6\u30B0\u30C9",
+    "\u30E9\u30D4\u30B9",
+    "\u30EA\u30E5\u30DF",
+    "\u30ED\u30B6\u30EA",
+    "\u30F4\u30A1\u30EB\u30CF",
+    "\u30A8\u30E1\u30E9",
+    "\u30AC\u30FC\u30CD",
+    "\u30B5\u30D5\u30A1",
+    "\u5F69\u96F2",
+    "\u7389\u9F8D",
+    "\u671D\u9727",
+    "\u5915\u51EA",
+    "\u82B1\u6708",
+    "\u661F\u6CB3",
+    "\u9280\u5DBA",
+    "\u84BC\u6708",
+    "\u7D05\u84EE",
+    "\u9752\u5D50",
+    "\u767D\u9732",
+    "\u7D2B\u82D1",
+    "\u82E5\u8449",
+    "\u79CB\u6C34",
+    "\u51AC\u661F",
+    "\u30A2\u30B9\u30C6",
+    "\u30AA\u30EB\u30E1",
+    "\u30C1\u30E0\u30FC",
+    "\u30CA\u30B9\u30AB",
+    "\u30E2\u30C1\u30A7",
+    "\u30B5\u30DD\u30C6",
+    "\u30BF\u30D2\u30C1",
+    "\u30B5\u30E2\u30A2",
+    "\u30C8\u30F3\u30AC",
+    "\u30E9\u30D1\u30CC\u30A4",
+    "\u30D1\u30E9\u30AA",
+    "\u30D5\u30A3\u30B8",
+    "\u30AD\u30A8\u30D5",
+    "\u30B9\u30FC\u30BA\u30C0",
+    "\u30C8\u30F4\u30A7\u30EA",
+    "\u30DA\u30EB\u30DF",
+    "\u30D0\u30A4\u30AB\u30EB",
+    "\u30A6\u30E9\u30EB",
+    "\u30A2\u30EB\u30BF\u30A4",
+    "\u30BD\u30B0\u30C9",
+    "\u30D0\u30AF\u30C8\u30EA",
+    "\u30DB\u30E9\u30BA\u30E0",
+    "\u30D5\u30A7\u30EB\u30AC",
+    "\u30C0\u30DE\u30B9\u30AB",
+    "\u30A2\u30EC\u30C3\u30DD",
+    "\u30AB\u30A4\u30ED",
+    "\u30D5\u30A7\u30BA",
+    "\u30DE\u30E9\u30B1",
+    "\u30A2\u30AF\u30B9\u30E0",
+    "\u30CC\u30D3\u30A2",
+    "\u30AF\u30B7\u30E5",
+    "\u30BD\u30F3\u30AC\u30A4",
+    "\u30B0\u30D7\u30BF",
+    "\u30C1\u30E7\u30FC\u30E9",
+    "\u30D1\u30F3\u30B8\u30E3",
+    "\u30C7\u30AB\u30F3",
+    "\u30D9\u30F3\u30AC\u30EB",
+    "\u30BB\u30A4\u30ED\u30F3"
   ];
   var SIMPLE_NATION_SUFFIXES = ["\u56FD", "\u9818", "\u671D", "\u738B\u56FD", "\u5E1D\u56FD", "\u516C\u56FD", "\u9023\u90A6", "\u5171\u548C\u56FD"];
   var STANDALONE_SIMPLE_NATIONS = [
@@ -15508,54 +16000,430 @@
     { stem: "\u30A4\u30F3\u30C9\u30E9", fullName: "\u30A4\u30F3\u30C9\u30E9\u56FD" },
     { stem: "\u30DE\u30E4", fullName: "\u30DE\u30E4\u9818" }
   ];
-  function generateNationIdentity(archetype, usedNames, rng, isEarlySettlement) {
-    const preferSimple = rng() < 0.75;
-    for (let i = 0; i < 60; i++) {
-      let stem2;
-      let fullName2;
-      if (preferSimple && i < 40) {
-        if (rng() < 0.14) {
-          const picked = pick(STANDALONE_SIMPLE_NATIONS, rng);
-          stem2 = picked.stem;
-          fullName2 = picked.fullName;
-        } else {
-          stem2 = pick(SIMPLE_NATION_STEMS, rng);
-          const simpleSuffix = pick(SIMPLE_NATION_SUFFIXES, rng);
-          fullName2 = `${stem2}${simpleSuffix}`;
-        }
-      } else {
-        stem2 = pick(NATION_PREFIXES, rng) + pick(NATION_ROOTS, rng);
-        const fullSuffix = pick(archetype.nameSuffixes, rng);
-        fullName2 = `${stem2}${fullSuffix}`;
-      }
-      if (isEarlySettlement) {
-        const earlyPool = stem2.endsWith("\u30DD\u30EA\u30B9") ? ["\u96C6\u843D", "\u6751", "\u6587\u660E"] : EARLY_SETTLEMENT_SUFFIXES;
-        const earlySuffix = pick(earlyPool, rng);
-        const earlyName = `${stem2}${earlySuffix}`;
-        if (!usedNames.has(earlyName) && !usedNames.has(fullName2)) {
-          usedNames.add(earlyName);
-          usedNames.add(fullName2);
-          return { stem: stem2, name: earlyName, plannedNationName: fullName2 };
-        }
-      } else if (!usedNames.has(fullName2)) {
-        usedNames.add(fullName2);
-        return { stem: stem2, name: fullName2, plannedNationName: fullName2 };
+  var NAME_WORD_CANONICAL_MAP = {
+    \u30D5\u30AF\u30C1: "\u798F\u77E5\u5C71",
+    \u30DE\u30E4\u30AB: "\u30DE\u30E4",
+    \u30AF\u30B9\u30AB: "\u30AF\u30B9\u30B3",
+    \u30A2\u30A6\u30EB: "\u30A2\u30A6\u30EC",
+    \u30A2\u30D3\u30B5\u30EB: "\u30A2\u30D3\u30B5",
+    \u30A2\u30D3\u30B9: "\u30A2\u30D3\u30B5",
+    \u30BB\u30EC\u30B9: "\u30BB\u30EC\u30CA",
+    \u30C6\u30AA\u30AB\u30EB: "\u30C6\u30AA",
+    \u771F\u73E0\u74B0: "\u771F\u73E0",
+    \u7D05\u7389\u5BAE: "\u7D05\u7389",
+    \u968A\u5546\u5BBF: "\u968A\u5546",
+    \u592A\u967D\u6BB5: "\u592A\u967D",
+    \u30AB\u30EB\u30BF\u30B4: "\u30AB\u30EB\u30BF"
+  };
+  function normalizeNameWord(word) {
+    const trimmed = word.trim();
+    return NAME_WORD_CANONICAL_MAP[trimmed] ?? trimmed;
+  }
+  var DISTINCTIVE_WORDS_FOR_EMBEDDED_CHECK = (() => {
+    const set = /* @__PURE__ */ new Set();
+    const addIfDistinctive = (w) => {
+      if (w.length >= 2) set.add(w);
+    };
+    for (const w of SIMPLE_NATION_STEMS) addIfDistinctive(w);
+    for (const w of NATION_PREFIXES) addIfDistinctive(w);
+    for (const w of CITY_PREFIXES) addIfDistinctive(w);
+    for (const entry of STANDALONE_SIMPLE_NATIONS) addIfDistinctive(entry.stem);
+    for (const w of ["\u592A\u967D", "\u5927\u6C57", "\u30AA\u30A2\u30B7\u30B9", "\u91D1\u7802", "\u6708\u5F71", "\u9244\u5E8A", "\u7FE1\u7FE0", "\u7D50\u7E04", "\u73CA\u745A", "\u6D77\u6E9D", "\u84BC\u6D77", "\u30C4\u30A1\u30FC\u30EA", "\u767D\u591C", "\u30BF\u30A4\u30AC", "\u30B9\u30EB\u30BF\u30F3", "\u661F\u8FB0", "\u30AB\u30EA\u30D5", "\u968A\u5546", "\u30DE\u30CF\u30E9\u30B8\u30E3", "\u9999\u8F9B\u6599", "\u84BC\u7A79"]) {
+      addIfDistinctive(w);
+    }
+    return Array.from(set).sort((a, b) => b.length - a.length);
+  })();
+  function extractKnownNameWordsFromText(text) {
+    const found = /* @__PURE__ */ new Set();
+    for (const w of DISTINCTIVE_WORDS_FOR_EMBEDDED_CHECK) {
+      if (text.includes(w)) {
+        found.add(normalizeNameWord(w));
       }
     }
-    const stem = `\u65B0${pick(SIMPLE_NATION_STEMS, rng)}`;
-    const fullName = `${stem}${pick(SIMPLE_NATION_SUFFIXES, rng)}`;
-    usedNames.add(fullName);
+    return Array.from(found);
+  }
+  function hasWordConflict(word, usedWords) {
+    const norm = normalizeNameWord(word);
+    if (usedWords.has(norm)) return true;
+    for (const embedded of extractKnownNameWordsFromText(word)) {
+      if (usedWords.has(embedded)) return true;
+    }
+    if (norm.length >= 3) {
+      for (const used of usedWords) {
+        if (used.length >= 3 && (norm.includes(used) || used.includes(norm))) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+  function registerUsedNameWords(words, usedWords) {
+    for (const w of words) {
+      if (!w) continue;
+      usedWords.add(normalizeNameWord(w));
+      for (const embedded of extractKnownNameWordsFromText(w)) {
+        usedWords.add(embedded);
+      }
+    }
+  }
+  var PROCEDURAL_SYLLABLES = {
+    western: {
+      onsets: ["\u30A2", "\u30A2\u30EB", "\u30F4\u30A1", "\u30A8\u30EB", "\u30AA", "\u30AB", "\u30AC", "\u30AF", "\u30B5", "\u30BB", "\u30C6", "\u30C9", "\u30D0", "\u30D5\u30A1", "\u30D9", "\u30DE", "\u30EB", "\u30EC", "\u30ED", "\u30F4\u30A3"],
+      middles: ["\u30E9", "\u30EA", "\u30EB", "\u30EC", "\u30ED", "\u30CA", "\u30CB", "\u30CD", "\u30B5", "\u30B7", "\u30BF", "\u30C6\u30A3", "\u30C0", "\u30C7", "\u30E1", "\u30DF", "\u30AB", "\u30AD", "\u30F4\u30A7"],
+      endings: ["\u30EA\u30A2", "\u30CB\u30A2", "\u30C7\u30A3\u30A2", "\u30C6\u30A3\u30A2", "\u30B7\u30A2", "\u30CE\u30B9", "\u30EA\u30B9", "\u30E9\u30B9", "\u30EC\u30F3", "\u30ED\u30F3", "\u30AA\u30F3", "\u30A2\u30F3", "\u30E1\u30EB", "\u30BB\u30EB", "\u30F4\u30A7\u30F3", "\u30CA\u30FC\u30EB"]
+    },
+    steppe: {
+      onsets: ["\u30AB", "\u30AC", "\u30BF", "\u30C0", "\u30D0", "\u30DC", "\u30B5", "\u30B6", "\u30E4", "\u30F4", "\u30C8", "\u30C9", "\u30AF", "\u30B0", "\u30DE", "\u30CA", "\u30CF", "\u30E9"],
+      middles: ["\u30E9", "\u30EB", "\u30B6", "\u30B5", "\u30BF", "\u30C0", "\u30D0", "\u30AC", "\u30DE", "\u30CA", "\u30EA", "\u30ED", "\u30C8"],
+      endings: ["\u30AB\u30F3", "\u30BF\u30F3", "\u30E9\u30F3", "\u30B6\u30F3", "\u30B9\u30AF", "\u30EB\u30B0", "\u30C8", "\u30C0", "\u30E9", "\u30E4", "\u30B4\u30EB", "\u30D0\u30EB", "\u30AB\u30EB", "\u30F4\u30A1"]
+    },
+    desert: {
+      onsets: ["\u30B6", "\u30CF", "\u30B5", "\u30AB", "\u30BF", "\u30D0", "\u30DE", "\u30CA", "\u30E9", "\u30A2", "\u30A4", "\u30D5\u30A1", "\u30B7", "\u30B8", "\u30C0", "\u30E4"],
+      middles: ["\u30CF", "\u30E9", "\u30DE", "\u30B5", "\u30CA", "\u30C0", "\u30D0", "\u30C7\u30A3", "\u30EA", "\u30EB", "\u30AB", "\u30BF", "\u30B8"],
+      endings: ["\u30E9\u30F3", "\u30E9\u30FC\u30C9", "\u30FC\u30EB", "\u30FC\u30F3", "\u30D0\u30FC\u30C9", "\u30DE\u30EB", "\u30C0\u30EB", "\u30B5\u30EB", "\u30E4", "\u30E9", "\u30CB", "\u30EA"]
+    },
+    ocean: {
+      onsets: ["\u30CA", "\u30DE", "\u30B3", "\u30DA", "\u30E9", "\u30B7", "\u30C6", "\u30AB", "\u30D1", "\u30AA", "\u30A2", "\u30EA", "\u30EB", "\u30DF", "\u30BD", "\u30BF"],
+      middles: ["\u30E9", "\u30EA", "\u30EB", "\u30ED", "\u30CA", "\u30CB", "\u30CE", "\u30DE", "\u30DF", "\u30BF", "\u30C8", "\u30AB", "\u30B3", "\u30A6"],
+      endings: ["\u30E9", "\u30EA", "\u30ED", "\u30CA", "\u30CE", "\u30A2", "\u30AA", "\u30EA\u30B9", "\u30ED\u30B9", "\u30C6\u30A3\u30A2", "\u30CD\u30A2", "\u30EA\u30A2", "\u30DE", "\u30E2"]
+    },
+    astral: {
+      onsets: ["\u30A2", "\u30A8", "\u30AA", "\u30BC", "\u30BE", "\u30CD", "\u30CE", "\u30EB", "\u30EA", "\u30AF", "\u30B7", "\u30BB", "\u30BD", "\u30C6", "\u30F4\u30A7", "\u30D5\u30A9", "\u30D7"],
+      middles: ["\u30B9", "\u30BA", "\u30E9", "\u30EA", "\u30EB", "\u30CE", "\u30CD", "\u30DF", "\u30E1", "\u30C8", "\u30C6\u30A3", "\u30AF", "\u30AD", "\u30AA"],
+      endings: ["\u30AA\u30F3", "\u30A4\u30AA\u30F3", "\u30CE\u30B9", "\u30EA\u30B9", "\u30C6\u30A3\u30A2", "\u30B7\u30A2", "\u30AF\u30B9", "\u30CB\u30AF\u30B9", "\u30EA\u30A2", "\u30E9", "\u30B9", "\u30F3"]
+    }
+  };
+  var CITY_PROCEDURAL_ONSETS = [
+    "\u30A2",
+    "\u30A4",
+    "\u30A6",
+    "\u30A8",
+    "\u30AA",
+    "\u30AB",
+    "\u30AC",
+    "\u30AD",
+    "\u30AF",
+    "\u30B3",
+    "\u30B5",
+    "\u30B6",
+    "\u30B7",
+    "\u30BB",
+    "\u30BD",
+    "\u30BF",
+    "\u30C0",
+    "\u30C6",
+    "\u30C8",
+    "\u30CA",
+    "\u30CB",
+    "\u30CE",
+    "\u30CF",
+    "\u30D0",
+    "\u30D1",
+    "\u30D5",
+    "\u30D9",
+    "\u30DC",
+    "\u30DE",
+    "\u30DF",
+    "\u30E1",
+    "\u30E2",
+    "\u30E9",
+    "\u30EA",
+    "\u30EB",
+    "\u30EC",
+    "\u30ED",
+    "\u30F4\u30A1",
+    "\u30F4\u30A7",
+    "\u30D5\u30A1"
+  ];
+  var CITY_PROCEDURAL_TAILS = [
+    "\u30EB\u30CA",
+    "\u30EC\u30CA",
+    "\u30E9\u30CE",
+    "\u30EA\u30E2",
+    "\u30ED\u30CA",
+    "\u30AB\u30CE",
+    "\u30AD\u30A2",
+    "\u30AF\u30CA",
+    "\u30B3\u30E9",
+    "\u30B5\u30CE",
+    "\u30B7\u30A2",
+    "\u30BB\u30E9",
+    "\u30BD\u30E9",
+    "\u30BF\u30CE",
+    "\u30C6\u30A3\u30A2",
+    "\u30C6\u30E9",
+    "\u30C8\u30E9",
+    "\u30CA\u30E9",
+    "\u30CB\u30A2",
+    "\u30CE\u30E9",
+    "\u30CF\u30E9",
+    "\u30D0\u30CE",
+    "\u30D1\u30E9",
+    "\u30D3\u30AA",
+    "\u30D9\u30E9",
+    "\u30DC\u30E9",
+    "\u30DE\u30CE",
+    "\u30DF\u30A2",
+    "\u30E1\u30E9",
+    "\u30E2\u30CA",
+    "\u30E9\u30CE",
+    "\u30EA\u30A2",
+    "\u30EB\u30E2",
+    "\u30EC\u30CE",
+    "\u30ED\u30A2",
+    "\u30F4\u30A1",
+    "\u30F4\u30A7",
+    "\u30C7\u30EB",
+    "\u30CD\u30EB",
+    "\u30D9\u30EB",
+    "\u30E1\u30EB",
+    "\u30AB\u30EB",
+    "\u30B5\u30EB",
+    "\u30BF\u30EB",
+    "\u30D1\u30EB",
+    "\u30D0\u30EB",
+    "\u30AC\u30EB",
+    "\u30CA\u30EB",
+    "\u30DE\u30EB",
+    "\u30E9\u30EB"
+  ];
+  function hasUnnaturalKatakanaPattern(word) {
+    if (word.length < 3 || word.length > 6) return true;
+    if (/^[ンーッ]/.test(word)) return true;
+    if (/(.)\1/.test(word)) return true;
+    if (/([ンーッ][ンーッ])|ン[ラリルレロ]?ン/.test(word)) return true;
+    return false;
+  }
+  function pickProceduralStyleForArchetype(archetype, rng) {
+    if (rng() < 0.3) {
+      return pick(["western", "steppe", "desert", "ocean", "astral"], rng);
+    }
+    if (archetype.genre === "scifi") return "astral";
+    if (archetype.id === "steppe_confederacy" || archetype.id === "taiga_tsardom") return "steppe";
+    if (archetype.id === "sun_dynasty" || archetype.id === "oasis_sultanate" || archetype.id === "monsoon_maharaja") return "desert";
+    if (archetype.id === "maritime_republic" || archetype.id === "monsoon_thalassocracy" || archetype.id === "coral_abyssal_dominion" || archetype.id === "jade_pyramid_league" || archetype.id === "condor_terrace_empire") {
+      return "ocean";
+    }
+    return "western";
+  }
+  function generateProceduralNationStem(rng, usedWords, archetype) {
+    const baseStyle = archetype ? pickProceduralStyleForArchetype(archetype, rng) : pick(["western", "steppe", "desert", "ocean", "astral"], rng);
+    const allStyles = ["western", "steppe", "desert", "ocean", "astral"];
+    for (let attempt = 0; attempt < 120; attempt++) {
+      const style = attempt < 80 ? baseStyle : pick(allStyles, rng);
+      const table = PROCEDURAL_SYLLABLES[style];
+      const useMiddle = rng() < 0.45;
+      const candidate = useMiddle ? `${pick(table.onsets, rng)}${pick(table.middles, rng)}${pick(table.endings, rng)}` : `${pick(table.onsets, rng)}${pick(table.endings, rng)}`;
+      if (hasUnnaturalKatakanaPattern(candidate)) continue;
+      if (hasWordConflict(candidate, usedWords)) continue;
+      return candidate;
+    }
+    return null;
+  }
+  function generateProceduralCityPrefix(rng, usedWords) {
+    for (let attempt = 0; attempt < 120; attempt++) {
+      const candidate = `${pick(CITY_PROCEDURAL_ONSETS, rng)}${pick(CITY_PROCEDURAL_TAILS, rng)}`;
+      if (candidate.length < 3 || candidate.length > 4) continue;
+      if (hasUnnaturalKatakanaPattern(candidate)) continue;
+      if (hasWordConflict(candidate, usedWords)) continue;
+      return candidate;
+    }
+    return null;
+  }
+  function pickCompatibleArchetypeSuffix(archetype, usedWords, localUsedNorms, rng) {
+    const compatible = archetype.nameSuffixes.filter((suf) => {
+      const embedded = extractKnownNameWordsFromText(suf);
+      return embedded.every((w) => !usedWords.has(w) && !localUsedNorms.has(w));
+    });
+    if (compatible.length > 0) return pick(compatible, rng);
+    return pick(SIMPLE_NATION_SUFFIXES, rng);
+  }
+  function finalizeNationIdentity(stem, fullName, wordsToRegister, usedNames, usedWords, rng, isEarlySettlement) {
     if (isEarlySettlement) {
-      const earlyName = `${stem}${pick(EARLY_SETTLEMENT_SUFFIXES, rng)}`;
-      usedNames.add(earlyName);
-      return { stem, name: earlyName, plannedNationName: fullName };
+      const earlyPool = stem.endsWith("\u30DD\u30EA\u30B9") ? ["\u96C6\u843D", "\u6751", "\u6587\u660E"] : EARLY_SETTLEMENT_SUFFIXES;
+      const shuffledEarly = [...earlyPool].sort(() => rng() - 0.5);
+      for (const earlySuffix of shuffledEarly) {
+        const earlyName = `${stem}${earlySuffix}`;
+        if (!usedNames.has(earlyName) && !usedNames.has(fullName)) {
+          usedNames.add(earlyName);
+          usedNames.add(fullName);
+          registerUsedNameWords(wordsToRegister, usedWords);
+          return { stem, name: earlyName, plannedNationName: fullName };
+        }
+      }
+      return null;
     }
-    return { stem, name: fullName, plannedNationName: fullName };
+    if (!usedNames.has(fullName)) {
+      usedNames.add(fullName);
+      registerUsedNameWords(wordsToRegister, usedWords);
+      return { stem, name: fullName, plannedNationName: fullName };
+    }
+    return null;
   }
-  function generateNationName(archetype, usedNames, rng) {
-    return generateNationIdentity(archetype, usedNames, rng, false).name;
+  function generateNationIdentity(archetype, usedNames, rng, isEarlySettlement, usedWords) {
+    const wordTracker = usedWords ?? /* @__PURE__ */ new Set();
+    const trySimple = () => {
+      if (rng() < 0.14) {
+        const availStandalone = STANDALONE_SIMPLE_NATIONS.filter(
+          (entry) => !hasWordConflict(entry.stem, wordTracker) && !usedNames.has(entry.fullName)
+        );
+        if (availStandalone.length > 0) {
+          const picked = pick(availStandalone, rng);
+          const res = finalizeNationIdentity(
+            picked.stem,
+            picked.fullName,
+            [picked.stem, picked.fullName],
+            usedNames,
+            wordTracker,
+            rng,
+            isEarlySettlement
+          );
+          if (res) return res;
+        }
+      }
+      const availStems = SIMPLE_NATION_STEMS.filter((s) => !hasWordConflict(s, wordTracker));
+      if (availStems.length === 0) return null;
+      for (let tries = 0; tries < 20; tries++) {
+        const stem = pick(availStems, rng);
+        const suffix = pick(SIMPLE_NATION_SUFFIXES, rng);
+        const fullName = `${stem}${suffix}`;
+        const res = finalizeNationIdentity(
+          stem,
+          fullName,
+          [stem],
+          usedNames,
+          wordTracker,
+          rng,
+          isEarlySettlement
+        );
+        if (res) return res;
+      }
+      return null;
+    };
+    const tryCompound = () => {
+      const availPrefixes = NATION_PREFIXES.filter((p) => !hasWordConflict(p, wordTracker));
+      if (availPrefixes.length === 0) return null;
+      const availRoots = NATION_ROOTS.filter((r) => !hasWordConflict(r, wordTracker));
+      if (availRoots.length === 0) return null;
+      for (let tries = 0; tries < 25; tries++) {
+        const prefix = pick(availPrefixes, rng);
+        const prefixNorm = normalizeNameWord(prefix);
+        const compatibleRoots = availRoots.filter((r) => normalizeNameWord(r) !== prefixNorm);
+        if (compatibleRoots.length === 0) continue;
+        const root = pick(compatibleRoots, rng);
+        const rootNorm = normalizeNameWord(root);
+        const localNorms = /* @__PURE__ */ new Set([prefixNorm, rootNorm]);
+        const fullSuffix = pickCompatibleArchetypeSuffix(archetype, wordTracker, localNorms, rng);
+        const stem = `${prefix}${root}`;
+        const fullName = `${stem}${fullSuffix}`;
+        const res = finalizeNationIdentity(
+          stem,
+          fullName,
+          [prefix, root, fullSuffix],
+          usedNames,
+          wordTracker,
+          rng,
+          isEarlySettlement
+        );
+        if (res) return res;
+      }
+      return null;
+    };
+    const tryProcedural = () => {
+      for (let tries = 0; tries < 25; tries++) {
+        const stem = generateProceduralNationStem(rng, wordTracker, archetype);
+        if (!stem) return null;
+        const localNorms = /* @__PURE__ */ new Set([normalizeNameWord(stem)]);
+        const useArchSuffix = rng() < 0.35;
+        const suffix = useArchSuffix ? pickCompatibleArchetypeSuffix(archetype, wordTracker, localNorms, rng) : pick(SIMPLE_NATION_SUFFIXES, rng);
+        const fullName = `${stem}${suffix}`;
+        const res = finalizeNationIdentity(
+          stem,
+          fullName,
+          [stem, suffix],
+          usedNames,
+          wordTracker,
+          rng,
+          isEarlySettlement
+        );
+        if (res) return res;
+      }
+      return null;
+    };
+    const roll = rng();
+    const order = roll < 0.2 ? [tryProcedural, trySimple, tryCompound] : roll < 0.8 ? [trySimple, tryCompound, tryProcedural] : [tryCompound, trySimple, tryProcedural];
+    for (const fn of order) {
+      const result = fn();
+      if (result) return result;
+    }
+    for (let idx = 1; idx <= 200; idx++) {
+      const stem = generateProceduralNationStem(rng, /* @__PURE__ */ new Set(), archetype) ?? `\u661F\u57DF${idx}`;
+      const fullName = `${stem}${pick(SIMPLE_NATION_SUFFIXES, rng)}`;
+      if (isEarlySettlement) {
+        const earlyName = `${stem}${pick(EARLY_SETTLEMENT_SUFFIXES, rng)}`;
+        if (!usedNames.has(earlyName) && !usedNames.has(fullName)) {
+          usedNames.add(earlyName);
+          usedNames.add(fullName);
+          registerUsedNameWords([stem], wordTracker);
+          return { stem, name: earlyName, plannedNationName: fullName };
+        }
+      } else if (!usedNames.has(fullName)) {
+        usedNames.add(fullName);
+        registerUsedNameWords([stem], wordTracker);
+        return { stem, name: fullName, plannedNationName: fullName };
+      }
+    }
+    const emergencyStem = `\u65B0\u57DF${usedNames.size + 1}`;
+    const emergencyFull = `${emergencyStem}\u56FD`;
+    usedNames.add(emergencyFull);
+    return { stem: emergencyStem, name: emergencyFull, plannedNationName: emergencyFull };
   }
-  function generateCityName(usedNames, rng) {
+  function generateNationName(archetype, usedNames, rng, usedWords) {
+    return generateNationIdentity(archetype, usedNames, rng, false, usedWords).name;
+  }
+  function generateCityName(usedNames, rng, usedWords) {
+    const wordTracker = usedWords ?? /* @__PURE__ */ new Set();
+    const pickCompatibleCitySuffix = (prefixNorm) => {
+      const compatible = CITY_SUFFIXES.filter((suf) => {
+        const embedded = extractKnownNameWordsFromText(suf);
+        return embedded.every((w) => !wordTracker.has(w) && w !== prefixNorm);
+      });
+      return compatible.length > 0 ? pick(compatible, rng) : pick(["\u306E\u90FD", "\u6E2F", "\u5E02", "\u90F7", "\u95A2"], rng);
+    };
+    const tryFixedCity = () => {
+      const availPrefixes = CITY_PREFIXES.filter((p) => !hasWordConflict(p, wordTracker));
+      if (availPrefixes.length === 0) return null;
+      for (let i = 0; i < 20; i++) {
+        const prefix = pick(availPrefixes, rng);
+        const suffix = pickCompatibleCitySuffix(normalizeNameWord(prefix));
+        const name = `${prefix}${suffix}`;
+        if (!usedNames.has(name)) {
+          usedNames.add(name);
+          registerUsedNameWords([prefix, suffix], wordTracker);
+          return name;
+        }
+      }
+      return null;
+    };
+    const tryProceduralCity = () => {
+      for (let i = 0; i < 25; i++) {
+        const prefix = generateProceduralCityPrefix(rng, wordTracker);
+        if (!prefix) return null;
+        const suffix = pickCompatibleCitySuffix(normalizeNameWord(prefix));
+        const name = `${prefix}${suffix}`;
+        if (!usedNames.has(name)) {
+          usedNames.add(name);
+          registerUsedNameWords([prefix, suffix], wordTracker);
+          return name;
+        }
+      }
+      return null;
+    };
+    const order = rng() < 0.2 ? [tryProceduralCity, tryFixedCity] : [tryFixedCity, tryProceduralCity];
+    for (const fn of order) {
+      const name = fn();
+      if (name) return name;
+    }
     for (let i = 0; i < 30; i++) {
       const name = `${pick(CITY_PREFIXES, rng)}${pick(CITY_SUFFIXES, rng)}`;
       if (!usedNames.has(name)) {
@@ -15563,7 +16431,9 @@
         return name;
       }
     }
-    return `\u7B2C${usedNames.size + 1}\u90FD\u5E02`;
+    const fallback = `\u7B2C${usedNames.size + 1}\u90FD\u5E02`;
+    usedNames.add(fallback);
+    return fallback;
   }
   var MYTHIC_PERSON_EPITHETS = {
     \u59CB\u7956\u82F1\u96C4: ["\u5927\u6CB3\u306E\u59CB\u7956", "\u5DE8\u7363\u3092\u9000\u3051\u3057\u8005", "\u6681\u306E\u72E9\u4EBA", "\u90E8\u65CF\u3092\u5C0E\u304D\u3057\u76FE"],
@@ -30011,6 +30881,7 @@
     megastructures = [];
     usedNationNames = /* @__PURE__ */ new Set();
     usedCityNames = /* @__PURE__ */ new Set();
+    usedNameWords = /* @__PURE__ */ new Set();
     usedWorldEraIds = /* @__PURE__ */ new Set();
     usedDungeonNames = /* @__PURE__ */ new Set();
     usedLegendIds = /* @__PURE__ */ new Set();
@@ -30116,11 +30987,11 @@
       const nationIdx = this.nations.length;
       const palette = NATION_PALETTES[nationIdx % NATION_PALETTES.length];
       const isMythicDawn = year < this.mythicDawnEndYear && (!this.activeWorldEra || this.activeWorldEra.template.phase === 0);
-      const identity = generateNationIdentity(archetype, this.usedNationNames, this.rng, isMythicDawn);
+      const identity = generateNationIdentity(archetype, this.usedNationNames, this.rng, isMythicDawn, this.usedNameWords);
       const name = identity.name;
       const id = this.uid("nat");
       const capitalId = this.uid("city");
-      const capitalName = generateCityName(this.usedCityNames, this.rng);
+      const capitalName = generateCityName(this.usedCityNames, this.rng, this.usedNameWords);
       const wx = gx * this.map.cellSize + this.map.cellSize * 0.5;
       const wy = gy * this.map.cellSize + this.map.cellSize * 0.5;
       const hasRiver = this.map.riverFlow[gy * this.map.gridW + gx] > 0.1 || this.map.biomes[gy * this.map.gridW + gx] === "fertile_basin";
@@ -30673,7 +31544,7 @@
             if (b === "mountain" || b === "snow_peak") continue;
             if (this.cities.some((c) => Math.hypot(c.gx - gx, c.gy - gy) < 12)) continue;
             const cityId = this.uid("city");
-            const cityName = generateCityName(this.usedCityNames, this.rng);
+            const cityName = generateCityName(this.usedCityNames, this.rng, this.usedNameWords);
             const wx = gx * this.map.cellSize + 5;
             const wy = gy * this.map.cellSize + 5;
             const newCity = {
@@ -32778,7 +33649,7 @@
     promoteEarlySettlementToNation(nation, curYear) {
       if (!nation.alive || !nation.isEarlySettlement) return false;
       const arch = CIV_ARCHETYPES.find((a) => a.id === nation.archetypeId) ?? CIV_ARCHETYPES[0];
-      const newName = nation.plannedNationName && nation.plannedNationName !== nation.name ? nation.plannedNationName : generateNationName(arch, this.usedNationNames, this.rng);
+      const newName = nation.plannedNationName && nation.plannedNationName !== nation.name ? nation.plannedNationName : generateNationName(arch, this.usedNationNames, this.rng, this.usedNameWords);
       this.usedNationNames.add(newName);
       const oldName = this.renameNation(nation, newName, curYear, "\u56FD\u5BB6\u6A39\u7ACB\u30FB\u5EFA\u56FD\u5BA3\u8A00");
       if (nation.eraStatus === "\u9ECE\u660E") {
@@ -33870,11 +34741,13 @@
       const spec = profile.nationSpec;
       const nationIdx = this.nations.length;
       const name = pickCalamityNationName(spec, this.usedNationNames, this.rng);
+      registerUsedNameWords(extractKnownNameWordsFromText(name), this.usedNameWords);
       const id = this.uid("nat");
       const capitalId = this.uid("city");
       const unusedCaps = spec.capitalNames.filter((c) => !this.usedCityNames.has(c));
       const capitalName = unusedCaps.length > 0 ? pick(unusedCaps, this.rng) : `${pick(spec.capitalNames, this.rng)}\u30FB\u65B0\u90FD`;
       this.usedCityNames.add(capitalName);
+      registerUsedNameWords(extractKnownNameWordsFromText(capitalName), this.usedNameWords);
       const gx = Math.max(2, Math.min(this.map.gridW - 3, crisis.epicenterGx));
       const gy = Math.max(2, Math.min(this.map.gridH - 3, crisis.epicenterGy));
       const wx = gx * this.map.cellSize + this.map.cellSize * 0.5;
@@ -35161,7 +36034,7 @@
               if (b === "mountain" || b === "snow_peak") continue;
               if (this.cities.some((c) => Math.hypot(c.gx - gx, c.gy - gy) < 9)) continue;
               const cityId = this.uid("city");
-              const cityName = generateCityName(this.usedCityNames, this.rng);
+              const cityName = generateCityName(this.usedCityNames, this.rng, this.usedNameWords);
               const wx = gx * this.map.cellSize + 5;
               const wy = gy * this.map.cellSize + 5;
               builtCity = {
