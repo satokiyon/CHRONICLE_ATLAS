@@ -4429,5 +4429,40 @@
     "accent_type": 3,
     "word_type": "VERB",
     "priority": 8
+  },
+  "c4a71a50-0001-4000-8000-00000000027a": {
+    "surface": "灯台守り",
+    "pronunciation": "トウダイモリ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000027b": {
+    "surface": "灯台守",
+    "pronunciation": "トウダイモリ",
+    "accent_type": 4,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000027c": {
+    "surface": "長詩",
+    "pronunciation": "ナガウタ",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000027d": {
+    "surface": "満月の刻",
+    "pronunciation": "マンゲツノトキ",
+    "accent_type": 6,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-00000000027e": {
+    "surface": "過ぎ去った刻",
+    "pronunciation": "スギサッタトキ",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
   }
 }

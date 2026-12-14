@@ -796,7 +796,14 @@
     ["\u795E\u8A71\u7D1A", "\u30B7\u30F3\u30EF\u30AD\u30E5\u30A6", 4, "COMMON_NOUN", 8],
     ["\u907A\u7269", "\u30A4\u30D6\u30C4", 1, "COMMON_NOUN", 8],
     ["\u8607\u308A", "\u30E8\u30DF\u30AC\u30A8\u30EA", 4, "VERB", 8],
-    ["\u6F64\u3063\u305F", "\u30A6\u30EB\u30AA\u30C3\u30BF", 3, "VERB", 8]
+    ["\u6F64\u3063\u305F", "\u30A6\u30EB\u30AA\u30C3\u30BF", 3, "VERB", 8],
+    // --- 個別追加（灯台守り・灯台守・長詩） ---
+    ["\u706F\u53F0\u5B88\u308A", "\u30C8\u30A6\u30C0\u30A4\u30E2\u30EA", 4, "COMMON_NOUN", 9],
+    ["\u706F\u53F0\u5B88", "\u30C8\u30A6\u30C0\u30A4\u30E2\u30EA", 4, "COMMON_NOUN", 9],
+    ["\u9577\u8A69", "\u30CA\u30AC\u30A6\u30BF", 0, "COMMON_NOUN", 9],
+    // --- 「刻（とき）」の読み分け（刻印・時刻等への誤爆を避けるため語句単位で登録） ---
+    ["\u6E80\u6708\u306E\u523B", "\u30DE\u30F3\u30B2\u30C4\u30CE\u30C8\u30AD", 6, "COMMON_NOUN", 9],
+    ["\u904E\u304E\u53BB\u3063\u305F\u523B", "\u30B9\u30AE\u30B5\u30C3\u30BF\u30C8\u30AD", 3, "COMMON_NOUN", 9]
   ];
   var seenSurfaces = /* @__PURE__ */ new Set();
   var AIVIS_USER_DICT_ENTRIES = RAW_AIVIS_USER_DICT.filter(
