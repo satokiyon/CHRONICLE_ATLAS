@@ -1198,7 +1198,7 @@ export function getWorldEraName(
     phase5Start: number;
   }
 ): string {
-  const p1 = boundaries?.phase1Start ?? 800;
+  const p1 = boundaries?.phase1Start ?? 700;
   const p2 = boundaries?.phase2Start ?? 1400;
   const p3 = boundaries?.phase3Start ?? 2100;
   const p4 = boundaries?.phase4Start ?? 3000;

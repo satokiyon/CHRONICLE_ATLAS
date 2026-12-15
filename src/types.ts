@@ -894,9 +894,9 @@ export interface DivineMiracleChoice {
   accentColor: string;
 }
 
-export const MYTHIC_DAWN_END_YEAR_MIN = 500;
-export const MYTHIC_DAWN_END_YEAR_MAX = 800;
-export const MYTHIC_DAWN_END_YEAR = 800;
+export const MYTHIC_DAWN_END_YEAR_MIN = 200;
+export const MYTHIC_DAWN_END_YEAR_MAX = 700;
+export const MYTHIC_DAWN_END_YEAR = 700;
 
 export type EraBgmStyle =
   | 'chill_lofi'

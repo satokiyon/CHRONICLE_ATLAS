@@ -48,7 +48,7 @@ export interface ActiveWorldEra {
 }
 
 export const WORLD_ERA_TEMPLATES: WorldEraTemplate[] = [
-  // Phase 0: 0 ~ 500..800 (神話時代・人類の黎明期)
+  // Phase 0: 0 ~ 200..700 (神話時代・人類の黎明期)
   {
     id: 'mythic_dawn_age',
     name: '神話時代・人類の黎明期',

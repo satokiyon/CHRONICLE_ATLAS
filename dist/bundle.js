@@ -1025,9 +1025,9 @@
     maverick: "\u5947\u624D\uFF08\u5B97\u6559\u30FB\u82B8\u8853\uFF09",
     genius: "\u5929\u624D\uFF08\u79D1\u5B66\u30FB\u9B54\u5C0E\u30FB\u4ED6\uFF09"
   };
-  var MYTHIC_DAWN_END_YEAR_MIN = 500;
-  var MYTHIC_DAWN_END_YEAR_MAX = 800;
-  var MYTHIC_DAWN_END_YEAR = 800;
+  var MYTHIC_DAWN_END_YEAR_MIN = 200;
+  var MYTHIC_DAWN_END_YEAR_MAX = 700;
+  var MYTHIC_DAWN_END_YEAR = 700;
   var ERA_BGM_STYLE_LABELS = {
     chill_lofi: "\u30C1\u30EB\u30FB\u30ED\u30FC\u30D5\u30A1\u30A4",
     dungeon_synth: "\u30C0\u30F3\u30B8\u30E7\u30F3\u30B7\u30F3\u30BB",
@@ -16611,7 +16611,7 @@
     return pick(MUSIC_STYLES, rng);
   }
   function getWorldEraName(year, boundaries) {
-    const p1 = boundaries?.phase1Start ?? 800;
+    const p1 = boundaries?.phase1Start ?? 700;
     const p2 = boundaries?.phase2Start ?? 1400;
     const p3 = boundaries?.phase3Start ?? 2100;
     const p4 = boundaries?.phase4Start ?? 3e3;
@@ -18677,7 +18677,7 @@
     {
       id: "ind4_arcane_quantum_computing",
       weight: (ctx) => {
-        const dawnEnd = ctx.mythicDawnEndYear ?? 800;
+        const dawnEnd = ctx.mythicDawnEndYear ?? 700;
         if (ctx.nation.genre === "scifi" || ctx.nation.genre === "fantasy") {
           return ctx.year >= dawnEnd || ctx.nation.techLevel >= 55 || ctx.nation.magicLevel >= 55 ? 1.55 : 0.6;
         }
@@ -18920,7 +18920,7 @@
     },
     {
       id: "ind_structural_labor_transition",
-      weight: (ctx) => ctx.year >= (ctx.mythicDawnEndYear ?? 800) ? 0.9 : 0.2,
+      weight: (ctx) => ctx.year >= (ctx.mythicDawnEndYear ?? 700) ? 0.9 : 0.2,
       build: (ctx) => {
         const shift = ctx.year < 2400 ? {
           category: "industry_secondary",
@@ -19069,7 +19069,7 @@
     // --------------------------------------------------------------------------
     {
       id: "dawn_fire_taming",
-      weight: (ctx) => ctx.year < (ctx.mythicDawnEndYear ?? 800) * 0.56 ? 1.5 : 0.8,
+      weight: (ctx) => ctx.year < (ctx.mythicDawnEndYear ?? 700) * 0.56 ? 1.5 : 0.8,
       build: (ctx) => {
         const origin = pick(FIRE_ORIGINS, ctx.rng);
         const camp = campName(ctx);
@@ -19257,7 +19257,7 @@
     },
     {
       id: "dawn_early_farming_domestication",
-      weight: (ctx) => ctx.year >= (ctx.mythicDawnEndYear ?? 800) * 0.25 ? 1.5 : 0.9,
+      weight: (ctx) => ctx.year >= (ctx.mythicDawnEndYear ?? 700) * 0.25 ? 1.5 : 0.9,
       build: (ctx) => {
         const dom = pick(EARLY_DOMESTICATIONS, ctx.rng);
         const camp = campName(ctx);
@@ -28943,7 +28943,7 @@
 
   // src/worldEras.ts
   var WORLD_ERA_TEMPLATES = [
-    // Phase 0: 0 ~ 500..800 (神話時代・人類の黎明期)
+    // Phase 0: 0 ~ 200..700 (神話時代・人類の黎明期)
     {
       id: "mythic_dawn_age",
       name: "\u795E\u8A71\u6642\u4EE3\u30FB\u4EBA\u985E\u306E\u9ECE\u660E\u671F",

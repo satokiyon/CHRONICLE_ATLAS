@@ -115,7 +115,7 @@ export const MYTHIC_DAWN_BLUEPRINTS: EventBlueprint[] = [
   // --------------------------------------------------------------------------
   {
     id: 'dawn_fire_taming',
-    weight: (ctx) => (ctx.year < (ctx.mythicDawnEndYear ?? 800) * 0.56 ? 1.5 : 0.8),
+    weight: (ctx) => (ctx.year < (ctx.mythicDawnEndYear ?? 700) * 0.56 ? 1.5 : 0.8),
     build: (ctx) => {
       const origin = pick(FIRE_ORIGINS, ctx.rng);
       const camp = campName(ctx);
@@ -303,7 +303,7 @@ export const MYTHIC_DAWN_BLUEPRINTS: EventBlueprint[] = [
   },
   {
     id: 'dawn_early_farming_domestication',
-    weight: (ctx) => (ctx.year >= (ctx.mythicDawnEndYear ?? 800) * 0.25 ? 1.5 : 0.9),
+    weight: (ctx) => (ctx.year >= (ctx.mythicDawnEndYear ?? 700) * 0.25 ? 1.5 : 0.9),
     build: (ctx) => {
       const dom = pick(EARLY_DOMESTICATIONS, ctx.rng);
       const camp = campName(ctx);

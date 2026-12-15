@@ -1243,7 +1243,7 @@ export const INDUSTRY_EVENT_BLUEPRINTS: EventBlueprint[] = [
   {
     id: 'ind4_arcane_quantum_computing',
     weight: (ctx) => {
-      const dawnEnd = ctx.mythicDawnEndYear ?? 800;
+      const dawnEnd = ctx.mythicDawnEndYear ?? 700;
       if (ctx.nation.genre === 'scifi' || ctx.nation.genre === 'fantasy') {
         return ctx.year >= dawnEnd || ctx.nation.techLevel >= 55 || ctx.nation.magicLevel >= 55 ? 1.55 : 0.6;
       }
@@ -1498,7 +1498,7 @@ export const INDUSTRY_EVENT_BLUEPRINTS: EventBlueprint[] = [
   },
   {
     id: 'ind_structural_labor_transition',
-    weight: (ctx) => (ctx.year >= (ctx.mythicDawnEndYear ?? 800) ? 0.9 : 0.2),
+    weight: (ctx) => (ctx.year >= (ctx.mythicDawnEndYear ?? 700) ? 0.9 : 0.2),
     build: (ctx) => {
       const shift =
         ctx.year < 2400

@@ -737,7 +737,7 @@ export class WorldSimulation {
     }
 
     // Progressive era pacing:
-    // Year 0..mythicDawnEndYear (500..800): gentle organic tribal/river-basin spread
+    // Year 0..mythicDawnEndYear (200..700): gentle organic tribal/river-basin spread
     // Post-dawn..1950: organized civilizations boom across interiors, highlands & seas
     const dawnEnd = this.mythicDawnEndYear;
     const isMythicDawn = curYear < dawnEnd;
@@ -2668,7 +2668,7 @@ export class WorldSimulation {
     if (!tpl) return;
 
     this.usedWorldEraIds.add(tpl.id);
-    // Mythic Age & Dawn of Humanity (Phase 0) runs from Year 0 to randomized Year 500..800;
+    // 神話時代・人類の黎明期 (Phase 0) は 0 年から 200..700 年の間でランダムに終了する
     // all other eras roll their own randomized duration within their template range.
     const plannedEndYear =
       curYear === 0 && tpl.id === 'mythic_dawn_age'
@@ -3155,7 +3155,7 @@ export class WorldSimulation {
     const rival = this.findPrimaryRival(nation);
     const roll = this.rng();
 
-    // During the Mythic Age & Dawn of Humanity (Year 0 to randomized 500-800), generate
+    // 神話時代・人類の黎明期 (0 年からランダムな 200〜700 年) の間は、初歩的発見・迷信・神話伝承・神話的人物を生成する
     // rudimentary discoveries, superstition-based events, oral myths/legends (including world monuments/ruins), and mythic figures!
     if (curYear < this.mythicDawnEndYear) {
       if (roll < 0.72) {

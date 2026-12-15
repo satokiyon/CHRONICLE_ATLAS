@@ -3717,7 +3717,7 @@ export function generateExpandedEvent(
   ctx: EventGenContext,
   recentTemplateIds: string[]
 ): GeneratedProceduralEvent {
-  // During the Mythic Age & Dawn of Humanity (Year 0 to randomized 500-800), suppress advanced/modern events
+  // 神話時代・人類の黎明期 (0 年からランダムな 200〜700 年) の間は、高度な近代イベントを抑止する
   // and draw exclusively from the rudimentary discovery, superstition, and mythic legend pool.
   const dawnEndYear = ctx.mythicDawnEndYear ?? MYTHIC_DAWN_END_YEAR;
   if (ctx.year < dawnEndYear) {
