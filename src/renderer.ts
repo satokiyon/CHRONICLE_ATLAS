@@ -1,6 +1,7 @@
 import type { WorldSimulation } from './simulation';
 import type {
   AncientRuin,
+  AutoFocusViewportInsets,
   FocusTarget,
   Megastructure,
   NarrationSpotlight,
@@ -71,6 +72,8 @@ export class AtlasRenderer {
   public targetCamX = 1200;
   public targetCamY = 750;
   public targetZoom = 0.72;
+  private activeClampExtraRightPx = 0;
+  private activeClampExtraBottomPx = 0;
 
   private dpr = 1;
   private viewW = 1280;
@@ -231,13 +234,24 @@ export class AtlasRenderer {
     this.canvas.height = Math.floor(this.viewH * this.dpr);
   }
 
-  public fitWorld(worldW: number, worldH: number, immediate = false): void {
-    const scaleX = this.viewW / worldW;
-    const scaleY = this.viewH / worldH;
+  public fitWorld(
+    worldW: number,
+    worldH: number,
+    immediate = false,
+    insets?: AutoFocusViewportInsets
+  ): void {
+    const rightPx = Math.max(0, insets?.rightPx ?? 0);
+    const bottomPx = Math.max(0, insets?.bottomPx ?? 0);
+    const availW = Math.max(200, this.viewW - rightPx);
+    const availH = Math.max(160, this.viewH - bottomPx);
+    const scaleX = availW / worldW;
+    const scaleY = availH / worldH;
     const fitZoom = Math.max(0.38, Math.min(scaleX, scaleY) * 0.98);
-    this.targetCamX = worldW * 0.5;
-    this.targetCamY = worldH * 0.5;
     this.targetZoom = fitZoom;
+    this.targetCamX = worldW * 0.5 + rightPx / (2 * fitZoom);
+    this.targetCamY = worldH * 0.5 + bottomPx / (2 * fitZoom);
+    this.activeClampExtraRightPx = rightPx;
+    this.activeClampExtraBottomPx = bottomPx;
     if (immediate) {
       this.camX = this.targetCamX;
       this.camY = this.targetCamY;
@@ -245,15 +259,27 @@ export class AtlasRenderer {
     }
   }
 
-  public panTo(wx: number, wy: number, zoom?: number): void {
-    this.targetCamX = wx;
-    this.targetCamY = wy;
+  public panTo(
+    wx: number,
+    wy: number,
+    zoom?: number,
+    insets?: AutoFocusViewportInsets
+  ): void {
     if (zoom !== undefined) {
       this.targetZoom = Math.max(0.42, Math.min(2.6, zoom));
     }
+    const rightPx = Math.max(0, insets?.rightPx ?? 0);
+    const bottomPx = Math.max(0, insets?.bottomPx ?? 0);
+    const z = Math.max(0.36, this.targetZoom);
+    this.targetCamX = wx + rightPx / (2 * z);
+    this.targetCamY = wy + bottomPx / (2 * z);
+    this.activeClampExtraRightPx = rightPx;
+    this.activeClampExtraBottomPx = bottomPx;
   }
 
   public panByScreenDelta(dx: number, dy: number): void {
+    this.activeClampExtraRightPx = 0;
+    this.activeClampExtraBottomPx = 0;
     this.targetCamX -= dx / this.zoom;
     this.targetCamY -= dy / this.zoom;
     this.camX = this.targetCamX;
@@ -261,6 +287,8 @@ export class AtlasRenderer {
   }
 
   public zoomAtScreen(sx: number, sy: number, factor: number): void {
+    this.activeClampExtraRightPx = 0;
+    this.activeClampExtraBottomPx = 0;
     const before = this.screenToWorld(sx, sy);
     this.targetZoom = Math.max(0.36, Math.min(2.8, this.targetZoom * factor));
     this.zoom = this.targetZoom;
@@ -506,8 +534,11 @@ export class AtlasRenderer {
   private clampCamera(worldW: number, worldH: number): void {
     const padX = Math.max(120, worldW * 0.12);
     const padY = Math.max(100, worldH * 0.12);
-    this.targetCamX = Math.max(-padX, Math.min(worldW + padX, this.targetCamX));
-    this.targetCamY = Math.max(-padY, Math.min(worldH + padY, this.targetCamY));
+    const z = Math.max(0.36, this.targetZoom);
+    const extraRightWorld = this.activeClampExtraRightPx / (2 * z);
+    const extraBottomWorld = this.activeClampExtraBottomPx / (2 * z);
+    this.targetCamX = Math.max(-padX, Math.min(worldW + padX + extraRightWorld, this.targetCamX));
+    this.targetCamY = Math.max(-padY, Math.min(worldH + padY + extraBottomWorld, this.targetCamY));
   }
 
   private rebuildTerritoryLayer(sim: WorldSimulation): void {
@@ -711,7 +742,8 @@ export class AtlasRenderer {
     sim: WorldSimulation,
     focused: FocusTarget,
     dt: number,
-    narrationSpotlight: NarrationSpotlight | null = null
+    narrationSpotlight: NarrationSpotlight | null = null,
+    autoFocusInsets: AutoFocusViewportInsets | null = null
   ): void {
     this.animTime += dt;
 
@@ -719,12 +751,17 @@ export class AtlasRenderer {
       return;
     }
 
-    // Auto-follow focused hero smoothly
+    // フォーカス中の英雄を滑らかに追尾（自動フォーカス時は可視マップ中央へオフセット）
     if (focused?.type === 'person') {
       const p = sim.people.find((x) => x.id === focused.id);
       if (p && p.alive) {
-        this.targetCamX = p.x;
-        this.targetCamY = p.y;
+        const rightPx = Math.max(0, autoFocusInsets?.rightPx ?? 0);
+        const bottomPx = Math.max(0, autoFocusInsets?.bottomPx ?? 0);
+        const z = Math.max(0.36, this.targetZoom);
+        this.targetCamX = p.x + rightPx / (2 * z);
+        this.targetCamY = p.y + bottomPx / (2 * z);
+        this.activeClampExtraRightPx = rightPx;
+        this.activeClampExtraBottomPx = bottomPx;
       }
     }
 

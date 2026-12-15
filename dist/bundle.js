@@ -9093,6 +9093,8 @@
     targetCamX = 1200;
     targetCamY = 750;
     targetZoom = 0.72;
+    activeClampExtraRightPx = 0;
+    activeClampExtraBottomPx = 0;
     dpr = 1;
     viewW = 1280;
     viewH = 720;
@@ -9225,33 +9227,48 @@
       this.canvas.width = Math.floor(this.viewW * this.dpr);
       this.canvas.height = Math.floor(this.viewH * this.dpr);
     }
-    fitWorld(worldW, worldH, immediate = false) {
-      const scaleX = this.viewW / worldW;
-      const scaleY = this.viewH / worldH;
+    fitWorld(worldW, worldH, immediate = false, insets) {
+      const rightPx = Math.max(0, insets?.rightPx ?? 0);
+      const bottomPx = Math.max(0, insets?.bottomPx ?? 0);
+      const availW = Math.max(200, this.viewW - rightPx);
+      const availH = Math.max(160, this.viewH - bottomPx);
+      const scaleX = availW / worldW;
+      const scaleY = availH / worldH;
       const fitZoom = Math.max(0.38, Math.min(scaleX, scaleY) * 0.98);
-      this.targetCamX = worldW * 0.5;
-      this.targetCamY = worldH * 0.5;
       this.targetZoom = fitZoom;
+      this.targetCamX = worldW * 0.5 + rightPx / (2 * fitZoom);
+      this.targetCamY = worldH * 0.5 + bottomPx / (2 * fitZoom);
+      this.activeClampExtraRightPx = rightPx;
+      this.activeClampExtraBottomPx = bottomPx;
       if (immediate) {
         this.camX = this.targetCamX;
         this.camY = this.targetCamY;
         this.zoom = this.targetZoom;
       }
     }
-    panTo(wx, wy, zoom) {
-      this.targetCamX = wx;
-      this.targetCamY = wy;
+    panTo(wx, wy, zoom, insets) {
       if (zoom !== void 0) {
         this.targetZoom = Math.max(0.42, Math.min(2.6, zoom));
       }
+      const rightPx = Math.max(0, insets?.rightPx ?? 0);
+      const bottomPx = Math.max(0, insets?.bottomPx ?? 0);
+      const z = Math.max(0.36, this.targetZoom);
+      this.targetCamX = wx + rightPx / (2 * z);
+      this.targetCamY = wy + bottomPx / (2 * z);
+      this.activeClampExtraRightPx = rightPx;
+      this.activeClampExtraBottomPx = bottomPx;
     }
     panByScreenDelta(dx, dy) {
+      this.activeClampExtraRightPx = 0;
+      this.activeClampExtraBottomPx = 0;
       this.targetCamX -= dx / this.zoom;
       this.targetCamY -= dy / this.zoom;
       this.camX = this.targetCamX;
       this.camY = this.targetCamY;
     }
     zoomAtScreen(sx, sy, factor) {
+      this.activeClampExtraRightPx = 0;
+      this.activeClampExtraBottomPx = 0;
       const before = this.screenToWorld(sx, sy);
       this.targetZoom = Math.max(0.36, Math.min(2.8, this.targetZoom * factor));
       this.zoom = this.targetZoom;
@@ -9488,8 +9505,11 @@
     clampCamera(worldW, worldH) {
       const padX = Math.max(120, worldW * 0.12);
       const padY = Math.max(100, worldH * 0.12);
-      this.targetCamX = Math.max(-padX, Math.min(worldW + padX, this.targetCamX));
-      this.targetCamY = Math.max(-padY, Math.min(worldH + padY, this.targetCamY));
+      const z = Math.max(0.36, this.targetZoom);
+      const extraRightWorld = this.activeClampExtraRightPx / (2 * z);
+      const extraBottomWorld = this.activeClampExtraBottomPx / (2 * z);
+      this.targetCamX = Math.max(-padX, Math.min(worldW + padX + extraRightWorld, this.targetCamX));
+      this.targetCamY = Math.max(-padY, Math.min(worldH + padY + extraBottomWorld, this.targetCamY));
     }
     rebuildTerritoryLayer(sim) {
       const { gridW, gridH, cellSize, owner, worldW, worldH } = sim.map;
@@ -9686,7 +9706,7 @@
       }
       return null;
     }
-    render(sim, focused, dt, narrationSpotlight = null) {
+    render(sim, focused, dt, narrationSpotlight = null, autoFocusInsets = null) {
       this.animTime += dt;
       if (typeof this.ctx.isContextLost === "function" && this.ctx.isContextLost()) {
         return;
@@ -9694,8 +9714,13 @@
       if (focused?.type === "person") {
         const p = sim.people.find((x) => x.id === focused.id);
         if (p && p.alive) {
-          this.targetCamX = p.x;
-          this.targetCamY = p.y;
+          const rightPx = Math.max(0, autoFocusInsets?.rightPx ?? 0);
+          const bottomPx = Math.max(0, autoFocusInsets?.bottomPx ?? 0);
+          const z = Math.max(0.36, this.targetZoom);
+          this.targetCamX = p.x + rightPx / (2 * z);
+          this.targetCamY = p.y + bottomPx / (2 * z);
+          this.activeClampExtraRightPx = rightPx;
+          this.activeClampExtraBottomPx = bottomPx;
         }
       }
       this.clampCamera(sim.map.worldW, sim.map.worldH);
@@ -37837,6 +37862,8 @@
     hudBottomLeftTitle = document.getElementById("hud-bottom-left-title");
     hudBottomRightDock = document.querySelector(".hud-bottom-right-dock");
     layoutObserver = null;
+    stableSubtitleBottomPx = 0;
+    lastWideSubtitleBottomPx = 18;
     constructor(cb) {
       this.cb = cb;
       this.bindStaticEvents();
@@ -37847,6 +37874,7 @@
     }
     initWideHudLayoutObserver() {
       const scheduleUpdate = () => {
+        this.stableSubtitleBottomPx = 0;
         this.updateWideHudLayout();
       };
       window.addEventListener("resize", scheduleUpdate);
@@ -37891,6 +37919,7 @@
         rootStyle.removeProperty("--subtitle-width");
         rootStyle.removeProperty("--subtitle-bottom");
         rootStyle.removeProperty("--subtitle-max-height");
+        this.cb.onHudLayoutChange?.();
         return;
       }
       const fontScale = this.getFontScale();
@@ -37965,10 +37994,58 @@
       const minTwoLineHeight = Math.ceil(fontPx * 1.5 * 2 + verticalPad);
       const safeHeightCap = Math.max(minTwoLineHeight, Math.floor(availHeight * 0.62));
       const subtitleMaxHeight = Math.min(desiredMaxHeight, Math.max(68, Math.min(availHeight, safeHeightCap)));
+      this.lastWideSubtitleBottomPx = Math.round(subtitleBottom);
       rootStyle.setProperty("--subtitle-left", `${subtitleCenterX}px`);
       rootStyle.setProperty("--subtitle-width", `${Math.round(subtitleWidth)}px`);
       rootStyle.setProperty("--subtitle-bottom", `calc(${Math.round(subtitleBottom)}px + env(safe-area-inset-bottom, 0px))`);
       rootStyle.setProperty("--subtitle-max-height", `${Math.round(subtitleMaxHeight)}px`);
+      this.cb.onHudLayoutChange?.();
+    }
+    /** 朗読終了や設定変更時に、ホールド中の字幕占有高さをリセットする */
+    resetStableSubtitleInset() {
+      this.stableSubtitleBottomPx = 0;
+    }
+    /**
+     * 自動フォーカス時の可視マップ領域（右ドック・朗読字幕を除いた範囲）のインセットを実測する。
+     * 文字サイズ変更によるウィジェット幅・字幕高さの変化も DOM 実寸で自動反映される。
+     */
+    getAutoFocusViewportInsets(narrationEnabled) {
+      const vw = Math.max(1, window.innerWidth);
+      const vh = Math.max(1, window.innerHeight);
+      let rightPx = 0;
+      const focusShown = this.focusCard.classList.contains("visible") && (!this.compactMode || this.compactFocusCardVisible);
+      const anyRightVisible = this.graphWidgetVisible || focusShown;
+      if (anyRightVisible && this.hudBottomRightDock) {
+        const rect = this.hudBottomRightDock.getBoundingClientRect();
+        if (rect.width > 4 && rect.height > 4 && rect.left > vw * 0.25 && rect.right > vw * 0.5) {
+          rightPx = Math.min(Math.floor(vw * 0.52), Math.max(0, Math.round(vw - rect.left)));
+        }
+      }
+      let bottomPx = 0;
+      if (narrationEnabled) {
+        if (this.narrationSubtitle.classList.contains("visible")) {
+          const subRect = this.narrationSubtitle.getBoundingClientRect();
+          if (subRect.height > 4 && subRect.width > 4) {
+            const measuredBottom = Math.max(0, Math.round(vh - subRect.top));
+            this.stableSubtitleBottomPx = Math.max(this.stableSubtitleBottomPx, measuredBottom);
+          }
+        }
+        if (this.stableSubtitleBottomPx > 0) {
+          bottomPx = this.stableSubtitleBottomPx;
+        } else {
+          const fontScale = this.getFontScale();
+          const isWideLandscape = vw >= 760 && vw > vh;
+          const fontPx = isWideLandscape ? computeWideSubtitleFontPx(this.fontSize, vw) : Math.round(14 * fontScale);
+          const verticalPad = Math.round(26 * (0.85 + 0.15 * fontScale));
+          const estimatedBoxHeight = Math.ceil(fontPx * 1.5 * 2 + verticalPad);
+          const baseBottom = isWideLandscape ? this.lastWideSubtitleBottomPx : this.compactMode ? 104 : 140;
+          bottomPx = baseBottom + estimatedBoxHeight;
+        }
+        bottomPx = Math.min(Math.floor(vh * 0.55), Math.max(0, bottomPx));
+      } else {
+        this.stableSubtitleBottomPx = 0;
+      }
+      return { rightPx, bottomPx };
     }
     bindStaticEvents() {
       document.getElementById("btn-start").addEventListener("click", () => {
@@ -38761,6 +38838,7 @@
     }
     setCompactModeState(enabled) {
       this.compactMode = enabled;
+      this.stableSubtitleBottomPx = 0;
       this.btnCompactMode.classList.toggle("active", enabled);
       this.btnCompactMode.setAttribute("aria-pressed", enabled ? "true" : "false");
       if (enabled) {
@@ -38775,6 +38853,7 @@
     }
     setFontSizeState(size) {
       this.fontSize = size;
+      this.stableSubtitleBottomPx = 0;
       if (this.titleFontSizeBar) {
         this.titleFontSizeBar.querySelectorAll("button[data-font-size]").forEach((btn) => {
           const active = btn.dataset.fontSize === size;
@@ -39146,6 +39225,9 @@
         void this.narrationSubtitleText.offsetWidth;
         this.narrationSubtitleText.classList.add("chunk-swap");
       }
+      requestAnimationFrame(() => {
+        this.cb.onHudLayoutChange?.();
+      });
     }
     showRuinTooltip(ruin, screenX, screenY) {
       if (!ruin) {
@@ -41101,13 +41183,31 @@
       pastWorlds = [rec, ...filtered].slice(0, MAX_PAST_WORLDS);
       persistPastWorlds();
     }
+    function getAutoFocusInsets() {
+      return ui.getAutoFocusViewportInsets(audio.isNarrationEnabled());
+    }
+    function panAutoFocusTo(wx, wy, zoom) {
+      renderer.panTo(wx, wy, zoom, getAutoFocusInsets());
+    }
+    function fitAutoFocusOverview(immediate = false) {
+      if (!sim) return;
+      renderer.fitWorld(sim.map.worldW, sim.map.worldH, immediate, getAutoFocusInsets());
+    }
+    function realignActiveAutoFocusCamera() {
+      if (!sim || screen !== "playing" || pausedByModal || activePointers.size > 0) return;
+      if (!isAutoFocusSpotlighting() || !activeNarrationSpotlight) return;
+      if (focusedByAutoFocus && focused?.type === "person") {
+        return;
+      }
+      panAutoFocusTo(activeNarrationSpotlight.x, activeNarrationSpotlight.y, activeNarrationSpotlight.zoom);
+    }
     function resetAutoFocusToOverview() {
       if (!sim) return;
       activeNarrationSpotlight = null;
       focused = null;
       focusedByAutoFocus = false;
       if (activePointers.size === 0) {
-        renderer.fitWorld(sim.map.worldW, sim.map.worldH, false);
+        fitAutoFocusOverview(false);
       }
     }
     function isFocusTargetValid(target) {
@@ -41197,7 +41297,7 @@
         }
       }
       if (shouldResetCameraToOverview && activePointers.size === 0) {
-        renderer.fitWorld(sim.map.worldW, sim.map.worldH, false);
+        fitAutoFocusOverview(false);
       }
       return changed;
     }
@@ -41243,7 +41343,7 @@
               focusedByAutoFocus = false;
             }
             if (activePointers.size === 0) {
-              renderer.panTo(spotlight.x, spotlight.y, spotlight.zoom);
+              panAutoFocusTo(spotlight.x, spotlight.y, spotlight.zoom);
             }
           }
         }
@@ -41469,7 +41569,7 @@
               focusedByAutoFocus = false;
             }
             if (activePointers.size === 0) {
-              renderer.panTo(spotlight.x, spotlight.y, spotlight.zoom);
+              panAutoFocusTo(spotlight.x, spotlight.y, spotlight.zoom);
             }
           } else {
             resetAutoFocusToOverview();
@@ -41843,6 +41943,7 @@
         if (!enabled) {
           activeNarrationSpotlight = null;
           userOverrodeCurrentNarration = false;
+          ui.resetStableSubtitleInset();
         }
         updateHudState();
         syncWindowGame();
@@ -42085,7 +42186,10 @@
         initWorld(seed);
       },
       onPlayClick: () => audio.playClick(),
-      onPlayPageTurn: () => audio.playPageTurn()
+      onPlayPageTurn: () => audio.playPageTurn(),
+      onHudLayoutChange: () => {
+        realignActiveAutoFocusCamera();
+      }
     });
     audio.onNarrationEventStart = (ev) => {
       if (!sim || screen !== "playing" || pausedByModal || !autoFocusMode || autoFocusPausedByUser) return;
@@ -42106,15 +42210,18 @@
           focused = null;
           focusedByAutoFocus = false;
         }
-        renderer.panTo(spotlight.x, spotlight.y, spotlight.zoom);
       }
       updateHudState();
+      if (activePointers.size === 0) {
+        panAutoFocusTo(spotlight.x, spotlight.y, spotlight.zoom);
+      }
       syncWindowGame();
     };
     audio.onNarrationStateChange = (speaking) => {
       if (!speaking) {
         activeNarrationSpotlight = null;
         userOverrodeCurrentNarration = false;
+        ui.resetStableSubtitleInset();
       }
       if (sim) {
         updateHudState();
@@ -42305,7 +42412,8 @@
             zoom: Number(renderer.zoom.toFixed(3)),
             targetX: Math.round(renderer.targetCamX),
             targetY: Math.round(renderer.targetCamY),
-            targetZoom: Number(renderer.targetZoom.toFixed(3))
+            targetZoom: Number(renderer.targetZoom.toFixed(3)),
+            autoFocusInsets: getAutoFocusInsets()
           },
           seed: sim.map.seed,
           aliveNations,
@@ -43117,7 +43225,8 @@
         ui.tickGraphAutoRotate(dt, sim);
       }
       const spotlightToDraw = userOverrodeCurrentNarration || autoFocusPausedByUser ? null : activeNarrationSpotlight;
-      renderer.render(sim, focused, dt, spotlightToDraw);
+      const autoFocusInsets = isAutoFocusSpotlighting() && focusedByAutoFocus ? getAutoFocusInsets() : null;
+      renderer.render(sim, focused, dt, spotlightToDraw, autoFocusInsets);
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);

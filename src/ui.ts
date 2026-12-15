@@ -29,6 +29,7 @@ import {
   type AivisSpeechStyleOption,
   type AivisSpeechUserAdjustments,
   type AncientRuin,
+  type AutoFocusViewportInsets,
   type DivineMiracleChoice,
   type EventCategory,
   type EventFilterGroupId,
@@ -123,6 +124,7 @@ export interface UICallbacks {
   onReplayPastWorldSeed: (seed: number) => void;
   onPlayClick: () => void;
   onPlayPageTurn: () => void;
+  onHudLayoutChange?: () => void;
 }
 
 export class AtlasUI {
@@ -352,6 +354,8 @@ export class AtlasUI {
   private hudBottomLeftTitle = document.getElementById('hud-bottom-left-title');
   private hudBottomRightDock = document.querySelector<HTMLElement>('.hud-bottom-right-dock');
   private layoutObserver: ResizeObserver | null = null;
+  private stableSubtitleBottomPx = 0;
+  private lastWideSubtitleBottomPx = 18;
 
   constructor(cb: UICallbacks) {
     this.cb = cb;
@@ -364,6 +368,7 @@ export class AtlasUI {
 
   private initWideHudLayoutObserver(): void {
     const scheduleUpdate = () => {
+      this.stableSubtitleBottomPx = 0;
       this.updateWideHudLayout();
     };
     window.addEventListener('resize', scheduleUpdate);
@@ -412,6 +417,7 @@ export class AtlasUI {
       rootStyle.removeProperty('--subtitle-width');
       rootStyle.removeProperty('--subtitle-bottom');
       rootStyle.removeProperty('--subtitle-max-height');
+      this.cb.onHudLayoutChange?.();
       return;
     }
 
@@ -503,10 +509,75 @@ export class AtlasUI {
     const safeHeightCap = Math.max(minTwoLineHeight, Math.floor(availHeight * 0.62));
     const subtitleMaxHeight = Math.min(desiredMaxHeight, Math.max(68, Math.min(availHeight, safeHeightCap)));
 
+    this.lastWideSubtitleBottomPx = Math.round(subtitleBottom);
     rootStyle.setProperty('--subtitle-left', `${subtitleCenterX}px`);
     rootStyle.setProperty('--subtitle-width', `${Math.round(subtitleWidth)}px`);
     rootStyle.setProperty('--subtitle-bottom', `calc(${Math.round(subtitleBottom)}px + env(safe-area-inset-bottom, 0px))`);
     rootStyle.setProperty('--subtitle-max-height', `${Math.round(subtitleMaxHeight)}px`);
+    this.cb.onHudLayoutChange?.();
+  }
+
+  /** 朗読終了や設定変更時に、ホールド中の字幕占有高さをリセットする */
+  public resetStableSubtitleInset(): void {
+    this.stableSubtitleBottomPx = 0;
+  }
+
+  /**
+   * 自動フォーカス時の可視マップ領域（右ドック・朗読字幕を除いた範囲）のインセットを実測する。
+   * 文字サイズ変更によるウィジェット幅・字幕高さの変化も DOM 実寸で自動反映される。
+   */
+  public getAutoFocusViewportInsets(narrationEnabled: boolean): AutoFocusViewportInsets {
+    const vw = Math.max(1, window.innerWidth);
+    const vh = Math.max(1, window.innerHeight);
+
+    // 1. 右ドック（常時グラフ・常時情報／フォーカスカード）の占有幅
+    let rightPx = 0;
+    const focusShown =
+      this.focusCard.classList.contains('visible') &&
+      (!this.compactMode || this.compactFocusCardVisible);
+    const anyRightVisible = this.graphWidgetVisible || focusShown;
+    if (anyRightVisible && this.hudBottomRightDock) {
+      const rect = this.hudBottomRightDock.getBoundingClientRect();
+      // 画面右側に配置されているレイアウトのみ右インセットとして採用する（縦画面の全幅下部配置を除外）
+      if (rect.width > 4 && rect.height > 4 && rect.left > vw * 0.25 && rect.right > vw * 0.5) {
+        rightPx = Math.min(Math.floor(vw * 0.52), Math.max(0, Math.round(vw - rect.left)));
+      }
+    }
+
+    // 2. 朗読字幕の下端からの占有高さ（朗読中は最大値をホールドして上下のガタつきを防止）
+    let bottomPx = 0;
+    if (narrationEnabled) {
+      if (this.narrationSubtitle.classList.contains('visible')) {
+        const subRect = this.narrationSubtitle.getBoundingClientRect();
+        if (subRect.height > 4 && subRect.width > 4) {
+          const measuredBottom = Math.max(0, Math.round(vh - subRect.top));
+          this.stableSubtitleBottomPx = Math.max(this.stableSubtitleBottomPx, measuredBottom);
+        }
+      }
+      if (this.stableSubtitleBottomPx > 0) {
+        bottomPx = this.stableSubtitleBottomPx;
+      } else {
+        // 字幕がまだ描画されていない直後は、文字サイズに応じた2行分の想定占有高さを使用
+        const fontScale = this.getFontScale();
+        const isWideLandscape = vw >= 760 && vw > vh;
+        const fontPx = isWideLandscape
+          ? computeWideSubtitleFontPx(this.fontSize, vw)
+          : Math.round(14 * fontScale);
+        const verticalPad = Math.round(26 * (0.85 + 0.15 * fontScale));
+        const estimatedBoxHeight = Math.ceil(fontPx * 1.5 * 2 + verticalPad);
+        const baseBottom = isWideLandscape
+          ? this.lastWideSubtitleBottomPx
+          : this.compactMode
+            ? 104
+            : 140;
+        bottomPx = baseBottom + estimatedBoxHeight;
+      }
+      bottomPx = Math.min(Math.floor(vh * 0.55), Math.max(0, bottomPx));
+    } else {
+      this.stableSubtitleBottomPx = 0;
+    }
+
+    return { rightPx, bottomPx };
   }
 
   private bindStaticEvents(): void {
@@ -1376,6 +1447,7 @@ export class AtlasUI {
 
   public setCompactModeState(enabled: boolean): void {
     this.compactMode = enabled;
+    this.stableSubtitleBottomPx = 0;
     this.btnCompactMode.classList.toggle('active', enabled);
     this.btnCompactMode.setAttribute('aria-pressed', enabled ? 'true' : 'false');
     if (enabled) {
@@ -1391,6 +1463,7 @@ export class AtlasUI {
 
   public setFontSizeState(size: FontSizeSetting): void {
     this.fontSize = size;
+    this.stableSubtitleBottomPx = 0;
     if (this.titleFontSizeBar) {
       this.titleFontSizeBar.querySelectorAll<HTMLButtonElement>('button[data-font-size]').forEach((btn) => {
         const active = btn.dataset.fontSize === size;
@@ -1845,6 +1918,9 @@ export class AtlasUI {
       void this.narrationSubtitleText.offsetWidth;
       this.narrationSubtitleText.classList.add('chunk-swap');
     }
+    requestAnimationFrame(() => {
+      this.cb.onHudLayoutChange?.();
+    });
   }
 
   public showRuinTooltip(ruin: AncientRuin | null, screenX: number, screenY: number): void {

@@ -15,6 +15,7 @@ import {
   matchesEventFilter,
   type AivisSpeechSpeakerSelection,
   type AivisSpeechUserAdjustments,
+  type AutoFocusViewportInsets,
   type ChronicleEvent,
   type DivineMiracleChoice,
   type EventCategory,
@@ -237,13 +238,36 @@ async function boot(): Promise<void> {
     persistPastWorlds();
   }
 
+  function getAutoFocusInsets(): AutoFocusViewportInsets {
+    return ui.getAutoFocusViewportInsets(audio.isNarrationEnabled());
+  }
+
+  function panAutoFocusTo(wx: number, wy: number, zoom?: number): void {
+    renderer.panTo(wx, wy, zoom, getAutoFocusInsets());
+  }
+
+  function fitAutoFocusOverview(immediate = false): void {
+    if (!sim) return;
+    renderer.fitWorld(sim.map.worldW, sim.map.worldH, immediate, getAutoFocusInsets());
+  }
+
+  function realignActiveAutoFocusCamera(): void {
+    if (!sim || screen !== 'playing' || pausedByModal || activePointers.size > 0) return;
+    if (!isAutoFocusSpotlighting() || !activeNarrationSpotlight) return;
+    if (focusedByAutoFocus && focused?.type === 'person') {
+      // 人物追尾は render() 内で毎フレーム最新インセットを適用するためスキップ
+      return;
+    }
+    panAutoFocusTo(activeNarrationSpotlight.x, activeNarrationSpotlight.y, activeNarrationSpotlight.zoom);
+  }
+
   function resetAutoFocusToOverview(): void {
     if (!sim) return;
     activeNarrationSpotlight = null;
     focused = null;
     focusedByAutoFocus = false;
     if (activePointers.size === 0) {
-      renderer.fitWorld(sim.map.worldW, sim.map.worldH, false);
+      fitAutoFocusOverview(false);
     }
   }
 
@@ -343,7 +367,7 @@ async function boot(): Promise<void> {
     }
 
     if (shouldResetCameraToOverview && activePointers.size === 0) {
-      renderer.fitWorld(sim.map.worldW, sim.map.worldH, false);
+      fitAutoFocusOverview(false);
     }
 
     return changed;
@@ -401,7 +425,7 @@ async function boot(): Promise<void> {
             focusedByAutoFocus = false;
           }
           if (activePointers.size === 0) {
-            renderer.panTo(spotlight.x, spotlight.y, spotlight.zoom);
+            panAutoFocusTo(spotlight.x, spotlight.y, spotlight.zoom);
           }
         }
       }
@@ -633,7 +657,7 @@ async function boot(): Promise<void> {
             focusedByAutoFocus = false;
           }
           if (activePointers.size === 0) {
-            renderer.panTo(spotlight.x, spotlight.y, spotlight.zoom);
+            panAutoFocusTo(spotlight.x, spotlight.y, spotlight.zoom);
           }
         } else {
           resetAutoFocusToOverview();
@@ -1080,6 +1104,7 @@ async function boot(): Promise<void> {
       if (!enabled) {
         activeNarrationSpotlight = null;
         userOverrodeCurrentNarration = false;
+        ui.resetStableSubtitleInset();
       }
       updateHudState();
       syncWindowGame();
@@ -1314,6 +1339,9 @@ async function boot(): Promise<void> {
     },
     onPlayClick: () => audio.playClick(),
     onPlayPageTurn: () => audio.playPageTurn(),
+    onHudLayoutChange: () => {
+      realignActiveAutoFocusCamera();
+    },
   });
 
   audio.onNarrationEventStart = (ev) => {
@@ -1327,7 +1355,7 @@ async function boot(): Promise<void> {
       syncWindowGame();
       return;
     }
-    // Do not fight an active pointer drag/pinch gesture
+    // ドラッグ・ピンチ操作中はフォーカス奪取を避ける
     if (activePointers.size === 0) {
       if (spotlight.target) {
         focused = spotlight.target;
@@ -1336,9 +1364,12 @@ async function boot(): Promise<void> {
         focused = null;
         focusedByAutoFocus = false;
       }
-      renderer.panTo(spotlight.x, spotlight.y, spotlight.zoom);
     }
+    // フォーカスカード表示状態を先に反映してから可視領域インセットを計測しパンする
     updateHudState();
+    if (activePointers.size === 0) {
+      panAutoFocusTo(spotlight.x, spotlight.y, spotlight.zoom);
+    }
     syncWindowGame();
   };
 
@@ -1346,6 +1377,7 @@ async function boot(): Promise<void> {
     if (!speaking) {
       activeNarrationSpotlight = null;
       userOverrodeCurrentNarration = false;
+      ui.resetStableSubtitleInset();
     }
     if (sim) {
       updateHudState();
@@ -1556,6 +1588,7 @@ async function boot(): Promise<void> {
           targetX: Math.round(renderer.targetCamX),
           targetY: Math.round(renderer.targetCamY),
           targetZoom: Number(renderer.targetZoom.toFixed(3)),
+          autoFocusInsets: getAutoFocusInsets(),
         },
         seed: sim.map.seed,
         aliveNations,
@@ -2442,7 +2475,9 @@ async function boot(): Promise<void> {
     }
 
     const spotlightToDraw = userOverrodeCurrentNarration || autoFocusPausedByUser ? null : activeNarrationSpotlight;
-    renderer.render(sim, focused, dt, spotlightToDraw);
+    const autoFocusInsets =
+      isAutoFocusSpotlighting() && focusedByAutoFocus ? getAutoFocusInsets() : null;
+    renderer.render(sim, focused, dt, spotlightToDraw, autoFocusInsets);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

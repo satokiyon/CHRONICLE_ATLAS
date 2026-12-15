@@ -919,6 +919,12 @@ export interface WorldEraPhaseBoundaries {
   phase5Start: number;
 }
 
+/** 自動フォーカス時に画面端のHUD（右ドック・朗読字幕）を除いた可視マップ領域を計算するためのインセット */
+export interface AutoFocusViewportInsets {
+  rightPx: number;
+  bottomPx: number;
+}
+
 export type SpeedSetting = number | 'full_narration';
 
 export type FontSizeSetting =
