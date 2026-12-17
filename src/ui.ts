@@ -354,7 +354,6 @@ export class AtlasUI {
   private hudBottomLeftTitle = document.getElementById('hud-bottom-left-title');
   private hudBottomRightDock = document.querySelector<HTMLElement>('.hud-bottom-right-dock');
   private layoutObserver: ResizeObserver | null = null;
-  private stableSubtitleBottomPx = 0;
   private lastWideSubtitleBottomPx = 18;
 
   constructor(cb: UICallbacks) {
@@ -368,7 +367,6 @@ export class AtlasUI {
 
   private initWideHudLayoutObserver(): void {
     const scheduleUpdate = () => {
-      this.stableSubtitleBottomPx = 0;
       this.updateWideHudLayout();
     };
     window.addEventListener('resize', scheduleUpdate);
@@ -517,14 +515,51 @@ export class AtlasUI {
     this.cb.onHudLayoutChange?.();
   }
 
-  /** 朗読終了や設定変更時に、ホールド中の字幕占有高さをリセットする */
-  public resetStableSubtitleInset(): void {
-    this.stableSubtitleBottomPx = 0;
+  /** 現在の文字サイズと画面サイズに応じた字幕1行分のボックス高さを算出する */
+  private computeSingleLineSubtitleHeight(vw: number, vh: number): number {
+    const isWideLandscape = vw >= 760 && vw > vh;
+    if (isWideLandscape) {
+      const fontPx = computeWideSubtitleFontPx(this.fontSize, vw);
+      const isShortLandscape = vh <= 480;
+      let lineHeight = 1.5;
+      let verticalPad = 24;
+      switch (this.fontSize) {
+        case 'large':
+          verticalPad = 26;
+          break;
+        case 'xlarge':
+          verticalPad = 28;
+          break;
+        case 'xxlarge':
+          lineHeight = 1.48;
+          verticalPad = 30;
+          break;
+        case 'xxxlarge':
+          lineHeight = 1.46;
+          verticalPad = 32;
+          break;
+        case 'max':
+          lineHeight = 1.44;
+          verticalPad = 36;
+          break;
+        default:
+          break;
+      }
+      if (isShortLandscape) {
+        verticalPad = 16;
+      }
+      return Math.ceil(fontPx * lineHeight + verticalPad);
+    }
+    const fontScale = this.getFontScale();
+    const fontPx = Math.round(14 * fontScale);
+    const verticalPad = Math.round(20 * (0.85 + 0.15 * fontScale));
+    return Math.ceil(fontPx * 1.45 + verticalPad);
   }
 
   /**
    * 自動フォーカス時の可視マップ領域（右ドック・朗読字幕を除いた範囲）のインセットを実測する。
-   * 文字サイズ変更によるウィジェット幅・字幕高さの変化も DOM 実寸で自動反映される。
+   * 文字サイズ変更によるウィジェット幅・字幕高さの変化も自動反映される。
+   * 字幕は行数変動で上に寄り過ぎないよう、常に「字幕下端位置＋1行分の高さ」を基準にする。
    */
   public getAutoFocusViewportInsets(narrationEnabled: boolean): AutoFocusViewportInsets {
     const vw = Math.max(1, window.innerWidth);
@@ -544,37 +579,23 @@ export class AtlasUI {
       }
     }
 
-    // 2. 朗読字幕の下端からの占有高さ（朗読中は最大値をホールドして上下のガタつきを防止）
+    // 2. 朗読字幕の下端位置＋1行分のボックス高さ（3〜4行になっても1行分基準で固定）
     let bottomPx = 0;
     if (narrationEnabled) {
+      const isWideLandscape = vw >= 760 && vw > vh;
+      let subtitleBottomMargin = isWideLandscape
+        ? this.lastWideSubtitleBottomPx
+        : this.compactMode
+          ? 104
+          : 140;
       if (this.narrationSubtitle.classList.contains('visible')) {
         const subRect = this.narrationSubtitle.getBoundingClientRect();
         if (subRect.height > 4 && subRect.width > 4) {
-          const measuredBottom = Math.max(0, Math.round(vh - subRect.top));
-          this.stableSubtitleBottomPx = Math.max(this.stableSubtitleBottomPx, measuredBottom);
+          subtitleBottomMargin = Math.max(0, Math.round(vh - subRect.bottom));
         }
       }
-      if (this.stableSubtitleBottomPx > 0) {
-        bottomPx = this.stableSubtitleBottomPx;
-      } else {
-        // 字幕がまだ描画されていない直後は、文字サイズに応じた2行分の想定占有高さを使用
-        const fontScale = this.getFontScale();
-        const isWideLandscape = vw >= 760 && vw > vh;
-        const fontPx = isWideLandscape
-          ? computeWideSubtitleFontPx(this.fontSize, vw)
-          : Math.round(14 * fontScale);
-        const verticalPad = Math.round(26 * (0.85 + 0.15 * fontScale));
-        const estimatedBoxHeight = Math.ceil(fontPx * 1.5 * 2 + verticalPad);
-        const baseBottom = isWideLandscape
-          ? this.lastWideSubtitleBottomPx
-          : this.compactMode
-            ? 104
-            : 140;
-        bottomPx = baseBottom + estimatedBoxHeight;
-      }
-      bottomPx = Math.min(Math.floor(vh * 0.55), Math.max(0, bottomPx));
-    } else {
-      this.stableSubtitleBottomPx = 0;
+      const singleLineHeight = this.computeSingleLineSubtitleHeight(vw, vh);
+      bottomPx = Math.min(Math.floor(vh * 0.45), Math.max(0, subtitleBottomMargin + singleLineHeight));
     }
 
     return { rightPx, bottomPx };
@@ -1447,7 +1468,6 @@ export class AtlasUI {
 
   public setCompactModeState(enabled: boolean): void {
     this.compactMode = enabled;
-    this.stableSubtitleBottomPx = 0;
     this.btnCompactMode.classList.toggle('active', enabled);
     this.btnCompactMode.setAttribute('aria-pressed', enabled ? 'true' : 'false');
     if (enabled) {
@@ -1463,7 +1483,6 @@ export class AtlasUI {
 
   public setFontSizeState(size: FontSizeSetting): void {
     this.fontSize = size;
-    this.stableSubtitleBottomPx = 0;
     if (this.titleFontSizeBar) {
       this.titleFontSizeBar.querySelectorAll<HTMLButtonElement>('button[data-font-size]').forEach((btn) => {
         const active = btn.dataset.fontSize === size;

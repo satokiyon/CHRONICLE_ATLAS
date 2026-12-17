@@ -234,24 +234,15 @@ export class AtlasRenderer {
     this.canvas.height = Math.floor(this.viewH * this.dpr);
   }
 
-  public fitWorld(
-    worldW: number,
-    worldH: number,
-    immediate = false,
-    insets?: AutoFocusViewportInsets
-  ): void {
-    const rightPx = Math.max(0, insets?.rightPx ?? 0);
-    const bottomPx = Math.max(0, insets?.bottomPx ?? 0);
-    const availW = Math.max(200, this.viewW - rightPx);
-    const availH = Math.max(160, this.viewH - bottomPx);
-    const scaleX = availW / worldW;
-    const scaleY = availH / worldH;
+  public fitWorld(worldW: number, worldH: number, immediate = false): void {
+    const scaleX = this.viewW / worldW;
+    const scaleY = this.viewH / worldH;
     const fitZoom = Math.max(0.38, Math.min(scaleX, scaleY) * 0.98);
+    this.targetCamX = worldW * 0.5;
+    this.targetCamY = worldH * 0.5;
     this.targetZoom = fitZoom;
-    this.targetCamX = worldW * 0.5 + rightPx / (2 * fitZoom);
-    this.targetCamY = worldH * 0.5 + bottomPx / (2 * fitZoom);
-    this.activeClampExtraRightPx = rightPx;
-    this.activeClampExtraBottomPx = bottomPx;
+    this.activeClampExtraRightPx = 0;
+    this.activeClampExtraBottomPx = 0;
     if (immediate) {
       this.camX = this.targetCamX;
       this.camY = this.targetCamY;

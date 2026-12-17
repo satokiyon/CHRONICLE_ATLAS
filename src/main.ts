@@ -246,11 +246,6 @@ async function boot(): Promise<void> {
     renderer.panTo(wx, wy, zoom, getAutoFocusInsets());
   }
 
-  function fitAutoFocusOverview(immediate = false): void {
-    if (!sim) return;
-    renderer.fitWorld(sim.map.worldW, sim.map.worldH, immediate, getAutoFocusInsets());
-  }
-
   function realignActiveAutoFocusCamera(): void {
     if (!sim || screen !== 'playing' || pausedByModal || activePointers.size > 0) return;
     if (!isAutoFocusSpotlighting() || !activeNarrationSpotlight) return;
@@ -267,7 +262,7 @@ async function boot(): Promise<void> {
     focused = null;
     focusedByAutoFocus = false;
     if (activePointers.size === 0) {
-      fitAutoFocusOverview(false);
+      renderer.fitWorld(sim.map.worldW, sim.map.worldH, false);
     }
   }
 
@@ -367,7 +362,7 @@ async function boot(): Promise<void> {
     }
 
     if (shouldResetCameraToOverview && activePointers.size === 0) {
-      fitAutoFocusOverview(false);
+      renderer.fitWorld(sim.map.worldW, sim.map.worldH, false);
     }
 
     return changed;
@@ -1104,7 +1099,6 @@ async function boot(): Promise<void> {
       if (!enabled) {
         activeNarrationSpotlight = null;
         userOverrodeCurrentNarration = false;
-        ui.resetStableSubtitleInset();
       }
       updateHudState();
       syncWindowGame();
@@ -1377,7 +1371,6 @@ async function boot(): Promise<void> {
     if (!speaking) {
       activeNarrationSpotlight = null;
       userOverrodeCurrentNarration = false;
-      ui.resetStableSubtitleInset();
     }
     if (sim) {
       updateHudState();
