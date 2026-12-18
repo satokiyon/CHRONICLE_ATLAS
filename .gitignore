@@ -1,2 +1,28 @@
-# Context-mode session temporary files
-.github/context-mode/sessions/
+# Dependencies
+node_modules/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs & caches
+*.log
+npm-debug.log*
+.cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local agent / session temporary files
+.github/context-mode/

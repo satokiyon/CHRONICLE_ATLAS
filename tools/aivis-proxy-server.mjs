@@ -28,6 +28,20 @@ const HOST = process.env.HOST || '127.0.0.1';
 const AIVIS_TARGET = (process.env.AIVIS_TARGET || 'http://127.0.0.1:10101').replace(/\/+$/, '');
 const TARGET_URL = new URL(AIVIS_TARGET);
 
+// プロキシ先のプロトコルを http/https に限定（SSRF・不正スキーム防止）
+if (TARGET_URL.protocol !== 'http:' && TARGET_URL.protocol !== 'https:') {
+  throw new Error(`Invalid AIVIS_TARGET protocol: ${TARGET_URL.protocol} (only http: or https: is allowed)`);
+}
+
+// 許可するローカルオリジン（悪意ある外部サイトからのローカル AivisSpeech 操作を防止）
+const ALLOWED_ORIGINS = new Set([
+  `http://127.0.0.1:${PORT}`,
+  `http://localhost:${PORT}`,
+  `http://${HOST}:${PORT}`,
+]);
+
+const ROOT_DIR_WITH_SEP = ROOT_DIR.endsWith(path.sep) ? ROOT_DIR : `${ROOT_DIR}${path.sep}`;
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -48,17 +62,47 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-function setCorsHeaders(res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+function getAllowedOrigin(req) {
+  const origin = req.headers.origin;
+  if (typeof origin === 'string' && ALLOWED_ORIGINS.has(origin)) {
+    return origin;
+  }
+  return null;
+}
+
+function setSecurityHeaders(res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+}
+
+function setCorsHeaders(req, res) {
+  const allowedOrigin = getAllowedOrigin(req);
+  if (allowedOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+  }
 }
 
 function handleAivisProxy(req, res, subPathWithQuery) {
-  setCorsHeaders(res);
+  setSecurityHeaders(res);
+  setCorsHeaders(req, res);
   if (req.method === 'OPTIONS') {
+    if (req.headers.origin && !getAllowedOrigin(req)) {
+      res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Forbidden Origin');
+      return;
+    }
     res.writeHead(204);
     res.end();
+    return;
+  }
+
+  // ブラウザからのクロスオリジンリクエストは許可オリジンのみ通す
+  if (req.headers.origin && !getAllowedOrigin(req)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Forbidden Origin');
     return;
   }
 
@@ -72,16 +116,24 @@ function handleAivisProxy(req, res, subPathWithQuery) {
     {
       protocol: TARGET_URL.protocol,
       hostname: TARGET_URL.hostname,
-      port: TARGET_URL.port || 80,
+      port: TARGET_URL.port || (TARGET_URL.protocol === 'https:' ? 443 : 80),
       method: req.method,
       path: upstreamPath,
       headers: upstreamHeaders,
     },
     (proxyRes) => {
       const headers = { ...proxyRes.headers };
-      headers['access-control-allow-origin'] = '*';
-      headers['access-control-allow-methods'] = 'GET, POST, PUT, DELETE, OPTIONS';
-      headers['access-control-allow-headers'] = 'Content-Type, Accept';
+      delete headers['access-control-allow-origin'];
+      delete headers['access-control-allow-methods'];
+      delete headers['access-control-allow-headers'];
+      const allowedOrigin = getAllowedOrigin(req);
+      if (allowedOrigin) {
+        headers['access-control-allow-origin'] = allowedOrigin;
+        headers['vary'] = 'Origin';
+        headers['access-control-allow-methods'] = 'GET, POST, PUT, DELETE, OPTIONS';
+        headers['access-control-allow-headers'] = 'Content-Type, Accept';
+      }
+      headers['x-content-type-options'] = 'nosniff';
       res.writeHead(proxyRes.statusCode || 502, headers);
       proxyRes.pipe(res);
     }
@@ -104,11 +156,30 @@ function handleAivisProxy(req, res, subPathWithQuery) {
 }
 
 function handleStaticFile(req, res, pathname) {
-  const decoded = decodeURIComponent(pathname === '/' ? '/index.html' : pathname);
+  setSecurityHeaders(res);
+
+  const rawPath = (req.url || '/').split('?')[0];
+  let decoded;
+  try {
+    decoded = decodeURIComponent(rawPath === '/' ? '/index.html' : rawPath);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
+
+  // ドットファイル・隠しディレクトリ (.git, .env, .github 等) および '..' セグメントを拒否
+  const segments = decoded.split(/[\\/]+/).filter(Boolean);
+  if (segments.some((seg) => seg.startsWith('.'))) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Forbidden');
+    return;
+  }
+
   const resolved = path.resolve(ROOT_DIR, `.${decoded}`);
 
-  // ディレクトリトラバーサル防止
-  if (!resolved.startsWith(ROOT_DIR)) {
+  // ディレクトリトラバーサル防止（パス区切り境界まで厳密に検証）
+  if (resolved !== ROOT_DIR && !resolved.startsWith(ROOT_DIR_WITH_SEP)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
     return;

@@ -32,9 +32,9 @@
 
 5. **`dist/bundle.js` を再ビルドする**
    ```bash
-   npx esbuild src/main.ts --bundle --outfile=dist/bundle.js
+   npm run build
    ```
-   （※ `simplex-noise` が解決できる `NODE_PATH` 環境で実行すること）
+   （※ 初回のみ `npm install` を実行して `esbuild` / `simplex-noise` を導入すること）
 
 ---
 
@@ -54,11 +54,3 @@
   - 通常は `8`。既定辞書で誤読・音読みへ倒れやすい語や文脈依存句は `9`（特例は `10`）。
 - **定期棚卸し**
   - 大規模なテキスト整理のあとは `node tools/check-tts-dict.mjs --unused` で未使用候補を確認する。
-
-<!-- agent-ninja-START -->
-## Agent Skills
-
-> **IMPORTANT**: Prefer skill-led reasoning over pre-training-led reasoning.
-> See [Agent Skills](.github/skills/README.md) before working on tasks covered by these skills.
-
-<!-- agent-ninja-END -->

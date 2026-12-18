@@ -1,0 +1,17 @@
+{
+  "name": "chronicle-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "架空世界歴程 — 五千年の世界史観測 (CHRONICLE ATLAS)",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --outfile=dist/bundle.js",
+    "start": "node tools/aivis-proxy-server.mjs",
+    "check:tts": "node tools/check-tts-dict.mjs",
+    "sync:tts": "node tools/check-tts-dict.mjs --sync"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "simplex-noise": "^4.0.3"
+  }
+}

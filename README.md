@@ -138,11 +138,14 @@ CHRONICLE_ATLAS/
 
 ### ビルド手順
 
-`src/` 配下の TypeScript を編集したあとは、`esbuild` で `dist/bundle.js` を再生成します（外部依存は `src/worldGen.ts` で使用する `simplex-noise` のみです）。
+`src/` 配下の TypeScript を編集したあとは、`npm run build`（`esbuild`）で `dist/bundle.js` を再生成します。
 
 ```bash
-# simplex-noise が解決できる環境で実行
-npx esbuild src/main.ts --bundle --outfile=dist/bundle.js
+# 初回のみ依存パッケージを導入
+npm install
+
+# dist/bundle.js を再ビルド
+npm run build
 ```
 
 ### ユーザー辞書のチェックと JSON 再生成
@@ -167,4 +170,5 @@ node tools/check-tts-dict.mjs --unused
 
 ## ライセンス
 
-同梱ライブラリおよびアセットのライセンスについては [LICENSES.txt](LICENSES.txt) を参照してください。
+- 本プロジェクトのソースコードは [MIT License](LICENSE) のもとで公開されています。
+- 同梱ライブラリおよびアセットのライセンスについては [LICENSES.txt](LICENSES.txt) を参照してください。
