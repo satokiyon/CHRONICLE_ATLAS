@@ -35,9 +35,17 @@
 
 ## 起動方法（クイックスタート）
 
-本リポジトリにはビルド済みの `dist/bundle.js` が含まれているため、**外部パッケージのインストール不要** でそのまま起動できます。
+本リポジトリにはビルド済みの `dist/bundle.js` が含まれているため、**外部パッケージのインストール不要** ですぐに遊べます。  
+まずリポジトリを取得してください（`git clone https://github.com/satokiyon/CHRONICLE_ATLAS.git` または GitHub の **Code → Download ZIP** でダウンロードして展開）。
 
-### 方法1：同梱サーバーで起動（推奨・AivisSpeech プロキシ兼用）
+### 方法1：もっとも簡単（Node.js 不要）— `index.html` をブラウザで直接開く
+
+1. 展開（またはクローン）したフォルダ内にある **`index.html`** をダブルクリックするか、Chrome / Edge / Firefox などのブラウザウィンドウへドラッグ＆ドロップします。
+2. タイトル画面が表示されたらそのままプレイできます（BGM・ブラウザ標準 TTS による朗読・設定や過去世界の自動保存もそのまま動作します）。
+
+> ※ ローカルの **AivisSpeech Engine** と連携して朗読させたい場合は、ブラウザの CORS 制約を回避するため下の **方法2** で起動してください。
+
+### 方法2：AivisSpeech Engine 連携を使う場合（同梱サーバーで起動）
 
 Node.js がインストールされていれば、同梱のローカルサーバーを起動するだけでアプリ配信と AivisSpeech Engine の CORS 回避プロキシが同時に立ち上がります。
 
@@ -56,9 +64,9 @@ node tools/aivis-proxy-server.mjs
 $env:PORT=8787; $env:AIVIS_TARGET="http://127.0.0.1:10101"; node tools/aivis-proxy-server.mjs
 ```
 
-### 方法2：任意の静的 HTTP サーバーで起動
+### 方法3：任意の静的 HTTP サーバーで起動
 
-ブラウザ標準 TTS のみで遊ぶ場合や、AivisSpeech Engine 側で CORS を許可している場合は、任意の静的サーバーでも起動できます。
+AivisSpeech Engine 側で CORS を許可している場合や、ローカル HTTP サーバー経由で配信したい場合は、任意の静的サーバーでも起動できます。
 
 ```bash
 # Python の場合

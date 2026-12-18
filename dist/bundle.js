@@ -9181,7 +9181,13 @@
         pCtx.drawImage(tc, Math.max(0, map.worldW - 3), Math.max(0, map.worldH - 3), 1, 1, 1, 1, 1, 1);
         const d = pCtx.getImageData(0, 0, 2, 2).data;
         return d[3] < 200 || d[7] < 200 || d[11] < 200 || d[15] < 200;
-      } catch {
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "SecurityError") {
+          return false;
+        }
+        if (err && typeof err === "object" && "name" in err && err.name === "SecurityError") {
+          return false;
+        }
         return true;
       }
     }
