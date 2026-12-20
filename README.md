@@ -3,6 +3,9 @@
 大河のほとりに芽生えた文明が、興隆と戦争、科学と魔法、世界的脅威との共闘や天変地異を経て五千年の歴史を紡ぐ、架空世界地図シミュレーション＆年代記観測 Web アプリです。  
 チルな時代別 BGM と音声朗読（TTS）により、ラジオ感覚で世界の歴史を見守ることもできます。
 
+- **概要紹介ページ（GitHub Pages）**: https://satokiyon.github.io/CHRONICLE_ATLAS/
+- **ブラウザで今すぐプレイ**: https://satokiyon.github.io/CHRONICLE_ATLAS/play/
+
 ---
 
 ## スクリーンショット
@@ -34,6 +37,15 @@
 ---
 
 ## 起動方法（クイックスタート）
+
+### オンラインで遊ぶ（インストール不要・もっとも手軽）
+
+GitHub Pages 上でそのままブラウザプレイできます（BGM・ブラウザ標準 TTS・自動保存対応）。
+
+- 概要ページ: https://satokiyon.github.io/CHRONICLE_ATLAS/
+- ブラウザで直接起動: https://satokiyon.github.io/CHRONICLE_ATLAS/play/
+
+### ローカル PC で遊ぶ
 
 本リポジトリにはビルド済みの `dist/bundle.js` が含まれているため、**外部パッケージのインストール不要** ですぐに遊べます。  
 まずリポジトリを取得してください（`git clone https://github.com/satokiyon/CHRONICLE_ATLAS.git` または GitHub の **Code → Download ZIP** でダウンロードして展開）。
