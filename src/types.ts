@@ -822,7 +822,21 @@ export type NarrationVoicePresetId =
   | 'historian'
   | 'midnight_dj';
 
-export type TtsEngineId = 'browser' | 'google_cloud' | 'gemini' | 'aivisspeech';
+export type TtsEngineId = 'chibi_tts' | 'browser' | 'google_cloud' | 'gemini' | 'aivisspeech';
+
+export type ChibiTtsVoiceId = 'shizuka' | 'kasumi' | 'mio' | 'genbu' | 'oboro' | 'yamato';
+
+export type ChibiTtsToneId = 'standard' | 'dignified' | 'gentle' | 'clear';
+
+export type ChibiTtsLoadState = 'idle' | 'loading' | 'ready' | 'error' | 'unsupported';
+
+export interface ChibiTtsStatus {
+  supported: boolean;
+  state: ChibiTtsLoadState;
+  progress: number;
+  lastError: string | null;
+  availableVoices: string[];
+}
 
 export interface AivisSpeechStyleOption {
   speakerName: string;
@@ -871,6 +885,7 @@ export type GoogleCloudVoiceId =
 export type GoogleCloudVoiceSelection = 'auto' | GoogleCloudVoiceId;
 
 export const TTS_ENGINE_LABELS: Record<TtsEngineId, string> = {
+  chibi_tts: 'chibi-tts (内蔵AI)',
   browser: 'ブラウザ標準',
   google_cloud: 'Google Cloud TTS',
   gemini: 'Gemini TTS',
@@ -1103,6 +1118,9 @@ export interface GameHandle {
     narrationEnabled: boolean;
     narrationPreset: NarrationVoicePresetId;
     ttsEngine: TtsEngineId;
+    ttsChibiVoice: ChibiTtsVoiceId;
+    ttsChibiTone: ChibiTtsToneId;
+    ttsChibiStatus: ChibiTtsStatus;
     ttsGoogleCloudVoice: GoogleCloudVoiceSelection;
     ttsAivisSpeechUrl: string;
     ttsAivisSpeechSpeaker: AivisSpeechSpeakerSelection;
@@ -1174,6 +1192,8 @@ export interface GameHandle {
   setNarrationEnabled(enabled: boolean): boolean;
   setNarrationPreset(preset: NarrationVoicePresetId): void;
   setTtsEngine(engine: TtsEngineId): void;
+  setChibiVoice(voice: ChibiTtsVoiceId): void;
+  setChibiTone(tone: ChibiTtsToneId): void;
   setGoogleCloudVoice(voice: GoogleCloudVoiceSelection): void;
   setAivisSpeechUrl(url: string): void;
   setAivisSpeechSpeaker(speaker: AivisSpeechSpeakerSelection): void;

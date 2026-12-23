@@ -34,20 +34,31 @@ jobs:
       - name: Build application bundle
         run: npm run build
 
+      - name: Prepare chibi-tts Web runtime
+        run: node tools/prepare-web-chibi.mjs
+
       - name: Assemble GitHub Pages site
         run: |
           rm -rf _site
-          mkdir -p _site/assets/fonts _site/play/dist _site/play/assets
+          mkdir -p _site/assets/fonts _site/play/dist _site/play/assets _site/play/chibi
 
           # 概要説明ページとスクリーンショットをサイトルートへ配置
           cp -R docs/. _site/
           cp -R assets/fonts/. _site/assets/fonts/
 
-          # アプリ本体を /play/ へ配置
+          # アプリ本体と chibi-tts ランタイム・モデルを /play/ へ配置
           cp index.html _site/play/index.html
           cp dist/bundle.js _site/play/dist/bundle.js
           cp -R assets/. _site/play/assets/
+          cp -R chibi/. _site/play/chibi/
           cp LICENSES.txt _site/play/LICENSES.txt
+
+          # chibi-tts 必須アセットの存在検証
+          test -f _site/play/chibi/chibi_tts_worker.mjs
+          test -f _site/play/chibi/models/model_manifest.json
+          test -f _site/play/chibi/models/suiko-chibi-tts-int4.gguf
+          test -f _site/play/chibi/runtime/dist/tts/web/simd/chibi_tts_bg.wasm
+          test -f _site/play/chibi/runtime/dist/yomi/web/simd/chibi_yomi_bg.wasm
 
           # Jekyll 処理を無効化
           touch _site/.nojekyll

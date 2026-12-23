@@ -5589,13 +5589,14 @@
             <option value="historian">声: 歴史家風</option>
             <option value="midnight_dj">声: 深夜ラジオDJ</option>
           </select>
-          <select id="tts-engine-select" class="hud-voice-select" aria-label="朗読TTSエンジン" title="朗読に使用するTTSエンジンを選択（Google Cloud TTS / Gemini TTS / AivisSpeech はローカルPC実行が必要）">
+          <select id="tts-engine-select" class="hud-voice-select" aria-label="朗読TTSエンジン" title="朗読に使用するTTSエンジンを選択（標準は内蔵AIの chibi-tts）">
+            <option value="chibi_tts">TTS: chibi-tts (内蔵AI)</option>
             <option value="browser">TTS: ブラウザ標準</option>
             <option value="google_cloud">TTS: Google Cloud</option>
             <option value="gemini">TTS: Gemini TTS</option>
             <option value="aivisspeech">TTS: AivisSpeech</option>
           </select>
-          <button class="atlas-btn tts-settings-btn" id="btn-tts-settings" aria-expanded="false" title="Google Cloud TTS / Gemini TTS のAPIキー設定とテスト朗読">🔑 TTS設定</button>
+          <button class="atlas-btn tts-settings-btn" id="btn-tts-settings" aria-expanded="false" title="TTSエンジン・話者・APIキー設定とテスト朗読">🎙 TTS設定</button>
         </div>
         <button class="atlas-btn" id="btn-audio">BGM: ON</button>
         <label class="bgm-vol-wrap" title="BGM音量">
@@ -5769,20 +5770,48 @@
       <div>
         <div class="event-filter-section-label">使用する音声エンジン</div>
         <div class="tts-engine-pills" id="tts-engine-pills" role="group" aria-label="TTSエンジン選択">
-          <button type="button" class="tts-engine-pill active" data-tts-engine="browser">ブラウザ標準</button>
+          <button type="button" class="tts-engine-pill active" data-tts-engine="chibi_tts">chibi-tts<br>(内蔵AI)</button>
+          <button type="button" class="tts-engine-pill" data-tts-engine="browser">ブラウザ標準</button>
           <button type="button" class="tts-engine-pill" data-tts-engine="google_cloud">Google Cloud<br>TTS</button>
           <button type="button" class="tts-engine-pill" data-tts-engine="gemini">Gemini TTS</button>
           <button type="button" class="tts-engine-pill" data-tts-engine="aivisspeech">AivisSpeech<br>(ローカル)</button>
         </div>
         <div class="tts-local-notice" id="tts-local-notice" role="note">
-          <div class="tts-local-notice-title">⚠ ローカルPC実行が必要です（Google Cloud / Gemini / AivisSpeech）</div>
+          <div class="tts-local-notice-title">⚠ 外部API / ローカルサーバーが必要です（Google Cloud / Gemini / AivisSpeech）</div>
           <div class="tts-local-notice-body">
-            Google Cloud TTS・Gemini TTS・ローカル AivisSpeech は、オンラインプレビュー環境からは直接実行できません。ローカルPC上で実行してご利用ください。
+            Google Cloud TTS・Gemini TTS・AivisSpeech はAPIキーまたはローカル起動が必要です。chibi-tts (内蔵AI) とブラウザ標準はそのまま利用できます。
           </div>
         </div>
       </div>
 
-      <div id="tts-browser-note" class="event-filter-note">
+      <div id="tts-chibi-section" class="tts-key-section">
+        <div class="event-filter-section-label">chibi-tts 話者（内蔵AI音声・デフォルト: shizuka）</div>
+        <div class="tts-key-row">
+          <select id="tts-chibi-voice-select" class="atlas-select" style="flex:1; min-width:0; font-size:11.5px; padding:4px 8px;" aria-label="chibi-tts 話者選択">
+            <option value="shizuka">女性：shizuka（落ち着いた大人の声・標準）</option>
+            <option value="kasumi">女性：kasumi（ささやく柔らかな声・夜更け向き）</option>
+            <option value="mio">女性：mio（若く澄んだ声）</option>
+            <option value="genbu">男性：genbu（渋く深みのある声・歴史語り向き）</option>
+            <option value="oboro">男性：oboro（ささやく静かな声・夜更け向き）</option>
+            <option value="yamato">男性：yamato（若く明瞭な声）</option>
+          </select>
+          <button type="button" class="atlas-btn" id="btn-tts-chibi-preview" style="padding:4px 8px; font-size:11px; white-space:nowrap;">🔊 試聴</button>
+        </div>
+        <div class="event-filter-section-label" style="margin-top:4px;">chibi-tts 朗読トーン</div>
+        <div class="tts-key-row">
+          <select id="tts-chibi-tone-select" class="atlas-select" style="flex:1; min-width:0; font-size:11.5px; padding:4px 8px;" aria-label="chibi-tts 朗読トーン選択">
+            <option value="standard">標準（自然な朗読）</option>
+            <option value="dignified">落ち着いた語り（やや低め・重厚）</option>
+            <option value="gentle">穏やか・静か（抑揚控えめ・夜更け向き）</option>
+            <option value="clear">くっきり朗読（やや明るめ・明瞭）</option>
+          </select>
+        </div>
+        <div class="event-filter-note" id="tts-chibi-model-status" style="margin:2px 0 0 0; font-size:10.5px;">
+          ブラウザ内 WebAssembly で動作する軽量ニューラル日本語音声です（APIキー不要・共通誤読防止辞書を自動適用）。
+        </div>
+      </div>
+
+      <div id="tts-browser-note" class="event-filter-note" style="display: none;">
         端末・ブラウザ内蔵の日本語音声（Web Speech API）を使用します。APIキー不要でオンラインプレビュー上でもすぐに朗読できます。より自然な日本語・読み間違いの少ない朗読には、ローカルPC環境で Google Cloud TTS や Gemini TTS をお選びください。
       </div>
 

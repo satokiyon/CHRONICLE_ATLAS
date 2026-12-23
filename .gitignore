@@ -26,3 +26,6 @@ desktop.ini
 
 # Local agent / session temporary files
 .github/context-mode/
+
+# Generated chibi-tts WASM/JS runtime (prepared via npm run prepare:chibi)
+chibi/runtime/

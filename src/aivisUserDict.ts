@@ -1,11 +1,10 @@
 /**
- 
- * CHRONICLE ATLAS 用 AivisSpeech Engine（VOICEVOX互換）ユーザー辞書定義。
+ * CHRONICLE ATLAS 用 全TTS共通 誤読防止マスター辞書定義（SSOT）。
  *
  * - AivisSpeech Engine 接続時に GET /user_dict と照合し、未登録語のみを自動登録する。
  * - http://127.0.0.1:10101/setting から手動インポート可能な JSON 出力にも対応。
- * - 未同期・同期失敗時は同じ定義をひらがなへ変換し、jaPronunciation.ts の
- *   フォールバック辞書として自動利用する。
+ * - chibi-tts / ブラウザ標準 / Google Cloud TTS / Gemini TTS / AivisSpeech 未同期時は、
+ *   同じ定義をひらがなへ変換して jaPronunciation.ts の共通前処理辞書として自動利用する。
  */
 
 export type AivisUserDictWordType = 'PROPER_NOUN' | 'COMMON_NOUN' | 'VERB' | 'ADJECTIVE' | 'SUFFIX';
@@ -614,7 +613,7 @@ const RAW_AIVIS_USER_DICT: ReadonlyArray<RawEntry> = [
   ['哨戒', 'ショウカイ', 0, 'COMMON_NOUN', 8],
   ['兵站', 'ヘイタン', 0, 'COMMON_NOUN', 8],
   ['屯田', 'トンデン', 0, 'COMMON_NOUN', 8],
-  ['殿軍', 'デングン', 0, 'COMMON_NOUN', 8],
+  ['殿軍', 'シンガリグン', 0, 'COMMON_NOUN', 9],
   ['軍閥', 'グンバツ', 0, 'COMMON_NOUN', 8],
   ['割拠', 'カッキョ', 1, 'COMMON_NOUN', 8],
   ['戒厳令', 'カイゲンレイ', 3, 'COMMON_NOUN', 8],

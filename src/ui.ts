@@ -1,10 +1,13 @@
 import {
   DEFAULT_AIVISSPEECH_USER_ADJUSTMENTS,
+  DEFAULT_CHIBI_TONE,
+  DEFAULT_CHIBI_VOICE,
   NARRATION_VOICE_PRESETS,
   resolveAivisSpeechEffectiveParams,
   sanitizeAivisSpeechAdjustments,
   type NarrationSubtitleState,
 } from './audio';
+import { CHIBI_VOICE_OPTIONS } from './ttsProviders';
 import { getGreatPersonClassLabel, getHeroRoleCategory, getWorldEraName } from './civData';
 import { HERO_BOOK_STYLE_LABELS, HERO_BOOK_STYLE_ORNAMENTS } from './heroBiography';
 import { MAX_YEAR, type WorldSimulation } from './simulation';
@@ -30,6 +33,9 @@ import {
   type AivisSpeechUserAdjustments,
   type AncientRuin,
   type AutoFocusViewportInsets,
+  type ChibiTtsStatus,
+  type ChibiTtsToneId,
+  type ChibiTtsVoiceId,
   type DivineMiracleChoice,
   type EventCategory,
   type EventFilterGroupId,
@@ -91,6 +97,8 @@ export interface UICallbacks {
   onDisableAutoFocus: () => void;
   onSetNarrationPreset: (preset: NarrationVoicePresetId) => void;
   onSetTtsEngine: (engine: TtsEngineId) => void;
+  onSetChibiVoice: (voice: ChibiTtsVoiceId) => void;
+  onSetChibiTone: (tone: ChibiTtsToneId) => void;
   onSetGoogleCloudVoice: (voice: GoogleCloudVoiceSelection) => void;
   onSetAivisSpeechUrl: (url: string) => void;
   onSetAivisSpeechSpeaker: (speaker: AivisSpeechSpeakerSelection) => void;
@@ -168,6 +176,11 @@ export class AtlasUI {
   private ttsSettingsPopover = document.getElementById('tts-settings-popover')!;
   private ttsEnginePills = document.getElementById('tts-engine-pills')!;
   private ttsLocalNotice = document.getElementById('tts-local-notice');
+  private ttsChibiSection = document.getElementById('tts-chibi-section')!;
+  private ttsChibiVoiceSelect = document.getElementById('tts-chibi-voice-select') as HTMLSelectElement;
+  private btnTtsChibiPreview = document.getElementById('btn-tts-chibi-preview')!;
+  private ttsChibiToneSelect = document.getElementById('tts-chibi-tone-select') as HTMLSelectElement;
+  private ttsChibiModelStatus = document.getElementById('tts-chibi-model-status')!;
   private ttsBrowserNote = document.getElementById('tts-browser-note')!;
   private ttsGoogleVoiceSection = document.getElementById('tts-google-voice-section')!;
   private ttsGoogleVoiceSelect = document.getElementById('tts-google-voice-select') as HTMLSelectElement;
@@ -192,7 +205,17 @@ export class AtlasUI {
   private ttsStatusMsg = document.getElementById('tts-status-msg')!;
   private btnTtsTest = document.getElementById('btn-tts-test')!;
   private ttsSettingsPopoverOpen = false;
-  private ttsEngine: TtsEngineId = 'browser';
+  private ttsEngine: TtsEngineId = 'chibi_tts';
+  private ttsChibiVoice: ChibiTtsVoiceId = DEFAULT_CHIBI_VOICE;
+  private ttsChibiTone: ChibiTtsToneId = DEFAULT_CHIBI_TONE;
+  private ttsChibiStatus: ChibiTtsStatus = {
+    supported: true,
+    state: 'idle',
+    progress: 0,
+    lastError: null,
+    availableVoices: ['shizuka', 'kasumi', 'mio', 'genbu', 'oboro', 'yamato'],
+  };
+  private ttsChibiVoicesSignature = '';
   private ttsGoogleCloudVoice: GoogleCloudVoiceSelection = 'auto';
   private ttsPresetId: NarrationVoicePresetId = 'deep_male';
   private ttsGoogleCloudApiKey = '';
@@ -824,6 +847,18 @@ export class AtlasUI {
       const engine = btn.dataset.ttsEngine as TtsEngineId;
       this.cb.onPlayClick();
       this.cb.onSetTtsEngine(engine);
+    });
+    this.ttsChibiVoiceSelect.addEventListener('change', () => {
+      this.cb.onPlayClick();
+      this.cb.onSetChibiVoice(this.ttsChibiVoiceSelect.value as ChibiTtsVoiceId);
+    });
+    this.ttsChibiToneSelect.addEventListener('change', () => {
+      this.cb.onPlayClick();
+      this.cb.onSetChibiTone(this.ttsChibiToneSelect.value as ChibiTtsToneId);
+    });
+    this.btnTtsChibiPreview.addEventListener('click', () => {
+      this.cb.onPlayClick();
+      this.cb.onTestTts();
     });
     this.ttsGoogleVoiceSelect.addEventListener('change', () => {
       this.cb.onPlayClick();
@@ -1622,6 +1657,9 @@ export class AtlasUI {
 
   public updateTtsSettingsState(state: {
     engine: TtsEngineId;
+    chibiVoice?: ChibiTtsVoiceId;
+    chibiTone?: ChibiTtsToneId;
+    chibiStatus?: ChibiTtsStatus;
     googleCloudVoice: GoogleCloudVoiceSelection;
     aivisSpeechUrl?: string;
     aivisSpeechSpeaker?: AivisSpeechSpeakerSelection;
@@ -1646,6 +1684,9 @@ export class AtlasUI {
     skippedRequests?: number;
   }): void {
     this.ttsEngine = state.engine;
+    if (state.chibiVoice) this.ttsChibiVoice = state.chibiVoice;
+    if (state.chibiTone) this.ttsChibiTone = state.chibiTone;
+    if (state.chibiStatus) this.ttsChibiStatus = state.chibiStatus;
     this.ttsGoogleCloudVoice = state.googleCloudVoice;
     if (typeof state.aivisSpeechUrl === 'string') this.ttsAivisSpeechUrl = state.aivisSpeechUrl;
     if (typeof state.aivisSpeechSpeaker === 'string') this.ttsAivisSpeechSpeaker = state.aivisSpeechSpeaker;
@@ -1730,8 +1771,10 @@ export class AtlasUI {
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
+    const isChibi = engine === 'chibi_tts';
     const isCloudKeyEngine = engine === 'google_cloud' || engine === 'gemini';
     const isAivis = engine === 'aivisspeech';
+    const isExternalLocalRequired = isCloudKeyEngine || isAivis;
     const isNonBrowser = engine !== 'browser';
     const activeKey =
       engine === 'google_cloud'
@@ -1741,8 +1784,32 @@ export class AtlasUI {
           : '';
     const hasKey = activeKey.trim().length > 0;
 
-    this.ttsLocalNotice?.classList.toggle('highlighted', isNonBrowser);
-    this.ttsBrowserNote.style.display = isNonBrowser ? 'none' : '';
+    this.ttsLocalNotice?.classList.toggle('highlighted', isExternalLocalRequired);
+    this.ttsChibiSection.style.display = isChibi ? 'flex' : 'none';
+    if (isChibi) {
+      this.syncChibiVoiceOptions();
+      if (this.ttsChibiVoiceSelect.value !== this.ttsChibiVoice) {
+        this.ttsChibiVoiceSelect.value = this.ttsChibiVoice;
+      }
+      if (this.ttsChibiToneSelect.value !== this.ttsChibiTone) {
+        this.ttsChibiToneSelect.value = this.ttsChibiTone;
+      }
+      const st = this.ttsChibiStatus;
+      if (!st.supported || st.state === 'unsupported') {
+        this.ttsChibiModelStatus.textContent =
+          '⚠ この環境は chibi-tts（WebAssembly SIMD / https・localhost）非対応のため、ブラウザ標準TTSへ自動フォールバックします。';
+      } else if (st.state === 'loading') {
+        this.ttsChibiModelStatus.textContent = `⏳ 内蔵AI音声モデルを読み込み中... ${st.progress}%（初回のみ数秒かかります）`;
+      } else if (st.state === 'ready') {
+        this.ttsChibiModelStatus.textContent = `✓ 内蔵AI音声モデル準備完了（${st.availableVoices.length}話者利用可能・全TTS共通誤読防止辞書を自動適用）`;
+      } else if (st.state === 'error') {
+        this.ttsChibiModelStatus.textContent = `⚠ モデル読み込みエラー: ${st.lastError || '不明なエラー'}（ブラウザ標準TTSへ自動フォールバック）`;
+      } else {
+        this.ttsChibiModelStatus.textContent =
+          'ブラウザ内 WebAssembly で動作する軽量ニューラル日本語音声です（APIキー不要・全TTS共通誤読防止辞書を自動適用）。';
+      }
+    }
+    this.ttsBrowserNote.style.display = engine === 'browser' ? '' : 'none';
     this.ttsGoogleVoiceSection.style.display = engine === 'google_cloud' ? 'flex' : 'none';
     if (engine === 'google_cloud' && this.ttsGoogleVoiceSelect.value !== this.ttsGoogleCloudVoice) {
       this.ttsGoogleVoiceSelect.value = this.ttsGoogleCloudVoice;
@@ -1784,7 +1851,7 @@ export class AtlasUI {
     }
 
     // HUDボタンの表示状態を更新
-    this.btnTtsSettings.classList.toggle('active', (isCloudKeyEngine && hasKey) || isAivis);
+    this.btnTtsSettings.classList.toggle('active', (isCloudKeyEngine && hasKey) || isAivis || isChibi);
     this.btnTtsSettings.classList.toggle('needs-key', isCloudKeyEngine && !hasKey);
     if (isCloudKeyEngine && !hasKey) {
       this.btnTtsSettings.textContent = '🔑 APIキー未設定';
@@ -1795,6 +1862,15 @@ export class AtlasUI {
     } else if (isAivis) {
       this.btnTtsSettings.textContent =
         this.ttsAivisSpeechSpeakers.length > 0 ? '🎙 Aivis接続済' : '🎙 Aivis設定';
+    } else if (isChibi) {
+      const st = this.ttsChibiStatus;
+      if (st.state === 'loading') {
+        this.btnTtsSettings.textContent = `⏳ AI音声 ${st.progress}%`;
+      } else if (st.state === 'ready') {
+        this.btnTtsSettings.textContent = `🎙 ${this.ttsChibiVoice}`;
+      } else {
+        this.btnTtsSettings.textContent = '🎙 TTS設定';
+      }
     } else {
       this.btnTtsSettings.textContent = '🔑 TTS設定';
     }
@@ -1811,17 +1887,34 @@ export class AtlasUI {
     this.ttsStatusMsg.classList.remove('warn', 'ok');
     if (this.ttsAivisSpeechLoading && isAivis) {
       this.ttsStatusMsg.textContent = '⏳ AivisSpeech Engine から話者一覧を取得中...';
+    } else if (isChibi && this.ttsChibiStatus.state === 'loading') {
+      this.ttsStatusMsg.textContent = `⏳ chibi-tts モデルを読み込み中... ${this.ttsChibiStatus.progress}%`;
     } else if (this.ttsSynthesizing && isNonBrowser) {
       if (engine === 'gemini') {
         this.ttsStatusMsg.textContent = '⏳ Gemini TTS で音声を合成中...（初回は10〜30秒ほどかかる場合があります）';
       } else if (isAivis) {
         this.ttsStatusMsg.textContent = '⏳ AivisSpeech で音声を合成中...';
+      } else if (isChibi) {
+        this.ttsStatusMsg.textContent = `⏳ chibi-tts (${this.ttsChibiVoice}) で音声を合成中...`;
       } else {
         this.ttsStatusMsg.textContent = '⏳ Google Cloud TTS で音声を合成中...';
       }
     } else if (this.ttsFallbackReason) {
       this.ttsStatusMsg.textContent = `⚠ ${this.ttsFallbackReason}`;
       this.ttsStatusMsg.classList.add('warn');
+    } else if (isChibi && (!this.ttsChibiStatus.supported || this.ttsChibiStatus.state === 'unsupported')) {
+      this.ttsStatusMsg.textContent = '⚠ chibi-tts 非対応環境のためブラウザ標準TTSにフォールバックします';
+      this.ttsStatusMsg.classList.add('warn');
+    } else if (isChibi && this.ttsChibiStatus.state === 'error') {
+      this.ttsStatusMsg.textContent = `⚠ chibi-tts エラー: ${this.ttsChibiStatus.lastError || '読み込み失敗'}`;
+      this.ttsStatusMsg.classList.add('warn');
+    } else if (isChibi) {
+      if (this.ttsChibiStatus.state === 'ready') {
+        this.ttsStatusMsg.textContent = `✓ chibi-tts (${this.ttsChibiVoice}) 準備完了${optSuffix}`;
+        this.ttsStatusMsg.classList.add('ok');
+      } else {
+        this.ttsStatusMsg.textContent = `chibi-tts (${this.ttsChibiVoice}) 待機中（初回朗読または試聴で自動読み込み）`;
+      }
     } else if (isAivis && this.ttsAivisSpeechError) {
       this.ttsStatusMsg.textContent = `⚠ ${this.ttsAivisSpeechError}`;
       this.ttsStatusMsg.classList.add('warn');
@@ -1844,6 +1937,29 @@ export class AtlasUI {
       this.ttsStatusMsg.classList.add('ok');
     } else {
       this.ttsStatusMsg.textContent = 'ステータス: ブラウザ標準TTSを使用中';
+    }
+  }
+
+  private syncChibiVoiceOptions(): void {
+    const avail = this.ttsChibiStatus.availableVoices;
+    const sig = avail.join(',');
+    if (sig === this.ttsChibiVoicesSignature) return;
+    this.ttsChibiVoicesSignature = sig;
+    const availSet = new Set(avail);
+    const filtered = CHIBI_VOICE_OPTIONS.filter((opt) => availSet.size === 0 || availSet.has(opt.id));
+    const list = filtered.length > 0 ? filtered : CHIBI_VOICE_OPTIONS;
+    const sel = this.ttsChibiVoiceSelect;
+    sel.innerHTML = '';
+    for (const opt of list) {
+      const el = document.createElement('option');
+      el.value = opt.id;
+      el.textContent = opt.label;
+      sel.appendChild(el);
+    }
+    if (list.some((o) => o.id === this.ttsChibiVoice)) {
+      sel.value = this.ttsChibiVoice;
+    } else {
+      sel.value = list[0].id;
     }
   }
 

@@ -1,5 +1,8 @@
+import { isChibiTtsSupported, sharedChibiTtsClient } from './chibiTtsClient';
 import { EraBgmEngine } from './eraBgm';
 import {
+  insertHalfWidthSpacePauses,
+  normalizeJapaneseForTts,
   stripDecorativeSymbolsAndBrokenSurrogates,
   stripStatDeltaParentheticals,
   toJapaneseSpeechReading,
@@ -8,6 +11,8 @@ import {
   computeAivisTargetInterSegmentGapSec,
   DEFAULT_AIVISSPEECH_BASE_URL,
   DEFAULT_AIVISSPEECH_USER_ADJUSTMENTS,
+  DEFAULT_CHIBI_TONE,
+  DEFAULT_CHIBI_VOICE,
   fetchAivisSpeechSpeakers,
   formatTtsNetworkOrUnknownError,
   formatTtsPlaybackError,
@@ -15,6 +20,8 @@ import {
   getExternalVoiceSummary,
   GOOGLE_CLOUD_TTS_TIMEOUT_MS,
   initializeAivisSpeechSpeaker,
+  isValidChibiTone,
+  isValidChibiVoice,
   isValidGoogleCloudVoice,
   isValidTtsEngine,
   measureWavEdgeSilenceSec,
@@ -22,6 +29,7 @@ import {
   normalizeApiKey,
   resolveAivisSpeechEffectiveParams,
   resolveAivisSpeechStyle,
+  resolveChibiTtsParams,
   sanitizeAivisSpeechAdjustments,
   serializeAivisSpeechAdjustments,
   syncAivisSpeechUserDict,
@@ -39,6 +47,9 @@ import {
   type AivisSpeechSpeakerSelection,
   type AivisSpeechStyleOption,
   type AivisSpeechUserAdjustments,
+  type ChibiTtsStatus,
+  type ChibiTtsToneId,
+  type ChibiTtsVoiceId,
   type ChronicleEvent,
   type EraBgmStyle,
   type FontSizeSetting,
@@ -51,11 +62,17 @@ import {
 export {
   DEFAULT_AIVISSPEECH_BASE_URL,
   DEFAULT_AIVISSPEECH_USER_ADJUSTMENTS,
+  DEFAULT_CHIBI_TONE,
+  DEFAULT_CHIBI_VOICE,
   getExternalVoiceSummary,
+  isChibiTtsSupported,
+  isValidChibiTone,
+  isValidChibiVoice,
   isValidGoogleCloudVoice,
   isValidTtsEngine,
   normalizeAivisSpeechBaseUrl,
   resolveAivisSpeechEffectiveParams,
+  resolveChibiTtsParams,
   sanitizeAivisSpeechAdjustments,
 };
 
@@ -603,7 +620,9 @@ export class AtlasAudio {
   private speechUnlocked = false;
   private speechBlockedByAutoplay = false;
   private failedVoiceNames = new Set<string>();
-  private ttsEngine: TtsEngineId = 'browser';
+  private ttsEngine: TtsEngineId = isChibiTtsSupported() ? 'chibi_tts' : 'browser';
+  private chibiVoice: ChibiTtsVoiceId = DEFAULT_CHIBI_VOICE;
+  private chibiTone: ChibiTtsToneId = DEFAULT_CHIBI_TONE;
   private googleCloudVoice: GoogleCloudVoiceSelection = 'auto';
   private googleCloudApiKey = '';
   private geminiApiKey = '';
@@ -651,6 +670,9 @@ export class AtlasAudio {
   constructor() {
     this.initSpeechVoices();
     this.bindMobileGestureUnlock();
+    sharedChibiTtsClient.addStatusListener(() => {
+      this.onTtsStatusChange?.();
+    });
   }
 
   /**
@@ -1323,8 +1345,51 @@ export class AtlasAudio {
         this.ttsAbortController = null;
       }
       this.inFlightTtsKey = null;
+      if (engine === 'chibi_tts' && isChibiTtsSupported()) {
+        sharedChibiTtsClient.warmup();
+      }
       this.onTtsStatusChange?.();
     }
+  }
+
+  public getChibiVoice(): ChibiTtsVoiceId {
+    return this.chibiVoice;
+  }
+
+  public setChibiVoice(voice: ChibiTtsVoiceId, previewIfEnabled = false): void {
+    if (!isValidChibiVoice(voice)) return;
+    if (this.chibiVoice !== voice) {
+      this.chibiVoice = voice;
+      this.lastTtsFallbackReason = null;
+      this.onTtsStatusChange?.();
+    }
+    if (previewIfEnabled && this.ttsEngine === 'chibi_tts') {
+      this.previewCurrentNarrationVoice();
+    }
+  }
+
+  public getChibiTone(): ChibiTtsToneId {
+    return this.chibiTone;
+  }
+
+  public setChibiTone(tone: ChibiTtsToneId, previewIfEnabled = false): void {
+    if (!isValidChibiTone(tone)) return;
+    if (this.chibiTone !== tone) {
+      this.chibiTone = tone;
+      this.lastTtsFallbackReason = null;
+      this.onTtsStatusChange?.();
+    }
+    if (previewIfEnabled && this.ttsEngine === 'chibi_tts') {
+      this.previewCurrentNarrationVoice();
+    }
+  }
+
+  public getChibiStatus(): ChibiTtsStatus {
+    return sharedChibiTtsClient.getStatus();
+  }
+
+  public warmupChibiTts(): boolean {
+    return sharedChibiTtsClient.warmup();
   }
 
   public getGoogleCloudVoice(): GoogleCloudVoiceSelection {
@@ -1566,6 +1631,15 @@ export class AtlasAudio {
   }
 
   public getTtsActiveVoiceSummary(): string {
+    if (this.ttsEngine === 'chibi_tts') {
+      return getExternalVoiceSummary(
+        'chibi_tts',
+        this.narrationPresetId,
+        this.googleCloudVoice,
+        null,
+        this.chibiVoice
+      );
+    }
     if (this.ttsEngine === 'browser') {
       const info = this.getActiveNarrationVoiceInfo();
       return info.voiceName ? `ブラウザ標準 (${info.voiceName})` : 'ブラウザ標準 (日本語)';
@@ -1722,8 +1796,8 @@ export class AtlasAudio {
 
   private triggerVoicePreview(preset: NarrationVoicePreset, immediate = false): void {
     const isExternalConfigured = this.ttsEngine !== 'browser' && this.hasConfiguredApiKey(this.ttsEngine);
-    // ローカルの AivisSpeech は無料・低遅延のためクラウド用の人工デバウンスを挟まず即時再生する
-    if (this.ttsEngine === 'aivisspeech') {
+    // ローカルの AivisSpeech / 内蔵 chibi-tts は無料・低遅延のためクラウド用の人工デバウンスを挟まず即時再生する
+    if (this.ttsEngine === 'aivisspeech' || this.ttsEngine === 'chibi_tts') {
       this.speakNow(preset.previewText, 5, undefined, true);
       return;
     }
@@ -2352,6 +2426,11 @@ export class AtlasAudio {
     this.stopActiveExternalAudio();
     const token = ++this.speechToken;
 
+    if (this.ttsEngine === 'chibi_tts') {
+      void this.speakWithChibiTtsPipeline(text, priority, ev, token);
+      return;
+    }
+
     if (this.ttsEngine === 'aivisspeech') {
       void this.speakWithAivisSpeechPipeline(text, priority, ev, token);
       return;
@@ -2374,6 +2453,256 @@ export class AtlasAudio {
       this.onTtsStatusChange?.();
     }
     this.speakWithBrowserTts(text, priority, ev, token, false);
+  }
+
+  /**
+   * 内蔵 chibi-tts (WASM SIMD / Web Worker) 向けの文単位分割＆先読みパイプライン再生。
+   * - 全TTS共通の誤読防止マスター辞書（normalizeJapaneseForTts mode: 'neural'）を適用してから合成する。
+   * - 初回モデルロード中に発話要求が来た場合はロード完了を待って chibi-tts で再生し、
+   *   非対応環境・タイムアウト・エラー時のみブラウザ標準 TTS へ自動フォールバックする。
+   */
+  private async speakWithChibiTtsPipeline(
+    text: string,
+    priority: number,
+    ev: ChronicleEvent | undefined,
+    token: number
+  ): Promise<void> {
+    const preset = NARRATION_VOICE_PRESETS[this.narrationPresetId];
+    const voice = this.chibiVoice;
+    const tone = this.chibiTone;
+
+    this.lastSpokenText = text;
+    this.lastSpokenReading = toJapaneseSpeechReading(text, { mode: 'neural' }).spokenText || text;
+    this.currentNarratedEvent = ev ?? null;
+    this.isSpeaking = true;
+    this.duckBgmVolume();
+    this.clearSubtitleState(true);
+    this.onNarrationStateChange?.(true);
+    if (ev) {
+      this.onNarrationEventStart?.(ev);
+    }
+
+    const ac = new AbortController();
+    const prefetchAc = new AbortController();
+    this.ttsAbortController = ac;
+    this.aivisPrefetchAbortController = prefetchAc;
+
+    const fallbackToBrowser = (err: unknown, remainingText: string) => {
+      if (this.ttsAbortController === ac) this.ttsAbortController = null;
+      if (this.aivisPrefetchAbortController === prefetchAc) this.aivisPrefetchAbortController = null;
+      try {
+        prefetchAc.abort();
+      } catch {
+        // 無視
+      }
+      this.ttsSynthesizing = false;
+      if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+        this.onTtsStatusChange?.();
+        return;
+      }
+      const detail = err instanceof Error ? err.message : String(err || '合成エラー');
+      this.lastTtsFallbackReason = `chibi-tts (${detail}) のためブラウザ標準TTSへフォールバック`;
+      this.onTtsStatusChange?.();
+      this.speakWithBrowserTts(remainingText || text, priority, ev, token, true);
+    };
+
+    if (!isChibiTtsSupported()) {
+      fallbackToBrowser(
+        new Error('非対応環境（WebAssembly SIMD または https / localhost が必要）'),
+        text
+      );
+      return;
+    }
+
+    const chibiParams = resolveChibiTtsParams(this.narrationPresetId, tone, this.nightMode);
+    const voiceVariant = `${voice}#${tone}#s${chibiParams.speed.toFixed(2)}`;
+    const segments = splitAivisSpeechSegments(text);
+    if (segments.length === 0) {
+      this.ttsSynthesizing = false;
+      this.clearSubtitleState(true);
+      this.isSpeaking = false;
+      this.advanceQueueOrRestore();
+      return;
+    }
+
+    type SegmentFetchOutcome =
+      | { ok: true; audio: SynthesizedAudioResult }
+      | { ok: false; error: unknown };
+
+    const fetchSegment = async (
+      segText: string,
+      signal: AbortSignal,
+      isPrefetch: boolean
+    ): Promise<SegmentFetchOutcome> => {
+      const cacheKey = TtsAudioCache.buildKey(
+        'chibi_tts',
+        this.narrationPresetId,
+        this.nightMode,
+        segText,
+        voiceVariant
+      );
+      const cached = this.ttsAudioCache.get(cacheKey);
+      if (cached) {
+        if (!isPrefetch) {
+          this.ttsCacheHits++;
+          this.onTtsStatusChange?.();
+        }
+        return { ok: true, audio: cached };
+      }
+
+      const normalized = insertHalfWidthSpacePauses(
+        normalizeJapaneseForTts(segText, { mode: 'neural' })
+      );
+      if (!normalized) {
+        return { ok: false, error: new Error('朗読テキストが空です') };
+      }
+
+      try {
+        if (!isPrefetch) {
+          this.ttsSynthesizing = true;
+          this.ttsApiRequestCount++;
+          this.onTtsStatusChange?.();
+        } else {
+          this.ttsApiRequestCount++;
+        }
+        const audio = await sharedChibiTtsClient.synthesize({
+          text: normalized,
+          voice,
+          speed: chibiParams.speed,
+          pitchShift: chibiParams.pitchShift,
+          pitchRange: chibiParams.pitchRange,
+          volumeScale: chibiParams.volumeScale,
+          seed: 0,
+          signal,
+        });
+        if (this.ttsEngine === 'chibi_tts' && this.chibiVoice === voice && this.chibiTone === tone) {
+          this.ttsAudioCache.set(cacheKey, audio);
+        }
+        return { ok: true, audio };
+      } catch (err) {
+        return { ok: false, error: err };
+      } finally {
+        if (!isPrefetch) {
+          this.ttsSynthesizing = false;
+          this.onTtsStatusChange?.();
+        }
+      }
+    };
+
+    const nowMs = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const gapParams = { pauseLengthScale: 1.0 };
+
+    let currentOutcome: SegmentFetchOutcome = await fetchSegment(segments[0], ac.signal, false);
+    let lastTrailingSilenceSec = 0.04;
+
+    for (let i = 0; i < segments.length; i++) {
+      if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+        return;
+      }
+
+      if (!currentOutcome.ok) {
+        const remainingText = segments.slice(i).join('');
+        fallbackToBrowser(currentOutcome.error, remainingText);
+        return;
+      }
+
+      if (this.lastTtsFallbackReason !== null) {
+        this.lastTtsFallbackReason = null;
+        this.onTtsStatusChange?.();
+      }
+
+      const currentSilence = measureWavEdgeSilenceSec(currentOutcome.audio.audioData);
+      const currentTrailingSec = currentSilence?.trailingSilenceSec ?? 0.04;
+      lastTrailingSilenceSec = currentTrailingSec;
+
+      // 再生と並行して次文（最終文なら次キューイベントの1文目）を先読み合成
+      let nextPromise: Promise<SegmentFetchOutcome> | null = null;
+      if (i + 1 < segments.length) {
+        nextPromise = fetchSegment(segments[i + 1], prefetchAc.signal, true);
+      } else if (this.narrationQueue.length > 0) {
+        const nextEvText = this.narrationQueue[0]?.text;
+        if (nextEvText) {
+          const nextFirstSeg = splitAivisSpeechSegments(nextEvText)[0];
+          if (nextFirstSeg) {
+            void fetchSegment(nextFirstSeg, prefetchAc.signal, true);
+          }
+        }
+      }
+
+      try {
+        await this.playAivisSpeechSegmentBuffer(
+          currentOutcome.audio.audioData,
+          currentOutcome.audio.mimeType,
+          currentOutcome.audio.volumeScale,
+          segments[i],
+          text,
+          preset,
+          token
+        );
+      } catch (playErr) {
+        if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+          return;
+        }
+        const remainingText = segments.slice(i).join('');
+        this.lastTtsFallbackReason = `${formatTtsPlaybackError(playErr)}のためブラウザ標準TTSへフォールバック`;
+        this.onTtsStatusChange?.();
+        this.speakWithBrowserTts(remainingText || text, priority, ev, token, true);
+        return;
+      }
+
+      if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+        return;
+      }
+
+      if (nextPromise) {
+        const segEndedAt = nowMs();
+        const nextOutcome = await nextPromise;
+        if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+          return;
+        }
+        if (nextOutcome.ok) {
+          const elapsedWaitSec = Math.max(0, (nowMs() - segEndedAt) / 1000);
+          const nextSilence = measureWavEdgeSilenceSec(nextOutcome.audio.audioData);
+          const nextLeadingSec = nextSilence?.leadingSilenceSec ?? 0.03;
+          const targetGapSec = computeAivisTargetInterSegmentGapSec(
+            segments[i],
+            gapParams,
+            this.nightMode
+          );
+          const remainingWaitSec = targetGapSec - (currentTrailingSec + elapsedWaitSec + nextLeadingSec);
+          if (remainingWaitSec >= 0.015) {
+            await this.waitAivisSegmentPause(Math.round(remainingWaitSec * 1000), token);
+            if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+              return;
+            }
+          }
+        }
+        currentOutcome = nextOutcome;
+      }
+    }
+
+    if (token !== this.speechToken) return;
+    this.clearSpeechTimers();
+    this.stopActiveExternalAudio();
+    this.clearSubtitleState(true);
+
+    if (this.narrationQueue.length > 0 && this.narrationEnabled && !this.muted) {
+      const lastTargetGapSec = computeAivisTargetInterSegmentGapSec(
+        segments[segments.length - 1],
+        gapParams,
+        this.nightMode
+      );
+      const eventBoundaryWaitSec = lastTargetGapSec - (lastTrailingSilenceSec + 0.03);
+      if (eventBoundaryWaitSec >= 0.015) {
+        await this.waitAivisSegmentPause(Math.round(eventBoundaryWaitSec * 1000), token);
+        if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+          return;
+        }
+      }
+    }
+
+    this.isSpeaking = false;
+    this.advanceQueueOrRestore();
   }
 
   /**

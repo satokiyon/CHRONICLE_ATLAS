@@ -572,7 +572,7 @@
     ["\u54E8\u6212", "\u30B7\u30E7\u30A6\u30AB\u30A4", 0, "COMMON_NOUN", 8],
     ["\u5175\u7AD9", "\u30D8\u30A4\u30BF\u30F3", 0, "COMMON_NOUN", 8],
     ["\u5C6F\u7530", "\u30C8\u30F3\u30C7\u30F3", 0, "COMMON_NOUN", 8],
-    ["\u6BBF\u8ECD", "\u30C7\u30F3\u30B0\u30F3", 0, "COMMON_NOUN", 8],
+    ["\u6BBF\u8ECD", "\u30B7\u30F3\u30AC\u30EA\u30B0\u30F3", 0, "COMMON_NOUN", 9],
     ["\u8ECD\u95A5", "\u30B0\u30F3\u30D0\u30C4", 0, "COMMON_NOUN", 8],
     ["\u5272\u62E0", "\u30AB\u30C3\u30AD\u30E7", 1, "COMMON_NOUN", 8],
     ["\u6212\u53B3\u4EE4", "\u30AB\u30A4\u30B2\u30F3\u30EC\u30A4", 3, "COMMON_NOUN", 8],
@@ -855,1041 +855,6 @@
       (e) => [e.surface, katakanaToHiragana(e.pronunciation)]
     );
   }
-
-  // src/types.ts
-  var EVENT_CATEGORY_LABELS = {
-    world_era: "\u6642\u4EE3\u306E\u5E55\u958B\u3051\u30FB\u7D42\u7109",
-    war: "\u6226\u4E89\u30FB\u95D8\u4E89",
-    growth: "\u5EFA\u56FD\u30FB\u767A\u5C55",
-    industry_primary: "\u7B2C\u4E00\u6B21\u7523\u696D",
-    industry_secondary: "\u7B2C\u4E8C\u6B21\u7523\u696D",
-    industry_tertiary: "\u7B2C\u4E09\u6B21\u7523\u696D",
-    industry_quaternary: "\u7B2C\u56DB\u6B21\u7523\u696D",
-    economy_politics: "\u7D4C\u6E08\u30FB\u653F\u6CBB\u5B66",
-    revolution_decline: "\u9769\u547D\u30FB\u5206\u88C2\u30FB\u8870\u9000",
-    invention: "\u767A\u660E\u30FB\u5175\u5668\u5DE5\u5B66",
-    academia_culture: "\u5B66\u8853\u30FB\u6587\u5B66\u30FB\u6B74\u53F2",
-    folklore_occult: "\u4F1D\u8AAC\u30FB\u795E\u8A71\u30FB\u4F1D\u627F\u30FB\u6C11\u4FD7",
-    religion_art: "\u5B97\u6559\u30FB\u82B8\u8853",
-    science_magic: "\u79D1\u5B66\u30FB\u5DE5\u5B66\u30FB\u9B54\u6CD5",
-    tragedy_comedy: "\u60B2\u5287\u30FB\u559C\u5287",
-    hero_betrayal: "\u5049\u4EBA\u30FB\u88CF\u5207\u308A",
-    evolution: "\u751F\u7269\u9032\u5316\u30FB\u7570\u5909",
-    diplomacy: "\u5916\u4EA4\u30FB\u540C\u76DF\u30FB\u7D71\u5408",
-    global_crisis: "\u4E16\u754C\u7684\u8105\u5A01\u30FB\u5171\u95D8"
-  };
-  var EVENT_CATEGORY_COLORS = {
-    world_era: "#8f6224",
-    war: "#a63429",
-    growth: "#2e6f4e",
-    industry_primary: "#4d7c3f",
-    industry_secondary: "#8c552b",
-    industry_tertiary: "#2d7873",
-    industry_quaternary: "#3f5894",
-    economy_politics: "#2b6e58",
-    revolution_decline: "#9e3a2e",
-    invention: "#1f7a7a",
-    academia_culture: "#435e8a",
-    folklore_occult: "#6d437a",
-    religion_art: "#8a528a",
-    science_magic: "#2c688a",
-    tragedy_comedy: "#b06d27",
-    hero_betrayal: "#b5862e",
-    evolution: "#3e7a48",
-    diplomacy: "#4a6b82",
-    global_crisis: "#7a2255"
-  };
-  var ALL_EVENT_CATEGORIES = [
-    "world_era",
-    "war",
-    "growth",
-    "industry_primary",
-    "industry_secondary",
-    "industry_tertiary",
-    "industry_quaternary",
-    "economy_politics",
-    "revolution_decline",
-    "invention",
-    "academia_culture",
-    "folklore_occult",
-    "religion_art",
-    "science_magic",
-    "tragedy_comedy",
-    "hero_betrayal",
-    "evolution",
-    "diplomacy",
-    "global_crisis"
-  ];
-  var EVENT_FILTER_GROUPS = [
-    {
-      id: "military",
-      label: "\u8ECD\u4E8B\u30FB\u6226\u4E71",
-      shortLabel: "\u8ECD\u4E8B",
-      icon: "\u2694",
-      color: "#a63429",
-      description: "\u6226\u4E89\u30FB\u95D8\u4E89\u3001\u9769\u547D\u30FB\u5206\u88C2\u30FB\u8870\u9000",
-      categories: ["war", "revolution_decline"]
-    },
-    {
-      id: "politics",
-      label: "\u653F\u6CBB\u30FB\u5916\u4EA4",
-      shortLabel: "\u653F\u6CBB",
-      icon: "\u{1F3DB}",
-      color: "#2b6e58",
-      description: "\u5EFA\u56FD\u30FB\u767A\u5C55\u3001\u5916\u4EA4\u30FB\u540C\u76DF\u30FB\u7D71\u5408\u3001\u7D4C\u6E08\u30FB\u653F\u6CBB\u5B66",
-      categories: ["growth", "diplomacy", "economy_politics"]
-    },
-    {
-      id: "industry",
-      label: "\u7523\u696D\u30FB\u7D4C\u6E08",
-      shortLabel: "\u7523\u696D",
-      icon: "\u2692",
-      color: "#4d7c3f",
-      description: "\u7B2C\u4E00\u6B21\u301C\u7B2C\u56DB\u6B21\u7523\u696D\u306E\u767A\u5C55",
-      categories: [
-        "industry_primary",
-        "industry_secondary",
-        "industry_tertiary",
-        "industry_quaternary"
-      ]
-    },
-    {
-      id: "heroes",
-      label: "\u5049\u4EBA\u30FB\u4EBA\u7269",
-      shortLabel: "\u5049\u4EBA",
-      icon: "\u2605",
-      color: "#b5862e",
-      description: "\u82F1\u96C4\u30FB\u5947\u624D\u30FB\u5929\u624D\u306E\u767B\u5834\u3001\u88CF\u5207\u308A\u3001\u60B2\u5287\u30FB\u559C\u5287\u3001\u4EBA\u7269\u30A4\u30D9\u30F3\u30C8",
-      categories: ["hero_betrayal", "tragedy_comedy"],
-      includePersonTagged: true
-    },
-    {
-      id: "culture",
-      label: "\u6587\u5316\u30FB\u5B97\u6559\u30FB\u5B66\u8853",
-      shortLabel: "\u6587\u5316",
-      icon: "\u{1F4D6}",
-      color: "#435e8a",
-      description: "\u5B66\u8853\u30FB\u6587\u5B66\u3001\u5B97\u6559\u30FB\u82B8\u8853\u3001\u4F1D\u8AAC\u30FB\u795E\u8A71\u30FB\u4F1D\u627F\u30FB\u6C11\u4FD7\u3001\u79D1\u5B66\u30FB\u9B54\u6CD5\u30FB\u767A\u660E",
-      categories: ["academia_culture", "religion_art", "folklore_occult", "science_magic", "invention"]
-    },
-    {
-      id: "crisis_era",
-      label: "\u8105\u5A01\u30FB\u7570\u5909\u30FB\u6642\u4EE3",
-      shortLabel: "\u8105\u5A01\u30FB\u6642\u4EE3",
-      icon: "\u2604",
-      color: "#7a2255",
-      description: "\u6642\u4EE3\u306E\u5E55\u958B\u3051\u30FB\u7D42\u7109\u3001\u4E16\u754C\u7684\u8105\u5A01\u30FB\u5171\u95D8\u3001\u751F\u7269\u9032\u5316\u30FB\u7570\u5909",
-      categories: ["world_era", "global_crisis", "evolution"]
-    }
-  ];
-  var EVENT_FILTER_PRESETS = [
-    { id: "all", label: "\u3059\u3079\u3066", groups: ["military", "politics", "industry", "heroes", "culture", "crisis_era"] },
-    { id: "military_politics", label: "\u8ECD\u4E8B\u30FB\u653F\u6CBB", groups: ["military", "politics"] },
-    { id: "industry", label: "\u7523\u696D\u30D5\u30A9\u30FC\u30AB\u30B9", groups: ["industry"] },
-    { id: "heroes", label: "\u82F1\u96C4\u306E\u307F", groups: ["heroes"] },
-    { id: "culture", label: "\u6587\u5316\u30FB\u5B66\u8853", groups: ["culture"] },
-    { id: "crisis_era", label: "\u8105\u5A01\u30FB\u6642\u4EE3", groups: ["crisis_era"] }
-  ];
-  function categoriesForFilterGroups(groups) {
-    const set = /* @__PURE__ */ new Set();
-    for (const gid of groups) {
-      const def = EVENT_FILTER_GROUPS.find((g) => g.id === gid);
-      if (def) {
-        for (const c of def.categories) set.add(c);
-      }
-    }
-    return [...set];
-  }
-  function matchesEventFilter(ev, enabledCategories) {
-    if (enabledCategories.has(ev.category)) return true;
-    if (ev.personId && enabledCategories.has("hero_betrayal")) return true;
-    return false;
-  }
-  var CRISIS_COERCION_LABELS = {
-    tribute: "\u671D\u8CA2\u30FB\u8CC7\u6E90\u643E\u53D6",
-    puppet_rule: "\u5080\u5121\u7D71\u6CBB\u30FB\u5360\u9818",
-    conversion: "\u601D\u60F3\u30FB\u4FE1\u4EF0\u306E\u5F37\u5236\u6539\u5B97"
-  };
-  var GENRE_LABELS = {
-    historical: "\u6B74\u53F2\u7CFB",
-    fantasy: "\u30D5\u30A1\u30F3\u30BF\u30B8\u30FC",
-    scifi: "SF\u30FB\u9B54\u5C0E\u6280\u8853"
-  };
-  var GREAT_PERSON_CLASS_LABELS = {
-    hero: "\u82F1\u96C4",
-    maverick: "\u5947\u624D",
-    genius: "\u5929\u624D"
-  };
-  var HERO_ROLE_CATEGORY_LABELS = {
-    hero: "\u82F1\u96C4\uFF08\u56FD\u5BB6\u30FB\u8ECD\u4E8B\uFF09",
-    maverick: "\u5947\u624D\uFF08\u5B97\u6559\u30FB\u82B8\u8853\uFF09",
-    genius: "\u5929\u624D\uFF08\u79D1\u5B66\u30FB\u9B54\u5C0E\u30FB\u4ED6\uFF09"
-  };
-  var MYTHIC_DAWN_END_YEAR_MIN = 200;
-  var MYTHIC_DAWN_END_YEAR_MAX = 700;
-  var MYTHIC_DAWN_END_YEAR = 700;
-  var ERA_BGM_STYLE_LABELS = {
-    chill_lofi: "\u30C1\u30EB\u30FB\u30ED\u30FC\u30D5\u30A1\u30A4",
-    dungeon_synth: "\u30C0\u30F3\u30B8\u30E7\u30F3\u30B7\u30F3\u30BB",
-    quiet_classical: "\u9759\u304B\u306A\u30AF\u30E9\u30B7\u30C3\u30AF",
-    ambient_cosmic: "\u30A2\u30F3\u30D3\u30A8\u30F3\u30C8\u30FB\u5B87\u5B99"
-  };
-  var FONT_SIZE_SCALE_MAP = {
-    normal: 1,
-    large: 1.2,
-    xlarge: 1.42,
-    xxlarge: 1.75,
-    xxxlarge: 2.15,
-    max: 2.6
-  };
-  var FONT_SIZE_SCALED_VALUES = [
-    "large",
-    "xlarge",
-    "xxlarge",
-    "xxxlarge",
-    "max"
-  ];
-  function isValidFontSizeSetting(val) {
-    return val in FONT_SIZE_SCALE_MAP;
-  }
-  function computeWideSubtitleFontPx(size, viewportWidth) {
-    switch (size) {
-      case "max":
-        return Math.min(54, Math.max(38, viewportWidth * 0.04));
-      case "xxxlarge":
-        return Math.min(44, Math.max(32, viewportWidth * 0.0335));
-      case "xxlarge":
-        return Math.min(36, Math.max(27, viewportWidth * 0.0275));
-      case "xlarge":
-        return Math.min(30, Math.max(23, viewportWidth * 0.0225));
-      case "large":
-        return Math.min(25, Math.max(20, viewportWidth * 0.019));
-      default:
-        return Math.min(21, Math.max(17, viewportWidth * 0.0155));
-    }
-  }
-  var GRAPH_METRICS_ORDER = [
-    "power",
-    "population",
-    "techLevel",
-    "magicLevel",
-    "cultureLevel",
-    "militaryPower",
-    "economyLevel",
-    "politicsLevel"
-  ];
-  function formatHistoricalYear(year) {
-    const y = Math.round(year);
-    if (y < 0) return `\u7D00\u5143\u524D${Math.abs(y)}\u5E74`;
-    return `\u7D00\u5143${y}\u5E74`;
-  }
-  var STAT_RANK_TIERS = [
-    { rank: "E", tierLabel: "\u521D\u6B69", min: 0, max: 40, color: "#7d6c56" },
-    { rank: "D", tierLabel: "\u9ECE\u660E", min: 40, max: 100, color: "#5b7d4e" },
-    { rank: "C", tierLabel: "\u767A\u5C55", min: 100, max: 200, color: "#2d7873" },
-    { rank: "B", tierLabel: "\u5148\u9032", min: 200, max: 350, color: "#2c6496" },
-    { rank: "A", tierLabel: "\u5F37\u56FD", min: 350, max: 550, color: "#764799" },
-    { rank: "S", tierLabel: "\u8987\u6A29", min: 550, max: 800, color: "#bf7d19" },
-    { rank: "SS", tierLabel: "\u8D85\u8D8A", min: 800, max: 999, color: "#b52f28" }
-  ];
-  var NATION_STAT_MAX = 999;
-  function getNationStatRank(value) {
-    const v = Math.max(0, Math.min(NATION_STAT_MAX, Math.round(value)));
-    const tierCount = STAT_RANK_TIERS.length;
-    for (let i = 0; i < tierCount; i++) {
-      const t = STAT_RANK_TIERS[i];
-      const isLast = i === tierCount - 1;
-      if (v < t.max || isLast) {
-        const span = Math.max(1, t.max - t.min);
-        const localFrac = Math.max(0, Math.min(1, (v - t.min) / span));
-        const gaugePct = Math.min(100, Math.max(2, (i + localFrac) / tierCount * 100));
-        const next = isLast ? null : STAT_RANK_TIERS[i + 1];
-        return {
-          rank: t.rank,
-          tierLabel: t.tierLabel,
-          color: t.color,
-          gaugePct,
-          nextRank: next ? next.rank : null,
-          nextThreshold: next ? next.min : null
-        };
-      }
-    }
-    return {
-      rank: "SS",
-      tierLabel: "\u8D85\u8D8A",
-      color: "#b52f28",
-      gaugePct: 100,
-      nextRank: null,
-      nextThreshold: null
-    };
-  }
-
-  // src/eraBgm.ts
-  var LOFI_PROGRESSIONS = [
-    // Warm jazz-lofi maj7 -> vi7 -> ii9 -> V13sus
-    [
-      [0, 4, 7, 11, 14],
-      [9, 12, 16, 19, 23],
-      [2, 5, 9, 12, 16],
-      [7, 12, 14, 17, 21]
-    ],
-    // Dreamy IVmaj7 -> iii7 -> ii7 -> Imaj9
-    [
-      [5, 9, 12, 16, 19],
-      [4, 7, 11, 14, 19],
-      [2, 5, 9, 12, 16],
-      [0, 4, 7, 11, 14]
-    ],
-    // Mellow minor-9th nocturnal drift: i9 -> VI7 -> iv9 -> v7
-    [
-      [0, 3, 7, 10, 14],
-      [8, 12, 15, 19, 22],
-      [5, 8, 12, 15, 19],
-      [7, 10, 14, 17, 22]
-    ],
-    // Cozy add9 / suspended Rhodes cycle
-    [
-      [0, 2, 7, 11, 16],
-      [5, 7, 12, 16, 19],
-      [9, 12, 14, 19, 23],
-      [7, 11, 14, 17, 21]
-    ]
-  ];
-  var DUNGEON_SYNTH_PROGRESSIONS = [
-    // Dorian medieval cathedral pad: i -> IV -> VII -> i(add9)
-    [
-      [0, 7, 12, 15, 19],
-      [5, 9, 12, 17, 21],
-      [10, 14, 17, 22, 26],
-      [0, 7, 14, 15, 19]
-    ],
-    // Aeolian ancient forest / ruin: i -> VI -> III -> VII
-    [
-      [0, 7, 12, 15, 19],
-      [8, 12, 15, 20, 24],
-      [3, 7, 10, 15, 19],
-      [10, 14, 17, 22, 26]
-    ],
-    // Open-fifth mystic shrine: i5 -> iv(add9) -> bVI(maj7) -> v5
-    [
-      [0, 7, 12, 19],
-      [5, 12, 14, 17, 20],
-      [8, 12, 15, 19, 24],
-      [7, 14, 19, 22]
-    ],
-    // Gentle Lydian-minor mythic wanderer
-    [
-      [0, 7, 10, 14, 19],
-      [2, 9, 12, 17, 21],
-      [8, 12, 15, 19, 22],
-      [5, 12, 15, 19]
-    ]
-  ];
-  var QUIET_CLASSICAL_PROGRESSIONS = [
-    // Gymnopedie-inspired slow major7/minor7 nocturne
-    [
-      [0, 7, 11, 16, 19],
-      [5, 12, 16, 21, 24],
-      [2, 9, 12, 17, 21],
-      [7, 11, 14, 19, 23]
-    ],
-    // Delicate chamber strings & harp: I -> vi -> IV -> I/5
-    [
-      [0, 4, 7, 12, 16],
-      [9, 12, 16, 21, 24],
-      [5, 9, 12, 17, 21],
-      [7, 12, 16, 19, 24]
-    ],
-    // Impressionist Debussy-like sus2 / maj9
-    [
-      [0, 2, 7, 11, 14],
-      [4, 7, 11, 14, 18],
-      [9, 11, 16, 19, 23],
-      [5, 7, 12, 16, 19]
-    ],
-    // Wistful minor nocturne: i -> VII -> VI -> Vsus4
-    [
-      [0, 3, 7, 12, 14],
-      [10, 14, 17, 22, 26],
-      [8, 12, 15, 20, 24],
-      [7, 12, 14, 19, 22]
-    ]
-  ];
-  var AMBIENT_COSMIC_PROGRESSIONS = [
-    // Floating Lydian starfield: Imaj9(#11) -> II/I -> vi9 -> IVmaj7
-    [
-      [0, 7, 11, 14, 18],
-      [2, 9, 14, 18, 21],
-      [9, 12, 16, 19, 23],
-      [5, 12, 16, 19, 24]
-    ],
-    // Deep ocean / orbital drift: open suspended intervals
-    [
-      [0, 7, 14, 19, 24],
-      [5, 12, 19, 21, 26],
-      [7, 14, 19, 23, 28],
-      [2, 9, 14, 19, 21]
-    ],
-    // Warm crystal shimmer: Imaj7 -> Vadd9 -> vi11 -> IVmaj9
-    [
-      [0, 4, 11, 14, 19],
-      [7, 11, 14, 18, 21],
-      [9, 12, 14, 19, 23],
-      [5, 9, 12, 16, 19]
-    ],
-    // Ethereal pentatonic cloud drift
-    [
-      [0, 7, 12, 16, 21],
-      [4, 11, 16, 19, 23],
-      [5, 12, 17, 21, 24],
-      [7, 14, 19, 21, 26]
-    ]
-  ];
-  var SCALES_BY_STYLE = {
-    chill_lofi: [
-      [0, 2, 4, 7, 9, 11, 14],
-      [0, 3, 5, 7, 10, 12, 14],
-      [0, 2, 4, 7, 9, 12, 16]
-    ],
-    dungeon_synth: [
-      [0, 2, 3, 5, 7, 9, 10, 12],
-      // Dorian
-      [0, 2, 3, 5, 7, 8, 10, 12],
-      // Aeolian
-      [0, 2, 3, 7, 8, 12, 14]
-      // Soft modal pentatonic
-    ],
-    quiet_classical: [
-      [0, 2, 4, 5, 7, 9, 11, 12],
-      [0, 2, 4, 7, 9, 11, 14, 16],
-      [0, 2, 3, 5, 7, 8, 10, 12]
-    ],
-    ambient_cosmic: [
-      [0, 2, 4, 6, 7, 9, 11, 12],
-      // Lydian
-      [0, 2, 4, 7, 9, 12, 14, 16],
-      [0, 2, 5, 7, 9, 12, 14]
-    ]
-  };
-  function hashEraId(str) {
-    let h = 2166136261 >>> 0;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619) >>> 0;
-    }
-    return h >>> 0;
-  }
-  function midiToFreq(midi) {
-    return 440 * Math.pow(2, (midi - 69) / 12);
-  }
-  function buildEraBgmProfile(eraId, style) {
-    const h = hashEraId(eraId || "mythic_dawn_age");
-    const warmKeys = [48, 50, 52, 53, 55, 57, 50, 53, 55, 57];
-    const rootMidi = warmKeys[h % warmKeys.length];
-    const scales = SCALES_BY_STYLE[style];
-    const melodyScale = scales[(h >>> 4) % scales.length];
-    const variant = (h >>> 12) % 16;
-    if (style === "chill_lofi") {
-      const prog2 = LOFI_PROGRESSIONS[(h >>> 8) % LOFI_PROGRESSIONS.length];
-      return {
-        eraId,
-        style,
-        styleLabel: ERA_BGM_STYLE_LABELS[style],
-        rootMidi,
-        progression: prog2,
-        melodyScale,
-        barSec: 3.6 + (h >>> 16) % 5 * 0.28,
-        // 3.6s .. 4.72s per chord
-        warmthHz: 1180 + (h >>> 20) % 5 * 90,
-        // 1180..1540 Hz warm Rhodes rolloff
-        detuneCents: 3 + (h >>> 24) % 4,
-        melodyDensity: 0.55,
-        hasSubDrone: false,
-        hasShimmer: false,
-        hasVinylAir: true,
-        variant
-      };
-    }
-    if (style === "dungeon_synth") {
-      const prog2 = DUNGEON_SYNTH_PROGRESSIONS[(h >>> 8) % DUNGEON_SYNTH_PROGRESSIONS.length];
-      return {
-        eraId,
-        style,
-        styleLabel: ERA_BGM_STYLE_LABELS[style],
-        rootMidi: Math.max(45, rootMidi - 2),
-        // Slightly deeper warm medieval register
-        progression: prog2,
-        melodyScale,
-        barSec: 4.8 + (h >>> 16) % 5 * 0.35,
-        // 4.8s .. 6.2s slow cathedral swells
-        warmthHz: 740 + (h >>> 20) % 5 * 65,
-        // 740..1000 Hz velvet analog pad
-        detuneCents: 5 + (h >>> 24) % 4,
-        melodyDensity: 0.48,
-        hasSubDrone: true,
-        hasShimmer: false,
-        hasVinylAir: false,
-        variant
-      };
-    }
-    if (style === "quiet_classical") {
-      const prog2 = QUIET_CLASSICAL_PROGRESSIONS[(h >>> 8) % QUIET_CLASSICAL_PROGRESSIONS.length];
-      return {
-        eraId,
-        style,
-        styleLabel: ERA_BGM_STYLE_LABELS[style],
-        rootMidi,
-        progression: prog2,
-        melodyScale,
-        barSec: 4 + (h >>> 16) % 5 * 0.3,
-        // 4.0s .. 5.2s rubato chamber feel
-        warmthHz: 1320 + (h >>> 20) % 5 * 95,
-        // 1320..1700 Hz felt piano & harp warmth
-        detuneCents: 2 + (h >>> 24) % 3,
-        melodyDensity: 0.65,
-        hasSubDrone: false,
-        hasShimmer: false,
-        hasVinylAir: false,
-        variant
-      };
-    }
-    const prog = AMBIENT_COSMIC_PROGRESSIONS[(h >>> 8) % AMBIENT_COSMIC_PROGRESSIONS.length];
-    return {
-      eraId,
-      style,
-      styleLabel: ERA_BGM_STYLE_LABELS[style],
-      rootMidi,
-      progression: prog,
-      melodyScale,
-      barSec: 5.8 + (h >>> 16) % 5 * 0.45,
-      // 5.8s .. 7.6s floating cosmic breath
-      warmthHz: 880 + (h >>> 20) % 5 * 80,
-      // 880..1200 Hz dreamy cosmic haze
-      detuneCents: 4 + (h >>> 24) % 5,
-      melodyDensity: 0.42,
-      hasSubDrone: true,
-      hasShimmer: true,
-      hasVinylAir: false,
-      variant
-    };
-  }
-  var EraBgmEngine = class {
-    ctx;
-    compressor;
-    dryBus;
-    delayNode;
-    delayFeedback;
-    delayFilter;
-    delayWet;
-    slots;
-    activeSlotIdx = 0;
-    currentProfile;
-    running = false;
-    nightMode = false;
-    barIndex = 0;
-    stepTimer = null;
-    vinylBuffer = null;
-    constructor(ctx, destination, initialEraId = "mythic_dawn_age", initialStyle = "dungeon_synth") {
-      this.ctx = ctx;
-      this.currentProfile = buildEraBgmProfile(initialEraId, initialStyle);
-      this.compressor = ctx.createDynamicsCompressor();
-      this.compressor.threshold.value = -16;
-      this.compressor.knee.value = 24;
-      this.compressor.ratio.value = 3;
-      this.compressor.attack.value = 0.08;
-      this.compressor.release.value = 0.45;
-      this.compressor.connect(destination);
-      this.dryBus = ctx.createGain();
-      this.dryBus.gain.value = 0.85;
-      this.dryBus.connect(this.compressor);
-      this.delayNode = ctx.createDelay(1.5);
-      this.delayNode.delayTime.value = 0.44;
-      this.delayFilter = ctx.createBiquadFilter();
-      this.delayFilter.type = "lowpass";
-      this.delayFilter.frequency.value = 1050;
-      this.delayFilter.Q.value = 0.5;
-      this.delayFeedback = ctx.createGain();
-      this.delayFeedback.gain.value = 0.34;
-      this.delayWet = ctx.createGain();
-      this.delayWet.gain.value = 0.36;
-      this.delayNode.connect(this.delayFilter);
-      this.delayFilter.connect(this.delayFeedback);
-      this.delayFeedback.connect(this.delayNode);
-      this.delayFilter.connect(this.delayWet);
-      this.delayWet.connect(this.compressor);
-      const makeSlot = (initialGain) => {
-        const g = ctx.createGain();
-        g.gain.value = initialGain;
-        g.connect(this.dryBus);
-        g.connect(this.delayNode);
-        return { gain: g, vinylSource: null, vinylGain: null };
-      };
-      this.slots = [makeSlot(1e-4), makeSlot(1e-4)];
-      this.vinylBuffer = this.createSoftVinylBuffer(4);
-    }
-    createSoftVinylBuffer(durationSec) {
-      try {
-        const sr = this.ctx.sampleRate;
-        const len = Math.max(1, Math.floor(sr * durationSec));
-        const buf = this.ctx.createBuffer(1, len, sr);
-        const data = buf.getChannelData(0);
-        let b0 = 0;
-        let b1 = 0;
-        for (let i = 0; i < len; i++) {
-          const w = Math.random() * 2 - 1;
-          b0 = 0.994 * b0 + w * 0.022;
-          b1 = 0.97 * b1 + w * 0.02;
-          const dust = Math.random() < 12e-5 ? (Math.random() * 2 - 1) * 0.06 : 0;
-          data[i] = Math.max(-0.5, Math.min(0.5, (b0 + b1) * 0.9 + dust));
-        }
-        const fade = Math.min(Math.floor(sr * 0.25), Math.floor(len * 0.2));
-        for (let i = 0; i < fade; i++) {
-          const t = i / fade;
-          const tail = len - fade + i;
-          data[tail] = data[tail] * (1 - t) + data[i] * t;
-        }
-        return buf;
-      } catch {
-        return null;
-      }
-    }
-    getProfile() {
-      return this.currentProfile;
-    }
-    setNightMode(enabled) {
-      this.nightMode = enabled;
-      const now = this.ctx.currentTime;
-      this.delayFilter.frequency.setTargetAtTime(enabled ? 780 : 1080, now, 0.8);
-    }
-    start() {
-      if (this.running) return;
-      this.running = true;
-      const now = this.ctx.currentTime;
-      const active = this.slots[this.activeSlotIdx];
-      active.gain.gain.cancelScheduledValues(now);
-      active.gain.gain.setTargetAtTime(1, now, 0.9);
-      this.syncSlotVinyl(this.activeSlotIdx, this.currentProfile.hasVinylAir);
-      this.scheduleCurrentBarAndNext();
-    }
-    stop() {
-      this.running = false;
-      if (this.stepTimer !== null) {
-        window.clearTimeout(this.stepTimer);
-        this.stepTimer = null;
-      }
-      const now = this.ctx.currentTime;
-      for (let i = 0; i < 2; i++) {
-        const slot = this.slots[i];
-        slot.gain.gain.cancelScheduledValues(now);
-        slot.gain.gain.setTargetAtTime(1e-4, now, 0.4);
-        this.stopSlotVinyl(i);
-      }
-    }
-    /**
-     * Smoothly crossfades to a new era's procedural BGM profile.
-     */
-    setEra(eraId, style) {
-      const nextProfile = buildEraBgmProfile(eraId, style);
-      if (this.currentProfile.eraId === nextProfile.eraId && this.currentProfile.style === nextProfile.style) {
-        return;
-      }
-      this.currentProfile = nextProfile;
-      this.barIndex = 0;
-      if (!this.running) {
-        return;
-      }
-      const now = this.ctx.currentTime;
-      const oldIdx = this.activeSlotIdx;
-      const newIdx = oldIdx === 0 ? 1 : 0;
-      this.activeSlotIdx = newIdx;
-      const oldSlot = this.slots[oldIdx];
-      oldSlot.gain.gain.cancelScheduledValues(now);
-      oldSlot.gain.gain.setTargetAtTime(1e-4, now, 0.85);
-      this.stopSlotVinyl(oldIdx, 2.2);
-      const newSlot = this.slots[newIdx];
-      newSlot.gain.gain.cancelScheduledValues(now);
-      newSlot.gain.gain.setValueAtTime(Math.max(1e-4, newSlot.gain.gain.value), now);
-      newSlot.gain.gain.setTargetAtTime(1, now, 0.85);
-      this.syncSlotVinyl(newIdx, nextProfile.hasVinylAir);
-      if (this.stepTimer !== null) {
-        window.clearTimeout(this.stepTimer);
-        this.stepTimer = null;
-      }
-      this.scheduleCurrentBarAndNext();
-    }
-    syncSlotVinyl(slotIdx, enable) {
-      const slot = this.slots[slotIdx];
-      if (!enable) {
-        this.stopSlotVinyl(slotIdx);
-        return;
-      }
-      if (slot.vinylSource || !this.vinylBuffer) return;
-      try {
-        const src = this.ctx.createBufferSource();
-        src.buffer = this.vinylBuffer;
-        src.loop = true;
-        const bp = this.ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.value = 900;
-        bp.Q.value = 0.6;
-        const g = this.ctx.createGain();
-        g.gain.value = 1e-4;
-        g.gain.setTargetAtTime(0.022, this.ctx.currentTime, 1.2);
-        src.connect(bp);
-        bp.connect(g);
-        g.connect(slot.gain);
-        src.start(0);
-        slot.vinylSource = src;
-        slot.vinylGain = g;
-      } catch {
-      }
-    }
-    stopSlotVinyl(slotIdx, fadeSec = 0.6) {
-      const slot = this.slots[slotIdx];
-      if (!slot.vinylSource) return;
-      const src = slot.vinylSource;
-      const g = slot.vinylGain;
-      slot.vinylSource = null;
-      slot.vinylGain = null;
-      try {
-        const now = this.ctx.currentTime;
-        if (g) {
-          g.gain.setTargetAtTime(1e-4, now, Math.max(0.15, fadeSec * 0.35));
-        }
-        src.stop(now + fadeSec + 0.1);
-      } catch {
-      }
-    }
-    scheduleCurrentBarAndNext() {
-      if (!this.running) return;
-      const profile = this.currentProfile;
-      const slot = this.slots[this.activeSlotIdx];
-      if (this.ctx.state === "running" && (typeof document === "undefined" || !document.hidden)) {
-        this.playBar(profile, slot.gain, this.barIndex);
-        this.barIndex = (this.barIndex + 1) % profile.progression.length;
-      }
-      const rubato = profile.style === "quiet_classical" ? (Math.random() - 0.5) * 0.22 : profile.style === "ambient_cosmic" ? (Math.random() - 0.5) * 0.3 : 0;
-      const nextMs = Math.max(2200, Math.round((profile.barSec + rubato) * 1e3));
-      this.stepTimer = window.setTimeout(() => {
-        this.stepTimer = null;
-        this.scheduleCurrentBarAndNext();
-      }, nextMs);
-    }
-    getEffectiveCutoff(baseHz) {
-      return this.nightMode ? Math.max(420, baseHz * 0.64) : baseHz;
-    }
-    playBar(profile, out, barIdx) {
-      const now = this.ctx.currentTime + 0.05;
-      const chord = profile.progression[barIdx % profile.progression.length];
-      const barDur = profile.barSec;
-      if (profile.style === "chill_lofi") {
-        this.playChillLofiBar(profile, out, chord, now, barDur, barIdx);
-      } else if (profile.style === "dungeon_synth") {
-        this.playDungeonSynthBar(profile, out, chord, now, barDur, barIdx);
-      } else if (profile.style === "quiet_classical") {
-        this.playQuietClassicalBar(profile, out, chord, now, barDur, barIdx);
-      } else {
-        this.playAmbientCosmicBar(profile, out, chord, now, barDur, barIdx);
-      }
-    }
-    /** Warm Rhodes / electric piano chords, mellow sub-bass, sleepy pentatonic melody */
-    playChillLofiBar(profile, out, chord, t0, barDur, barIdx) {
-      const cutoff = this.getEffectiveCutoff(profile.warmthHz);
-      const bassFreq = midiToFreq(profile.rootMidi + chord[0] - 12);
-      this.spawnWarmVoice({
-        out,
-        freq: bassFreq,
-        type: "sine",
-        startTime: t0,
-        attack: 0.16,
-        sustain: barDur * 0.65,
-        release: 1.1,
-        peakGain: 0.12,
-        cutoffHz: Math.min(340, cutoff)
-      });
-      chord.forEach((semi, idx) => {
-        const f = midiToFreq(profile.rootMidi + semi);
-        const stagger = idx * 0.045;
-        this.spawnWarmVoice({
-          out,
-          freq: f,
-          type: "sine",
-          startTime: t0 + stagger,
-          attack: 0.055,
-          sustain: barDur * 0.55,
-          release: 1.6,
-          peakGain: 0.055,
-          cutoffHz: cutoff,
-          detuneCents: (idx % 2 === 0 ? 1 : -1) * profile.detuneCents
-        });
-        this.spawnWarmVoice({
-          out,
-          freq: f * 2,
-          type: "sine",
-          startTime: t0 + stagger,
-          attack: 0.025,
-          sustain: 0.12,
-          release: 0.9,
-          peakGain: 0.011,
-          cutoffHz: cutoff * 0.9
-        });
-      });
-      if (barIdx % 2 === 1 && chord.length >= 3) {
-        const midT = t0 + barDur * 0.52;
-        for (let i = 1; i < Math.min(4, chord.length); i++) {
-          const f = midiToFreq(profile.rootMidi + chord[i]);
-          this.spawnWarmVoice({
-            out,
-            freq: f,
-            type: "sine",
-            startTime: midT + i * 0.04,
-            attack: 0.07,
-            sustain: barDur * 0.25,
-            release: 1.3,
-            peakGain: 0.032,
-            cutoffHz: cutoff * 0.85
-          });
-        }
-      }
-      const noteCount = (barIdx + profile.variant) % 3 === 0 ? 2 : 1;
-      for (let n = 0; n < noteCount; n++) {
-        if (Math.random() > profile.melodyDensity + 0.2) continue;
-        const deg = profile.melodyScale[(barIdx * 3 + n * 2 + profile.variant) % profile.melodyScale.length];
-        const f = midiToFreq(profile.rootMidi + 12 + deg);
-        const offset = n === 0 ? barDur * 0.28 : barDur * 0.68;
-        this.spawnWarmVoice({
-          out,
-          freq: f,
-          type: "sine",
-          startTime: t0 + offset,
-          attack: 0.06,
-          sustain: 0.25,
-          release: 1.8,
-          peakGain: 0.034,
-          cutoffHz: cutoff
-        });
-      }
-    }
-    /** Velvet cathedral / medieval analog pad, deep warm drone, soft modal flute notes */
-    playDungeonSynthBar(profile, out, chord, t0, barDur, barIdx) {
-      const cutoff = this.getEffectiveCutoff(profile.warmthHz);
-      if (profile.hasSubDrone) {
-        const rootF = midiToFreq(profile.rootMidi + chord[0] - 12);
-        this.spawnWarmVoice({
-          out,
-          freq: rootF,
-          type: "sine",
-          startTime: t0,
-          attack: 1.5,
-          sustain: barDur * 0.55,
-          release: 2.6,
-          peakGain: 0.095,
-          cutoffHz: 260
-        });
-      }
-      chord.slice(0, 4).forEach((semi, idx) => {
-        const f = midiToFreq(profile.rootMidi + semi);
-        this.spawnWarmVoice({
-          out,
-          freq: f,
-          type: "triangle",
-          startTime: t0 + idx * 0.09,
-          attack: 1.45,
-          sustain: barDur * 0.45,
-          release: 2.8,
-          peakGain: 0.034,
-          cutoffHz: cutoff,
-          detuneCents: -profile.detuneCents
-        });
-        this.spawnWarmVoice({
-          out,
-          freq: f,
-          type: "sine",
-          startTime: t0 + idx * 0.09,
-          attack: 1.6,
-          sustain: barDur * 0.45,
-          release: 2.9,
-          peakGain: 0.036,
-          cutoffHz: cutoff,
-          detuneCents: profile.detuneCents
-        });
-      });
-      const steps = (barIdx + profile.variant) % 2 === 0 ? [0.22, 0.58] : [0.36];
-      steps.forEach((frac, idx) => {
-        const deg = profile.melodyScale[(barIdx * 2 + idx * 3 + profile.variant) % profile.melodyScale.length];
-        const f = midiToFreq(profile.rootMidi + 12 + deg);
-        this.spawnWarmVoice({
-          out,
-          freq: f,
-          type: "sine",
-          startTime: t0 + barDur * frac,
-          attack: 0.35,
-          sustain: 0.75,
-          release: 2.1,
-          peakGain: 0.032,
-          cutoffHz: cutoff * 1.1,
-          vibratoHz: 4.1,
-          vibratoDepthHz: 2.2
-        });
-      });
-    }
-    /** Delicate harp / felt-piano arpeggios over soft chamber string swells */
-    playQuietClassicalBar(profile, out, chord, t0, barDur, barIdx) {
-      const cutoff = this.getEffectiveCutoff(profile.warmthHz);
-      [chord[0], chord[Math.min(2, chord.length - 1)]].forEach((semi, idx) => {
-        const f = midiToFreq(profile.rootMidi + semi);
-        this.spawnWarmVoice({
-          out,
-          freq: f,
-          type: "triangle",
-          startTime: t0,
-          attack: 1.6,
-          sustain: barDur * 0.45,
-          release: 2.4,
-          peakGain: idx === 0 ? 0.038 : 0.026,
-          cutoffHz: Math.min(780, cutoff),
-          detuneCents: idx === 0 ? -3 : 3
-        });
-      });
-      const arpOrder = profile.variant % 3 === 0 ? [0, 1, 2, 3, 2, 1] : profile.variant % 3 === 1 ? [0, 2, 1, 3, 4, 2] : [0, 1, 3, 2, 4, 3];
-      const stepDur = barDur / arpOrder.length;
-      arpOrder.forEach((chordPos, idx) => {
-        const semi = chord[chordPos % chord.length];
-        const octBoost = idx >= 4 && chord.length < 5 ? 12 : 0;
-        const f = midiToFreq(profile.rootMidi + semi + octBoost);
-        const jitter = (Math.random() - 0.5) * 0.035;
-        const start = Math.max(t0, t0 + idx * stepDur + jitter);
-        this.spawnWarmVoice({
-          out,
-          freq: f,
-          type: "sine",
-          startTime: start,
-          attack: 0.045,
-          sustain: 0.14,
-          release: 2.3,
-          peakGain: idx === 0 ? 0.052 : 0.038,
-          cutoffHz: cutoff
-        });
-        this.spawnWarmVoice({
-          out,
-          freq: f * 2,
-          type: "triangle",
-          startTime: start,
-          attack: 0.03,
-          sustain: 0.06,
-          release: 1,
-          peakGain: 9e-3,
-          cutoffHz: cutoff * 0.85
-        });
-      });
-      if ((barIdx + profile.variant) % 2 === 0) {
-        const deg = profile.melodyScale[(barIdx * 3 + profile.variant) % profile.melodyScale.length];
-        const f = midiToFreq(profile.rootMidi + 12 + deg);
-        this.spawnWarmVoice({
-          out,
-          freq: f,
-          type: "sine",
-          startTime: t0 + barDur * 0.5,
-          attack: 0.08,
-          sustain: 0.28,
-          release: 2.5,
-          peakGain: 0.032,
-          cutoffHz: cutoff
-        });
-      }
-    }
-    /** Warm sine/triangle harmonic drones with soft starlight shimmer */
-    playAmbientCosmicBar(profile, out, chord, t0, barDur, barIdx) {
-      const cutoff = this.getEffectiveCutoff(profile.warmthHz);
-      const subF = midiToFreq(profile.rootMidi + chord[0] - 12);
-      this.spawnWarmVoice({
-        out,
-        freq: subF,
-        type: "sine",
-        startTime: t0,
-        attack: 2,
-        sustain: barDur * 0.55,
-        release: 3.2,
-        peakGain: 0.09,
-        cutoffHz: 280
-      });
-      chord.slice(0, 4).forEach((semi, idx) => {
-        const f = midiToFreq(profile.rootMidi + semi);
-        this.spawnWarmVoice({
-          out,
-          freq: f,
-          type: idx % 2 === 0 ? "sine" : "triangle",
-          startTime: t0 + idx * 0.28,
-          attack: 2.1,
-          sustain: barDur * 0.48,
-          release: 3.4,
-          peakGain: 0.034,
-          cutoffHz: cutoff,
-          detuneCents: (idx % 2 === 0 ? 1 : -1) * (profile.detuneCents + 2)
-        });
-      });
-      if (profile.hasShimmer) {
-        const shimmerSlots = [0.24, 0.66];
-        shimmerSlots.forEach((frac, idx) => {
-          if (Math.random() > 0.72) return;
-          const deg = profile.melodyScale[(barIdx * 2 + idx * 3 + profile.variant) % profile.melodyScale.length];
-          const f = midiToFreq(profile.rootMidi + 24 + deg);
-          this.spawnWarmVoice({
-            out,
-            freq: f,
-            type: "sine",
-            startTime: t0 + barDur * frac,
-            attack: 0.55,
-            sustain: 0.4,
-            release: 3.2,
-            peakGain: 0.015,
-            cutoffHz: Math.min(1800, cutoff * 1.45)
-          });
-        });
-      }
-    }
-    spawnWarmVoice(opts) {
-      const ctx = this.ctx;
-      const osc = ctx.createOscillator();
-      const lp = ctx.createBiquadFilter();
-      const gain = ctx.createGain();
-      osc.type = opts.type;
-      osc.frequency.setValueAtTime(opts.freq, opts.startTime);
-      if (opts.detuneCents) {
-        osc.detune.setValueAtTime(opts.detuneCents, opts.startTime);
-      }
-      let lfo = null;
-      if (opts.vibratoHz && opts.vibratoDepthHz) {
-        lfo = ctx.createOscillator();
-        const lfoGain = ctx.createGain();
-        lfo.type = "sine";
-        lfo.frequency.setValueAtTime(opts.vibratoHz, opts.startTime);
-        lfoGain.gain.setValueAtTime(opts.vibratoDepthHz, opts.startTime);
-        lfo.connect(lfoGain);
-        lfoGain.connect(osc.frequency);
-      }
-      lp.type = "lowpass";
-      lp.frequency.setValueAtTime(opts.cutoffHz, opts.startTime);
-      lp.Q.value = 0.55;
-      const t0 = opts.startTime;
-      const tPeak = t0 + opts.attack;
-      const tRel = tPeak + opts.sustain;
-      const tEnd = tRel + opts.release;
-      gain.gain.setValueAtTime(1e-4, t0);
-      gain.gain.linearRampToValueAtTime(Math.max(5e-4, opts.peakGain), tPeak);
-      gain.gain.setValueAtTime(Math.max(5e-4, opts.peakGain * 0.85), tRel);
-      gain.gain.exponentialRampToValueAtTime(1e-4, tEnd);
-      osc.connect(lp);
-      lp.connect(gain);
-      gain.connect(opts.out);
-      osc.start(t0);
-      osc.stop(tEnd + 0.05);
-      if (lfo) {
-        lfo.start(t0);
-        lfo.stop(tEnd + 0.05);
-      }
-    }
-  };
 
   // src/jaPronunciation.ts
   var JA_READING_DICT = [
@@ -2938,10 +1903,14 @@
       re: new RegExp(keys.map(escapeRegExp).join("|"), "g")
     };
   }
-  var FULL_DICT_MATCHER = buildDictMatcher(JA_READING_DICT);
+  var COMMON_USER_DICT_PAIRS = getAivisUserDictFallbackReadingPairs();
+  var FULL_DICT_MATCHER = buildDictMatcher([
+    ...COMMON_USER_DICT_PAIRS,
+    ...JA_READING_DICT
+  ]);
   var NEURAL_DICT_MATCHER = buildDictMatcher([
-    ...NEURAL_TRICKY_READING_DICT,
-    ...getAivisUserDictFallbackReadingPairs()
+    ...COMMON_USER_DICT_PAIRS,
+    ...NEURAL_TRICKY_READING_DICT
   ]);
   function numberToJaKana(n) {
     const num = Math.floor(Math.abs(n));
@@ -3330,6 +2299,49 @@
   }
 
   // src/ttsProviders.ts
+  var DEFAULT_CHIBI_VOICE = "shizuka";
+  var DEFAULT_CHIBI_TONE = "standard";
+  var CHIBI_VOICE_OPTIONS = [
+    { id: "shizuka", label: "\u5973\u6027\uFF1Ashizuka\uFF08\u843D\u3061\u7740\u3044\u305F\u5927\u4EBA\u306E\u58F0\u30FB\u6A19\u6E96\uFF09", gender: "female" },
+    { id: "kasumi", label: "\u5973\u6027\uFF1Akasumi\uFF08\u3055\u3055\u3084\u304F\u67D4\u3089\u304B\u306A\u58F0\u30FB\u591C\u66F4\u3051\u5411\u304D\uFF09", gender: "female" },
+    { id: "mio", label: "\u5973\u6027\uFF1Amio\uFF08\u82E5\u304F\u6F84\u3093\u3060\u58F0\uFF09", gender: "female" },
+    { id: "genbu", label: "\u7537\u6027\uFF1Agenbu\uFF08\u6E0B\u304F\u6DF1\u307F\u306E\u3042\u308B\u58F0\u30FB\u6B74\u53F2\u8A9E\u308A\u5411\u304D\uFF09", gender: "male" },
+    { id: "oboro", label: "\u7537\u6027\uFF1Aoboro\uFF08\u3055\u3055\u3084\u304F\u9759\u304B\u306A\u58F0\u30FB\u591C\u66F4\u3051\u5411\u304D\uFF09", gender: "male" },
+    { id: "yamato", label: "\u7537\u6027\uFF1Ayamato\uFF08\u82E5\u304F\u660E\u77AD\u306A\u58F0\uFF09", gender: "male" }
+  ];
+  var CHIBI_TONE_OPTIONS = [
+    { id: "standard", label: "\u6A19\u6E96\uFF08\u81EA\u7136\u306A\u6717\u8AAD\uFF09", pitchShift: 0, pitchRange: 0.95 },
+    { id: "dignified", label: "\u843D\u3061\u7740\u3044\u305F\u8A9E\u308A\uFF08\u3084\u3084\u4F4E\u3081\u30FB\u91CD\u539A\uFF09", pitchShift: -0.05, pitchRange: 0.85 },
+    { id: "gentle", label: "\u7A4F\u3084\u304B\u30FB\u9759\u304B\uFF08\u6291\u63DA\u63A7\u3048\u3081\u30FB\u591C\u66F4\u3051\u5411\u304D\uFF09", pitchShift: -0.02, pitchRange: 0.8 },
+    { id: "clear", label: "\u304F\u3063\u304D\u308A\u6717\u8AAD\uFF08\u3084\u3084\u660E\u308B\u3081\u30FB\u660E\u77AD\uFF09", pitchShift: 0.03, pitchRange: 1.05 }
+  ];
+  var CHIBI_VOICE_SET = new Set(CHIBI_VOICE_OPTIONS.map((v) => v.id));
+  var CHIBI_TONE_SET = new Set(CHIBI_TONE_OPTIONS.map((t) => t.id));
+  var CHIBI_PRESET_SPEED_MAP = {
+    deep_male: { speed: 0.94, volumeScale: 1 },
+    calm_female: { speed: 0.96, volumeScale: 0.96 },
+    sleep_whisper: { speed: 0.86, volumeScale: 0.74 },
+    historian: { speed: 0.98, volumeScale: 1 },
+    midnight_dj: { speed: 1.03, volumeScale: 0.96 }
+  };
+  function isValidChibiVoice(val) {
+    return CHIBI_VOICE_SET.has(val);
+  }
+  function isValidChibiTone(val) {
+    return CHIBI_TONE_SET.has(val);
+  }
+  function resolveChibiTtsParams(presetId, toneId, nightMode) {
+    const presetBase = CHIBI_PRESET_SPEED_MAP[presetId] ?? CHIBI_PRESET_SPEED_MAP.calm_female;
+    const tone = CHIBI_TONE_OPTIONS.find((t) => t.id === toneId) ?? CHIBI_TONE_OPTIONS[0];
+    const speed = clampFinite(nightMode ? presetBase.speed * 0.94 : presetBase.speed, 0.96, 0.5, 1.6, 2);
+    const pitchRange = clampFinite(nightMode ? tone.pitchRange * 0.92 : tone.pitchRange, 0.95, 0.4, 1.8, 2);
+    return {
+      speed,
+      pitchShift: tone.pitchShift,
+      pitchRange,
+      volumeScale: presetBase.volumeScale
+    };
+  }
   var GOOGLE_CLOUD_VOICE_OPTIONS = [
     { id: "ja-JP-Neural2-B", label: "ja-JP-Neural2-B\uFF08\u5973\u6027\u30FB\u843D\u3061\u7740\u3044\u305F\u58F0\uFF09", tier: "Neural2", gender: "female", supportsPitch: true },
     { id: "ja-JP-Neural2-C", label: "ja-JP-Neural2-C\uFF08\u7537\u6027\u30FB\u660E\u77AD\u306A\u58F0\uFF09", tier: "Neural2", gender: "male", supportsPitch: true },
@@ -3626,7 +2638,7 @@
     return Number(Math.max(minSec, Math.min(maxSec, rawSec)).toFixed(3));
   }
   function isValidTtsEngine(val) {
-    return val === "browser" || val === "google_cloud" || val === "gemini" || val === "aivisspeech";
+    return val === "chibi_tts" || val === "browser" || val === "google_cloud" || val === "gemini" || val === "aivisspeech";
   }
   function normalizeAivisSpeechBaseUrl(raw) {
     const trimmed = raw.trim().replace(/\/+$/, "");
@@ -3671,7 +2683,10 @@
       volumeScale: presetCfg.volumeScale
     };
   }
-  function getExternalVoiceSummary(engine, presetId, googleCloudVoice = "auto", aivisVoiceLabel) {
+  function getExternalVoiceSummary(engine, presetId, googleCloudVoice = "auto", aivisVoiceLabel, chibiVoice = DEFAULT_CHIBI_VOICE) {
+    if (engine === "chibi_tts") {
+      return `chibi-tts (${chibiVoice})`;
+    }
     if (engine === "google_cloud") {
       const cfg = resolveGoogleCloudVoiceConfig(presetId, googleCloudVoice);
       return googleCloudVoice === "auto" ? `${cfg.name}\uFF08\u81EA\u52D5\uFF09` : cfg.name;
@@ -4454,6 +3469,1382 @@
     }
   }
 
+  // src/chibiTtsClient.ts
+  var CHIBI_LOAD_TIMEOUT_MS = 45e3;
+  var CHIBI_SYNTH_TIMEOUT_MS = 15e3;
+  function hasWasmSimd() {
+    try {
+      if (typeof WebAssembly !== "object" || typeof WebAssembly.validate !== "function") {
+        return false;
+      }
+      const simdModule = new Uint8Array([
+        0,
+        97,
+        115,
+        109,
+        1,
+        0,
+        0,
+        0,
+        1,
+        5,
+        1,
+        96,
+        0,
+        1,
+        123,
+        3,
+        2,
+        1,
+        0,
+        10,
+        22,
+        1,
+        20,
+        0,
+        253,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11
+      ]);
+      return WebAssembly.validate(simdModule);
+    } catch {
+      return false;
+    }
+  }
+  var cachedSupport = null;
+  function isChibiTtsSupported() {
+    if (cachedSupport !== null) return cachedSupport;
+    if (typeof window === "undefined") {
+      cachedSupport = false;
+      return false;
+    }
+    if (typeof Worker !== "function") {
+      cachedSupport = false;
+      return false;
+    }
+    if (window.location?.protocol === "file:") {
+      cachedSupport = false;
+      return false;
+    }
+    if (!hasWasmSimd()) {
+      cachedSupport = false;
+      return false;
+    }
+    if (!globalThis.crypto || !globalThis.crypto.subtle) {
+      cachedSupport = false;
+      return false;
+    }
+    cachedSupport = true;
+    return true;
+  }
+  var ChibiTtsClient = class {
+    worker = null;
+    state = isChibiTtsSupported() ? "idle" : "unsupported";
+    progress = 0;
+    lastError = null;
+    availableVoices = ["shizuka", "kasumi", "mio", "genbu", "oboro", "yamato"];
+    nextReqId = 1;
+    pending = /* @__PURE__ */ new Map();
+    listeners = /* @__PURE__ */ new Set();
+    manifestProbed = false;
+    constructor() {
+      if (isChibiTtsSupported()) {
+        this.probeCustomManifest();
+      }
+    }
+    getStatus() {
+      return {
+        supported: isChibiTtsSupported(),
+        state: this.state,
+        progress: this.progress,
+        lastError: this.lastError,
+        availableVoices: this.availableVoices.slice()
+      };
+    }
+    addStatusListener(cb) {
+      this.listeners.add(cb);
+      return () => {
+        this.listeners.delete(cb);
+      };
+    }
+    emitStatus() {
+      const snap = this.getStatus();
+      for (const cb of Array.from(this.listeners)) {
+        try {
+          cb(snap);
+        } catch {
+        }
+      }
+    }
+    resolveChibiUrl(relPath) {
+      return new URL(relPath, window.location.href);
+    }
+    probeCustomManifest() {
+      if (this.manifestProbed) return;
+      this.manifestProbed = true;
+      try {
+        const manifestUrl = this.resolveChibiUrl("./chibi/models/model_manifest.json");
+        fetch(manifestUrl, { cache: "no-cache" }).then((res) => res.ok ? res.json() : null).then((manifest) => {
+          if (manifest && Array.isArray(manifest.voices) && manifest.voices.length > 0) {
+            this.availableVoices = manifest.voices.map((v) => String(v));
+            this.emitStatus();
+          }
+        }).catch(() => {
+        });
+      } catch {
+      }
+    }
+    failAllPending(message) {
+      const entries = Array.from(this.pending.entries());
+      this.pending.clear();
+      for (const [, req] of entries) {
+        req.cleanup();
+        req.reject(new Error(message));
+      }
+    }
+    resetWorker() {
+      if (this.worker) {
+        try {
+          this.worker.terminate();
+        } catch {
+        }
+        this.worker = null;
+      }
+    }
+    ensureWorker() {
+      if (this.worker) return this.worker;
+      const workerUrl = this.resolveChibiUrl("./chibi/chibi_tts_worker.mjs");
+      const w = new Worker(workerUrl, { type: "module" });
+      w.onmessage = (event) => {
+        const msg = event.data || {};
+        if (msg.type === "status") {
+          this.state = msg.state === "ready" ? "ready" : "loading";
+          this.progress = Math.max(0, Math.min(100, Number(msg.progress) || 0));
+          this.lastError = null;
+          this.emitStatus();
+          return;
+        }
+        if (msg.type === "loaded") {
+          this.state = "ready";
+          this.progress = 100;
+          this.lastError = null;
+          if (Array.isArray(msg.voices) && msg.voices.length > 0) {
+            this.availableVoices = msg.voices.map((v) => String(v));
+          }
+          this.emitStatus();
+          return;
+        }
+        if (msg.type === "load_error") {
+          this.state = "error";
+          this.progress = 0;
+          this.lastError = String(msg.message || "chibi-tts \u30E2\u30C7\u30EB\u306E\u8AAD\u307F\u8FBC\u307F\u306B\u5931\u6557\u3057\u307E\u3057\u305F");
+          this.emitStatus();
+          this.failAllPending(this.lastError);
+          return;
+        }
+        if (msg.type === "done" && typeof msg.requestId === "number") {
+          const req = this.pending.get(msg.requestId);
+          if (!req) return;
+          this.pending.delete(msg.requestId);
+          req.cleanup();
+          if (!msg.pcmBuffer || msg.pcmBuffer.byteLength === 0) {
+            req.reject(new Error("chibi-tts \u304B\u3089\u8FD4\u3055\u308C\u305F\u97F3\u58F0\u30C7\u30FC\u30BF\u304C\u7A7A\u3067\u3057\u305F"));
+            return;
+          }
+          const sampleRate = Math.max(8e3, Math.min(96e3, Number(msg.sampleRate) || 24e3));
+          const wavData = wrapPcmAsWav(new Uint8Array(msg.pcmBuffer), sampleRate, 1, 16);
+          req.resolve({
+            audioData: wavData,
+            mimeType: "audio/wav",
+            volumeScale: req.volumeScale
+          });
+          return;
+        }
+        if (msg.type === "error" && typeof msg.requestId === "number") {
+          const req = this.pending.get(msg.requestId);
+          if (!req) return;
+          this.pending.delete(msg.requestId);
+          req.cleanup();
+          req.reject(new Error(String(msg.message || "chibi-tts \u97F3\u58F0\u5408\u6210\u306B\u5931\u6557\u3057\u307E\u3057\u305F")));
+        }
+      };
+      w.onerror = (err) => {
+        const msg = String(err && err.message || "chibi-tts Worker \u3067\u30A8\u30E9\u30FC\u304C\u767A\u751F\u3057\u307E\u3057\u305F");
+        this.state = "error";
+        this.progress = 0;
+        this.lastError = msg;
+        this.resetWorker();
+        this.emitStatus();
+        this.failAllPending(msg);
+      };
+      this.worker = w;
+      return w;
+    }
+    /**
+     * バックグラウンドでモデルロードと WASM ウォームアップを開始する。
+     */
+    warmup() {
+      if (!isChibiTtsSupported()) {
+        this.state = "unsupported";
+        this.lastError = "\u3053\u306E\u30D6\u30E9\u30A6\u30B6\u74B0\u5883\u306F WebAssembly SIMD \u307E\u305F\u306F\u30BB\u30AD\u30E5\u30A2\u30B3\u30F3\u30C6\u30AD\u30B9\u30C8\uFF08https / localhost\uFF09\u306B\u975E\u5BFE\u5FDC\u3067\u3059";
+        this.emitStatus();
+        return false;
+      }
+      if (this.state === "ready" || this.state === "loading") {
+        this.emitStatus();
+        return true;
+      }
+      try {
+        this.state = "loading";
+        this.progress = 0;
+        this.lastError = null;
+        this.emitStatus();
+        const w = this.ensureWorker();
+        w.postMessage({ type: "load" });
+        return true;
+      } catch (err) {
+        this.state = "error";
+        this.lastError = err instanceof Error ? err.message : String(err);
+        this.emitStatus();
+        return false;
+      }
+    }
+    /**
+     * 1セグメントの日本語テキストを chibi-tts で音声合成し、WAV ArrayBuffer を返す。
+     */
+    synthesize(params) {
+      if (!isChibiTtsSupported()) {
+        return Promise.reject(
+          new Error("\u3053\u306E\u30D6\u30E9\u30A6\u30B6\u74B0\u5883\u306F chibi-tts\uFF08WebAssembly SIMD / https\u30FBlocalhost\uFF09\u306B\u975E\u5BFE\u5FDC\u3067\u3059")
+        );
+      }
+      if (params.signal?.aborted) {
+        const abortErr = new Error("\u5408\u6210\u304C\u30AD\u30E3\u30F3\u30BB\u30EB\u3055\u308C\u307E\u3057\u305F");
+        abortErr.name = "AbortError";
+        return Promise.reject(abortErr);
+      }
+      if (this.state === "error") {
+        this.resetWorker();
+        this.state = "idle";
+        this.lastError = null;
+      }
+      const reqId = this.nextReqId++;
+      const timeoutMs = this.state === "ready" ? CHIBI_SYNTH_TIMEOUT_MS : CHIBI_LOAD_TIMEOUT_MS;
+      return new Promise((resolve, reject) => {
+        let timerId = null;
+        const onAbort = () => {
+          const req = this.pending.get(reqId);
+          if (!req) return;
+          this.pending.delete(reqId);
+          req.cleanup();
+          const abortErr = new Error("\u5408\u6210\u304C\u30AD\u30E3\u30F3\u30BB\u30EB\u3055\u308C\u307E\u3057\u305F");
+          abortErr.name = "AbortError";
+          reject(abortErr);
+        };
+        const cleanup = () => {
+          if (timerId !== null) {
+            window.clearTimeout(timerId);
+            timerId = null;
+          }
+          if (params.signal) {
+            params.signal.removeEventListener("abort", onAbort);
+          }
+        };
+        timerId = window.setTimeout(() => {
+          const req = this.pending.get(reqId);
+          if (!req) return;
+          this.pending.delete(reqId);
+          req.cleanup();
+          const sec = Math.round(timeoutMs / 1e3);
+          reject(new Error(`\u30BF\u30A4\u30E0\u30A2\u30A6\u30C8\uFF08${sec}\u79D2\u4EE5\u5185\u306B chibi-tts \u304B\u3089\u5FDC\u7B54\u304C\u3042\u308A\u307E\u305B\u3093\u3067\u3057\u305F\uFF09`));
+        }, timeoutMs);
+        if (params.signal) {
+          params.signal.addEventListener("abort", onAbort, { once: true });
+        }
+        this.pending.set(reqId, {
+          resolve,
+          reject,
+          volumeScale: params.volumeScale,
+          cleanup
+        });
+        try {
+          const w = this.ensureWorker();
+          if (this.state === "idle") {
+            this.state = "loading";
+            this.progress = 0;
+            this.emitStatus();
+          }
+          w.postMessage({
+            type: "speak",
+            requestId: reqId,
+            text: params.text,
+            voice: params.voice,
+            speed: params.speed,
+            pitchShift: params.pitchShift,
+            pitchRange: params.pitchRange,
+            seed: params.seed ?? 0
+          });
+        } catch (err) {
+          this.pending.delete(reqId);
+          cleanup();
+          reject(err instanceof Error ? err : new Error(String(err)));
+        }
+      });
+    }
+  };
+  var sharedChibiTtsClient = new ChibiTtsClient();
+
+  // src/types.ts
+  var EVENT_CATEGORY_LABELS = {
+    world_era: "\u6642\u4EE3\u306E\u5E55\u958B\u3051\u30FB\u7D42\u7109",
+    war: "\u6226\u4E89\u30FB\u95D8\u4E89",
+    growth: "\u5EFA\u56FD\u30FB\u767A\u5C55",
+    industry_primary: "\u7B2C\u4E00\u6B21\u7523\u696D",
+    industry_secondary: "\u7B2C\u4E8C\u6B21\u7523\u696D",
+    industry_tertiary: "\u7B2C\u4E09\u6B21\u7523\u696D",
+    industry_quaternary: "\u7B2C\u56DB\u6B21\u7523\u696D",
+    economy_politics: "\u7D4C\u6E08\u30FB\u653F\u6CBB\u5B66",
+    revolution_decline: "\u9769\u547D\u30FB\u5206\u88C2\u30FB\u8870\u9000",
+    invention: "\u767A\u660E\u30FB\u5175\u5668\u5DE5\u5B66",
+    academia_culture: "\u5B66\u8853\u30FB\u6587\u5B66\u30FB\u6B74\u53F2",
+    folklore_occult: "\u4F1D\u8AAC\u30FB\u795E\u8A71\u30FB\u4F1D\u627F\u30FB\u6C11\u4FD7",
+    religion_art: "\u5B97\u6559\u30FB\u82B8\u8853",
+    science_magic: "\u79D1\u5B66\u30FB\u5DE5\u5B66\u30FB\u9B54\u6CD5",
+    tragedy_comedy: "\u60B2\u5287\u30FB\u559C\u5287",
+    hero_betrayal: "\u5049\u4EBA\u30FB\u88CF\u5207\u308A",
+    evolution: "\u751F\u7269\u9032\u5316\u30FB\u7570\u5909",
+    diplomacy: "\u5916\u4EA4\u30FB\u540C\u76DF\u30FB\u7D71\u5408",
+    global_crisis: "\u4E16\u754C\u7684\u8105\u5A01\u30FB\u5171\u95D8"
+  };
+  var EVENT_CATEGORY_COLORS = {
+    world_era: "#8f6224",
+    war: "#a63429",
+    growth: "#2e6f4e",
+    industry_primary: "#4d7c3f",
+    industry_secondary: "#8c552b",
+    industry_tertiary: "#2d7873",
+    industry_quaternary: "#3f5894",
+    economy_politics: "#2b6e58",
+    revolution_decline: "#9e3a2e",
+    invention: "#1f7a7a",
+    academia_culture: "#435e8a",
+    folklore_occult: "#6d437a",
+    religion_art: "#8a528a",
+    science_magic: "#2c688a",
+    tragedy_comedy: "#b06d27",
+    hero_betrayal: "#b5862e",
+    evolution: "#3e7a48",
+    diplomacy: "#4a6b82",
+    global_crisis: "#7a2255"
+  };
+  var ALL_EVENT_CATEGORIES = [
+    "world_era",
+    "war",
+    "growth",
+    "industry_primary",
+    "industry_secondary",
+    "industry_tertiary",
+    "industry_quaternary",
+    "economy_politics",
+    "revolution_decline",
+    "invention",
+    "academia_culture",
+    "folklore_occult",
+    "religion_art",
+    "science_magic",
+    "tragedy_comedy",
+    "hero_betrayal",
+    "evolution",
+    "diplomacy",
+    "global_crisis"
+  ];
+  var EVENT_FILTER_GROUPS = [
+    {
+      id: "military",
+      label: "\u8ECD\u4E8B\u30FB\u6226\u4E71",
+      shortLabel: "\u8ECD\u4E8B",
+      icon: "\u2694",
+      color: "#a63429",
+      description: "\u6226\u4E89\u30FB\u95D8\u4E89\u3001\u9769\u547D\u30FB\u5206\u88C2\u30FB\u8870\u9000",
+      categories: ["war", "revolution_decline"]
+    },
+    {
+      id: "politics",
+      label: "\u653F\u6CBB\u30FB\u5916\u4EA4",
+      shortLabel: "\u653F\u6CBB",
+      icon: "\u{1F3DB}",
+      color: "#2b6e58",
+      description: "\u5EFA\u56FD\u30FB\u767A\u5C55\u3001\u5916\u4EA4\u30FB\u540C\u76DF\u30FB\u7D71\u5408\u3001\u7D4C\u6E08\u30FB\u653F\u6CBB\u5B66",
+      categories: ["growth", "diplomacy", "economy_politics"]
+    },
+    {
+      id: "industry",
+      label: "\u7523\u696D\u30FB\u7D4C\u6E08",
+      shortLabel: "\u7523\u696D",
+      icon: "\u2692",
+      color: "#4d7c3f",
+      description: "\u7B2C\u4E00\u6B21\u301C\u7B2C\u56DB\u6B21\u7523\u696D\u306E\u767A\u5C55",
+      categories: [
+        "industry_primary",
+        "industry_secondary",
+        "industry_tertiary",
+        "industry_quaternary"
+      ]
+    },
+    {
+      id: "heroes",
+      label: "\u5049\u4EBA\u30FB\u4EBA\u7269",
+      shortLabel: "\u5049\u4EBA",
+      icon: "\u2605",
+      color: "#b5862e",
+      description: "\u82F1\u96C4\u30FB\u5947\u624D\u30FB\u5929\u624D\u306E\u767B\u5834\u3001\u88CF\u5207\u308A\u3001\u60B2\u5287\u30FB\u559C\u5287\u3001\u4EBA\u7269\u30A4\u30D9\u30F3\u30C8",
+      categories: ["hero_betrayal", "tragedy_comedy"],
+      includePersonTagged: true
+    },
+    {
+      id: "culture",
+      label: "\u6587\u5316\u30FB\u5B97\u6559\u30FB\u5B66\u8853",
+      shortLabel: "\u6587\u5316",
+      icon: "\u{1F4D6}",
+      color: "#435e8a",
+      description: "\u5B66\u8853\u30FB\u6587\u5B66\u3001\u5B97\u6559\u30FB\u82B8\u8853\u3001\u4F1D\u8AAC\u30FB\u795E\u8A71\u30FB\u4F1D\u627F\u30FB\u6C11\u4FD7\u3001\u79D1\u5B66\u30FB\u9B54\u6CD5\u30FB\u767A\u660E",
+      categories: ["academia_culture", "religion_art", "folklore_occult", "science_magic", "invention"]
+    },
+    {
+      id: "crisis_era",
+      label: "\u8105\u5A01\u30FB\u7570\u5909\u30FB\u6642\u4EE3",
+      shortLabel: "\u8105\u5A01\u30FB\u6642\u4EE3",
+      icon: "\u2604",
+      color: "#7a2255",
+      description: "\u6642\u4EE3\u306E\u5E55\u958B\u3051\u30FB\u7D42\u7109\u3001\u4E16\u754C\u7684\u8105\u5A01\u30FB\u5171\u95D8\u3001\u751F\u7269\u9032\u5316\u30FB\u7570\u5909",
+      categories: ["world_era", "global_crisis", "evolution"]
+    }
+  ];
+  var EVENT_FILTER_PRESETS = [
+    { id: "all", label: "\u3059\u3079\u3066", groups: ["military", "politics", "industry", "heroes", "culture", "crisis_era"] },
+    { id: "military_politics", label: "\u8ECD\u4E8B\u30FB\u653F\u6CBB", groups: ["military", "politics"] },
+    { id: "industry", label: "\u7523\u696D\u30D5\u30A9\u30FC\u30AB\u30B9", groups: ["industry"] },
+    { id: "heroes", label: "\u82F1\u96C4\u306E\u307F", groups: ["heroes"] },
+    { id: "culture", label: "\u6587\u5316\u30FB\u5B66\u8853", groups: ["culture"] },
+    { id: "crisis_era", label: "\u8105\u5A01\u30FB\u6642\u4EE3", groups: ["crisis_era"] }
+  ];
+  function categoriesForFilterGroups(groups) {
+    const set = /* @__PURE__ */ new Set();
+    for (const gid of groups) {
+      const def = EVENT_FILTER_GROUPS.find((g) => g.id === gid);
+      if (def) {
+        for (const c of def.categories) set.add(c);
+      }
+    }
+    return [...set];
+  }
+  function matchesEventFilter(ev, enabledCategories) {
+    if (enabledCategories.has(ev.category)) return true;
+    if (ev.personId && enabledCategories.has("hero_betrayal")) return true;
+    return false;
+  }
+  var CRISIS_COERCION_LABELS = {
+    tribute: "\u671D\u8CA2\u30FB\u8CC7\u6E90\u643E\u53D6",
+    puppet_rule: "\u5080\u5121\u7D71\u6CBB\u30FB\u5360\u9818",
+    conversion: "\u601D\u60F3\u30FB\u4FE1\u4EF0\u306E\u5F37\u5236\u6539\u5B97"
+  };
+  var GENRE_LABELS = {
+    historical: "\u6B74\u53F2\u7CFB",
+    fantasy: "\u30D5\u30A1\u30F3\u30BF\u30B8\u30FC",
+    scifi: "SF\u30FB\u9B54\u5C0E\u6280\u8853"
+  };
+  var GREAT_PERSON_CLASS_LABELS = {
+    hero: "\u82F1\u96C4",
+    maverick: "\u5947\u624D",
+    genius: "\u5929\u624D"
+  };
+  var HERO_ROLE_CATEGORY_LABELS = {
+    hero: "\u82F1\u96C4\uFF08\u56FD\u5BB6\u30FB\u8ECD\u4E8B\uFF09",
+    maverick: "\u5947\u624D\uFF08\u5B97\u6559\u30FB\u82B8\u8853\uFF09",
+    genius: "\u5929\u624D\uFF08\u79D1\u5B66\u30FB\u9B54\u5C0E\u30FB\u4ED6\uFF09"
+  };
+  var MYTHIC_DAWN_END_YEAR_MIN = 200;
+  var MYTHIC_DAWN_END_YEAR_MAX = 700;
+  var MYTHIC_DAWN_END_YEAR = 700;
+  var ERA_BGM_STYLE_LABELS = {
+    chill_lofi: "\u30C1\u30EB\u30FB\u30ED\u30FC\u30D5\u30A1\u30A4",
+    dungeon_synth: "\u30C0\u30F3\u30B8\u30E7\u30F3\u30B7\u30F3\u30BB",
+    quiet_classical: "\u9759\u304B\u306A\u30AF\u30E9\u30B7\u30C3\u30AF",
+    ambient_cosmic: "\u30A2\u30F3\u30D3\u30A8\u30F3\u30C8\u30FB\u5B87\u5B99"
+  };
+  var FONT_SIZE_SCALE_MAP = {
+    normal: 1,
+    large: 1.2,
+    xlarge: 1.42,
+    xxlarge: 1.75,
+    xxxlarge: 2.15,
+    max: 2.6
+  };
+  var FONT_SIZE_SCALED_VALUES = [
+    "large",
+    "xlarge",
+    "xxlarge",
+    "xxxlarge",
+    "max"
+  ];
+  function isValidFontSizeSetting(val) {
+    return val in FONT_SIZE_SCALE_MAP;
+  }
+  function computeWideSubtitleFontPx(size, viewportWidth) {
+    switch (size) {
+      case "max":
+        return Math.min(54, Math.max(38, viewportWidth * 0.04));
+      case "xxxlarge":
+        return Math.min(44, Math.max(32, viewportWidth * 0.0335));
+      case "xxlarge":
+        return Math.min(36, Math.max(27, viewportWidth * 0.0275));
+      case "xlarge":
+        return Math.min(30, Math.max(23, viewportWidth * 0.0225));
+      case "large":
+        return Math.min(25, Math.max(20, viewportWidth * 0.019));
+      default:
+        return Math.min(21, Math.max(17, viewportWidth * 0.0155));
+    }
+  }
+  var GRAPH_METRICS_ORDER = [
+    "power",
+    "population",
+    "techLevel",
+    "magicLevel",
+    "cultureLevel",
+    "militaryPower",
+    "economyLevel",
+    "politicsLevel"
+  ];
+  function formatHistoricalYear(year) {
+    const y = Math.round(year);
+    if (y < 0) return `\u7D00\u5143\u524D${Math.abs(y)}\u5E74`;
+    return `\u7D00\u5143${y}\u5E74`;
+  }
+  var STAT_RANK_TIERS = [
+    { rank: "E", tierLabel: "\u521D\u6B69", min: 0, max: 40, color: "#7d6c56" },
+    { rank: "D", tierLabel: "\u9ECE\u660E", min: 40, max: 100, color: "#5b7d4e" },
+    { rank: "C", tierLabel: "\u767A\u5C55", min: 100, max: 200, color: "#2d7873" },
+    { rank: "B", tierLabel: "\u5148\u9032", min: 200, max: 350, color: "#2c6496" },
+    { rank: "A", tierLabel: "\u5F37\u56FD", min: 350, max: 550, color: "#764799" },
+    { rank: "S", tierLabel: "\u8987\u6A29", min: 550, max: 800, color: "#bf7d19" },
+    { rank: "SS", tierLabel: "\u8D85\u8D8A", min: 800, max: 999, color: "#b52f28" }
+  ];
+  var NATION_STAT_MAX = 999;
+  function getNationStatRank(value) {
+    const v = Math.max(0, Math.min(NATION_STAT_MAX, Math.round(value)));
+    const tierCount = STAT_RANK_TIERS.length;
+    for (let i = 0; i < tierCount; i++) {
+      const t = STAT_RANK_TIERS[i];
+      const isLast = i === tierCount - 1;
+      if (v < t.max || isLast) {
+        const span = Math.max(1, t.max - t.min);
+        const localFrac = Math.max(0, Math.min(1, (v - t.min) / span));
+        const gaugePct = Math.min(100, Math.max(2, (i + localFrac) / tierCount * 100));
+        const next = isLast ? null : STAT_RANK_TIERS[i + 1];
+        return {
+          rank: t.rank,
+          tierLabel: t.tierLabel,
+          color: t.color,
+          gaugePct,
+          nextRank: next ? next.rank : null,
+          nextThreshold: next ? next.min : null
+        };
+      }
+    }
+    return {
+      rank: "SS",
+      tierLabel: "\u8D85\u8D8A",
+      color: "#b52f28",
+      gaugePct: 100,
+      nextRank: null,
+      nextThreshold: null
+    };
+  }
+
+  // src/eraBgm.ts
+  var LOFI_PROGRESSIONS = [
+    // Warm jazz-lofi maj7 -> vi7 -> ii9 -> V13sus
+    [
+      [0, 4, 7, 11, 14],
+      [9, 12, 16, 19, 23],
+      [2, 5, 9, 12, 16],
+      [7, 12, 14, 17, 21]
+    ],
+    // Dreamy IVmaj7 -> iii7 -> ii7 -> Imaj9
+    [
+      [5, 9, 12, 16, 19],
+      [4, 7, 11, 14, 19],
+      [2, 5, 9, 12, 16],
+      [0, 4, 7, 11, 14]
+    ],
+    // Mellow minor-9th nocturnal drift: i9 -> VI7 -> iv9 -> v7
+    [
+      [0, 3, 7, 10, 14],
+      [8, 12, 15, 19, 22],
+      [5, 8, 12, 15, 19],
+      [7, 10, 14, 17, 22]
+    ],
+    // Cozy add9 / suspended Rhodes cycle
+    [
+      [0, 2, 7, 11, 16],
+      [5, 7, 12, 16, 19],
+      [9, 12, 14, 19, 23],
+      [7, 11, 14, 17, 21]
+    ]
+  ];
+  var DUNGEON_SYNTH_PROGRESSIONS = [
+    // Dorian medieval cathedral pad: i -> IV -> VII -> i(add9)
+    [
+      [0, 7, 12, 15, 19],
+      [5, 9, 12, 17, 21],
+      [10, 14, 17, 22, 26],
+      [0, 7, 14, 15, 19]
+    ],
+    // Aeolian ancient forest / ruin: i -> VI -> III -> VII
+    [
+      [0, 7, 12, 15, 19],
+      [8, 12, 15, 20, 24],
+      [3, 7, 10, 15, 19],
+      [10, 14, 17, 22, 26]
+    ],
+    // Open-fifth mystic shrine: i5 -> iv(add9) -> bVI(maj7) -> v5
+    [
+      [0, 7, 12, 19],
+      [5, 12, 14, 17, 20],
+      [8, 12, 15, 19, 24],
+      [7, 14, 19, 22]
+    ],
+    // Gentle Lydian-minor mythic wanderer
+    [
+      [0, 7, 10, 14, 19],
+      [2, 9, 12, 17, 21],
+      [8, 12, 15, 19, 22],
+      [5, 12, 15, 19]
+    ]
+  ];
+  var QUIET_CLASSICAL_PROGRESSIONS = [
+    // Gymnopedie-inspired slow major7/minor7 nocturne
+    [
+      [0, 7, 11, 16, 19],
+      [5, 12, 16, 21, 24],
+      [2, 9, 12, 17, 21],
+      [7, 11, 14, 19, 23]
+    ],
+    // Delicate chamber strings & harp: I -> vi -> IV -> I/5
+    [
+      [0, 4, 7, 12, 16],
+      [9, 12, 16, 21, 24],
+      [5, 9, 12, 17, 21],
+      [7, 12, 16, 19, 24]
+    ],
+    // Impressionist Debussy-like sus2 / maj9
+    [
+      [0, 2, 7, 11, 14],
+      [4, 7, 11, 14, 18],
+      [9, 11, 16, 19, 23],
+      [5, 7, 12, 16, 19]
+    ],
+    // Wistful minor nocturne: i -> VII -> VI -> Vsus4
+    [
+      [0, 3, 7, 12, 14],
+      [10, 14, 17, 22, 26],
+      [8, 12, 15, 20, 24],
+      [7, 12, 14, 19, 22]
+    ]
+  ];
+  var AMBIENT_COSMIC_PROGRESSIONS = [
+    // Floating Lydian starfield: Imaj9(#11) -> II/I -> vi9 -> IVmaj7
+    [
+      [0, 7, 11, 14, 18],
+      [2, 9, 14, 18, 21],
+      [9, 12, 16, 19, 23],
+      [5, 12, 16, 19, 24]
+    ],
+    // Deep ocean / orbital drift: open suspended intervals
+    [
+      [0, 7, 14, 19, 24],
+      [5, 12, 19, 21, 26],
+      [7, 14, 19, 23, 28],
+      [2, 9, 14, 19, 21]
+    ],
+    // Warm crystal shimmer: Imaj7 -> Vadd9 -> vi11 -> IVmaj9
+    [
+      [0, 4, 11, 14, 19],
+      [7, 11, 14, 18, 21],
+      [9, 12, 14, 19, 23],
+      [5, 9, 12, 16, 19]
+    ],
+    // Ethereal pentatonic cloud drift
+    [
+      [0, 7, 12, 16, 21],
+      [4, 11, 16, 19, 23],
+      [5, 12, 17, 21, 24],
+      [7, 14, 19, 21, 26]
+    ]
+  ];
+  var SCALES_BY_STYLE = {
+    chill_lofi: [
+      [0, 2, 4, 7, 9, 11, 14],
+      [0, 3, 5, 7, 10, 12, 14],
+      [0, 2, 4, 7, 9, 12, 16]
+    ],
+    dungeon_synth: [
+      [0, 2, 3, 5, 7, 9, 10, 12],
+      // Dorian
+      [0, 2, 3, 5, 7, 8, 10, 12],
+      // Aeolian
+      [0, 2, 3, 7, 8, 12, 14]
+      // Soft modal pentatonic
+    ],
+    quiet_classical: [
+      [0, 2, 4, 5, 7, 9, 11, 12],
+      [0, 2, 4, 7, 9, 11, 14, 16],
+      [0, 2, 3, 5, 7, 8, 10, 12]
+    ],
+    ambient_cosmic: [
+      [0, 2, 4, 6, 7, 9, 11, 12],
+      // Lydian
+      [0, 2, 4, 7, 9, 12, 14, 16],
+      [0, 2, 5, 7, 9, 12, 14]
+    ]
+  };
+  function hashEraId(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function midiToFreq(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+  function buildEraBgmProfile(eraId, style) {
+    const h = hashEraId(eraId || "mythic_dawn_age");
+    const warmKeys = [48, 50, 52, 53, 55, 57, 50, 53, 55, 57];
+    const rootMidi = warmKeys[h % warmKeys.length];
+    const scales = SCALES_BY_STYLE[style];
+    const melodyScale = scales[(h >>> 4) % scales.length];
+    const variant = (h >>> 12) % 16;
+    if (style === "chill_lofi") {
+      const prog2 = LOFI_PROGRESSIONS[(h >>> 8) % LOFI_PROGRESSIONS.length];
+      return {
+        eraId,
+        style,
+        styleLabel: ERA_BGM_STYLE_LABELS[style],
+        rootMidi,
+        progression: prog2,
+        melodyScale,
+        barSec: 3.6 + (h >>> 16) % 5 * 0.28,
+        // 3.6s .. 4.72s per chord
+        warmthHz: 1180 + (h >>> 20) % 5 * 90,
+        // 1180..1540 Hz warm Rhodes rolloff
+        detuneCents: 3 + (h >>> 24) % 4,
+        melodyDensity: 0.55,
+        hasSubDrone: false,
+        hasShimmer: false,
+        hasVinylAir: true,
+        variant
+      };
+    }
+    if (style === "dungeon_synth") {
+      const prog2 = DUNGEON_SYNTH_PROGRESSIONS[(h >>> 8) % DUNGEON_SYNTH_PROGRESSIONS.length];
+      return {
+        eraId,
+        style,
+        styleLabel: ERA_BGM_STYLE_LABELS[style],
+        rootMidi: Math.max(45, rootMidi - 2),
+        // Slightly deeper warm medieval register
+        progression: prog2,
+        melodyScale,
+        barSec: 4.8 + (h >>> 16) % 5 * 0.35,
+        // 4.8s .. 6.2s slow cathedral swells
+        warmthHz: 740 + (h >>> 20) % 5 * 65,
+        // 740..1000 Hz velvet analog pad
+        detuneCents: 5 + (h >>> 24) % 4,
+        melodyDensity: 0.48,
+        hasSubDrone: true,
+        hasShimmer: false,
+        hasVinylAir: false,
+        variant
+      };
+    }
+    if (style === "quiet_classical") {
+      const prog2 = QUIET_CLASSICAL_PROGRESSIONS[(h >>> 8) % QUIET_CLASSICAL_PROGRESSIONS.length];
+      return {
+        eraId,
+        style,
+        styleLabel: ERA_BGM_STYLE_LABELS[style],
+        rootMidi,
+        progression: prog2,
+        melodyScale,
+        barSec: 4 + (h >>> 16) % 5 * 0.3,
+        // 4.0s .. 5.2s rubato chamber feel
+        warmthHz: 1320 + (h >>> 20) % 5 * 95,
+        // 1320..1700 Hz felt piano & harp warmth
+        detuneCents: 2 + (h >>> 24) % 3,
+        melodyDensity: 0.65,
+        hasSubDrone: false,
+        hasShimmer: false,
+        hasVinylAir: false,
+        variant
+      };
+    }
+    const prog = AMBIENT_COSMIC_PROGRESSIONS[(h >>> 8) % AMBIENT_COSMIC_PROGRESSIONS.length];
+    return {
+      eraId,
+      style,
+      styleLabel: ERA_BGM_STYLE_LABELS[style],
+      rootMidi,
+      progression: prog,
+      melodyScale,
+      barSec: 5.8 + (h >>> 16) % 5 * 0.45,
+      // 5.8s .. 7.6s floating cosmic breath
+      warmthHz: 880 + (h >>> 20) % 5 * 80,
+      // 880..1200 Hz dreamy cosmic haze
+      detuneCents: 4 + (h >>> 24) % 5,
+      melodyDensity: 0.42,
+      hasSubDrone: true,
+      hasShimmer: true,
+      hasVinylAir: false,
+      variant
+    };
+  }
+  var EraBgmEngine = class {
+    ctx;
+    compressor;
+    dryBus;
+    delayNode;
+    delayFeedback;
+    delayFilter;
+    delayWet;
+    slots;
+    activeSlotIdx = 0;
+    currentProfile;
+    running = false;
+    nightMode = false;
+    barIndex = 0;
+    stepTimer = null;
+    vinylBuffer = null;
+    constructor(ctx, destination, initialEraId = "mythic_dawn_age", initialStyle = "dungeon_synth") {
+      this.ctx = ctx;
+      this.currentProfile = buildEraBgmProfile(initialEraId, initialStyle);
+      this.compressor = ctx.createDynamicsCompressor();
+      this.compressor.threshold.value = -16;
+      this.compressor.knee.value = 24;
+      this.compressor.ratio.value = 3;
+      this.compressor.attack.value = 0.08;
+      this.compressor.release.value = 0.45;
+      this.compressor.connect(destination);
+      this.dryBus = ctx.createGain();
+      this.dryBus.gain.value = 0.85;
+      this.dryBus.connect(this.compressor);
+      this.delayNode = ctx.createDelay(1.5);
+      this.delayNode.delayTime.value = 0.44;
+      this.delayFilter = ctx.createBiquadFilter();
+      this.delayFilter.type = "lowpass";
+      this.delayFilter.frequency.value = 1050;
+      this.delayFilter.Q.value = 0.5;
+      this.delayFeedback = ctx.createGain();
+      this.delayFeedback.gain.value = 0.34;
+      this.delayWet = ctx.createGain();
+      this.delayWet.gain.value = 0.36;
+      this.delayNode.connect(this.delayFilter);
+      this.delayFilter.connect(this.delayFeedback);
+      this.delayFeedback.connect(this.delayNode);
+      this.delayFilter.connect(this.delayWet);
+      this.delayWet.connect(this.compressor);
+      const makeSlot = (initialGain) => {
+        const g = ctx.createGain();
+        g.gain.value = initialGain;
+        g.connect(this.dryBus);
+        g.connect(this.delayNode);
+        return { gain: g, vinylSource: null, vinylGain: null };
+      };
+      this.slots = [makeSlot(1e-4), makeSlot(1e-4)];
+      this.vinylBuffer = this.createSoftVinylBuffer(4);
+    }
+    createSoftVinylBuffer(durationSec) {
+      try {
+        const sr = this.ctx.sampleRate;
+        const len = Math.max(1, Math.floor(sr * durationSec));
+        const buf = this.ctx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+        let b0 = 0;
+        let b1 = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.994 * b0 + w * 0.022;
+          b1 = 0.97 * b1 + w * 0.02;
+          const dust = Math.random() < 12e-5 ? (Math.random() * 2 - 1) * 0.06 : 0;
+          data[i] = Math.max(-0.5, Math.min(0.5, (b0 + b1) * 0.9 + dust));
+        }
+        const fade = Math.min(Math.floor(sr * 0.25), Math.floor(len * 0.2));
+        for (let i = 0; i < fade; i++) {
+          const t = i / fade;
+          const tail = len - fade + i;
+          data[tail] = data[tail] * (1 - t) + data[i] * t;
+        }
+        return buf;
+      } catch {
+        return null;
+      }
+    }
+    getProfile() {
+      return this.currentProfile;
+    }
+    setNightMode(enabled) {
+      this.nightMode = enabled;
+      const now = this.ctx.currentTime;
+      this.delayFilter.frequency.setTargetAtTime(enabled ? 780 : 1080, now, 0.8);
+    }
+    start() {
+      if (this.running) return;
+      this.running = true;
+      const now = this.ctx.currentTime;
+      const active = this.slots[this.activeSlotIdx];
+      active.gain.gain.cancelScheduledValues(now);
+      active.gain.gain.setTargetAtTime(1, now, 0.9);
+      this.syncSlotVinyl(this.activeSlotIdx, this.currentProfile.hasVinylAir);
+      this.scheduleCurrentBarAndNext();
+    }
+    stop() {
+      this.running = false;
+      if (this.stepTimer !== null) {
+        window.clearTimeout(this.stepTimer);
+        this.stepTimer = null;
+      }
+      const now = this.ctx.currentTime;
+      for (let i = 0; i < 2; i++) {
+        const slot = this.slots[i];
+        slot.gain.gain.cancelScheduledValues(now);
+        slot.gain.gain.setTargetAtTime(1e-4, now, 0.4);
+        this.stopSlotVinyl(i);
+      }
+    }
+    /**
+     * Smoothly crossfades to a new era's procedural BGM profile.
+     */
+    setEra(eraId, style) {
+      const nextProfile = buildEraBgmProfile(eraId, style);
+      if (this.currentProfile.eraId === nextProfile.eraId && this.currentProfile.style === nextProfile.style) {
+        return;
+      }
+      this.currentProfile = nextProfile;
+      this.barIndex = 0;
+      if (!this.running) {
+        return;
+      }
+      const now = this.ctx.currentTime;
+      const oldIdx = this.activeSlotIdx;
+      const newIdx = oldIdx === 0 ? 1 : 0;
+      this.activeSlotIdx = newIdx;
+      const oldSlot = this.slots[oldIdx];
+      oldSlot.gain.gain.cancelScheduledValues(now);
+      oldSlot.gain.gain.setTargetAtTime(1e-4, now, 0.85);
+      this.stopSlotVinyl(oldIdx, 2.2);
+      const newSlot = this.slots[newIdx];
+      newSlot.gain.gain.cancelScheduledValues(now);
+      newSlot.gain.gain.setValueAtTime(Math.max(1e-4, newSlot.gain.gain.value), now);
+      newSlot.gain.gain.setTargetAtTime(1, now, 0.85);
+      this.syncSlotVinyl(newIdx, nextProfile.hasVinylAir);
+      if (this.stepTimer !== null) {
+        window.clearTimeout(this.stepTimer);
+        this.stepTimer = null;
+      }
+      this.scheduleCurrentBarAndNext();
+    }
+    syncSlotVinyl(slotIdx, enable) {
+      const slot = this.slots[slotIdx];
+      if (!enable) {
+        this.stopSlotVinyl(slotIdx);
+        return;
+      }
+      if (slot.vinylSource || !this.vinylBuffer) return;
+      try {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.vinylBuffer;
+        src.loop = true;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = 900;
+        bp.Q.value = 0.6;
+        const g = this.ctx.createGain();
+        g.gain.value = 1e-4;
+        g.gain.setTargetAtTime(0.022, this.ctx.currentTime, 1.2);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(slot.gain);
+        src.start(0);
+        slot.vinylSource = src;
+        slot.vinylGain = g;
+      } catch {
+      }
+    }
+    stopSlotVinyl(slotIdx, fadeSec = 0.6) {
+      const slot = this.slots[slotIdx];
+      if (!slot.vinylSource) return;
+      const src = slot.vinylSource;
+      const g = slot.vinylGain;
+      slot.vinylSource = null;
+      slot.vinylGain = null;
+      try {
+        const now = this.ctx.currentTime;
+        if (g) {
+          g.gain.setTargetAtTime(1e-4, now, Math.max(0.15, fadeSec * 0.35));
+        }
+        src.stop(now + fadeSec + 0.1);
+      } catch {
+      }
+    }
+    scheduleCurrentBarAndNext() {
+      if (!this.running) return;
+      const profile = this.currentProfile;
+      const slot = this.slots[this.activeSlotIdx];
+      if (this.ctx.state === "running" && (typeof document === "undefined" || !document.hidden)) {
+        this.playBar(profile, slot.gain, this.barIndex);
+        this.barIndex = (this.barIndex + 1) % profile.progression.length;
+      }
+      const rubato = profile.style === "quiet_classical" ? (Math.random() - 0.5) * 0.22 : profile.style === "ambient_cosmic" ? (Math.random() - 0.5) * 0.3 : 0;
+      const nextMs = Math.max(2200, Math.round((profile.barSec + rubato) * 1e3));
+      this.stepTimer = window.setTimeout(() => {
+        this.stepTimer = null;
+        this.scheduleCurrentBarAndNext();
+      }, nextMs);
+    }
+    getEffectiveCutoff(baseHz) {
+      return this.nightMode ? Math.max(420, baseHz * 0.64) : baseHz;
+    }
+    playBar(profile, out, barIdx) {
+      const now = this.ctx.currentTime + 0.05;
+      const chord = profile.progression[barIdx % profile.progression.length];
+      const barDur = profile.barSec;
+      if (profile.style === "chill_lofi") {
+        this.playChillLofiBar(profile, out, chord, now, barDur, barIdx);
+      } else if (profile.style === "dungeon_synth") {
+        this.playDungeonSynthBar(profile, out, chord, now, barDur, barIdx);
+      } else if (profile.style === "quiet_classical") {
+        this.playQuietClassicalBar(profile, out, chord, now, barDur, barIdx);
+      } else {
+        this.playAmbientCosmicBar(profile, out, chord, now, barDur, barIdx);
+      }
+    }
+    /** Warm Rhodes / electric piano chords, mellow sub-bass, sleepy pentatonic melody */
+    playChillLofiBar(profile, out, chord, t0, barDur, barIdx) {
+      const cutoff = this.getEffectiveCutoff(profile.warmthHz);
+      const bassFreq = midiToFreq(profile.rootMidi + chord[0] - 12);
+      this.spawnWarmVoice({
+        out,
+        freq: bassFreq,
+        type: "sine",
+        startTime: t0,
+        attack: 0.16,
+        sustain: barDur * 0.65,
+        release: 1.1,
+        peakGain: 0.12,
+        cutoffHz: Math.min(340, cutoff)
+      });
+      chord.forEach((semi, idx) => {
+        const f = midiToFreq(profile.rootMidi + semi);
+        const stagger = idx * 0.045;
+        this.spawnWarmVoice({
+          out,
+          freq: f,
+          type: "sine",
+          startTime: t0 + stagger,
+          attack: 0.055,
+          sustain: barDur * 0.55,
+          release: 1.6,
+          peakGain: 0.055,
+          cutoffHz: cutoff,
+          detuneCents: (idx % 2 === 0 ? 1 : -1) * profile.detuneCents
+        });
+        this.spawnWarmVoice({
+          out,
+          freq: f * 2,
+          type: "sine",
+          startTime: t0 + stagger,
+          attack: 0.025,
+          sustain: 0.12,
+          release: 0.9,
+          peakGain: 0.011,
+          cutoffHz: cutoff * 0.9
+        });
+      });
+      if (barIdx % 2 === 1 && chord.length >= 3) {
+        const midT = t0 + barDur * 0.52;
+        for (let i = 1; i < Math.min(4, chord.length); i++) {
+          const f = midiToFreq(profile.rootMidi + chord[i]);
+          this.spawnWarmVoice({
+            out,
+            freq: f,
+            type: "sine",
+            startTime: midT + i * 0.04,
+            attack: 0.07,
+            sustain: barDur * 0.25,
+            release: 1.3,
+            peakGain: 0.032,
+            cutoffHz: cutoff * 0.85
+          });
+        }
+      }
+      const noteCount = (barIdx + profile.variant) % 3 === 0 ? 2 : 1;
+      for (let n = 0; n < noteCount; n++) {
+        if (Math.random() > profile.melodyDensity + 0.2) continue;
+        const deg = profile.melodyScale[(barIdx * 3 + n * 2 + profile.variant) % profile.melodyScale.length];
+        const f = midiToFreq(profile.rootMidi + 12 + deg);
+        const offset = n === 0 ? barDur * 0.28 : barDur * 0.68;
+        this.spawnWarmVoice({
+          out,
+          freq: f,
+          type: "sine",
+          startTime: t0 + offset,
+          attack: 0.06,
+          sustain: 0.25,
+          release: 1.8,
+          peakGain: 0.034,
+          cutoffHz: cutoff
+        });
+      }
+    }
+    /** Velvet cathedral / medieval analog pad, deep warm drone, soft modal flute notes */
+    playDungeonSynthBar(profile, out, chord, t0, barDur, barIdx) {
+      const cutoff = this.getEffectiveCutoff(profile.warmthHz);
+      if (profile.hasSubDrone) {
+        const rootF = midiToFreq(profile.rootMidi + chord[0] - 12);
+        this.spawnWarmVoice({
+          out,
+          freq: rootF,
+          type: "sine",
+          startTime: t0,
+          attack: 1.5,
+          sustain: barDur * 0.55,
+          release: 2.6,
+          peakGain: 0.095,
+          cutoffHz: 260
+        });
+      }
+      chord.slice(0, 4).forEach((semi, idx) => {
+        const f = midiToFreq(profile.rootMidi + semi);
+        this.spawnWarmVoice({
+          out,
+          freq: f,
+          type: "triangle",
+          startTime: t0 + idx * 0.09,
+          attack: 1.45,
+          sustain: barDur * 0.45,
+          release: 2.8,
+          peakGain: 0.034,
+          cutoffHz: cutoff,
+          detuneCents: -profile.detuneCents
+        });
+        this.spawnWarmVoice({
+          out,
+          freq: f,
+          type: "sine",
+          startTime: t0 + idx * 0.09,
+          attack: 1.6,
+          sustain: barDur * 0.45,
+          release: 2.9,
+          peakGain: 0.036,
+          cutoffHz: cutoff,
+          detuneCents: profile.detuneCents
+        });
+      });
+      const steps = (barIdx + profile.variant) % 2 === 0 ? [0.22, 0.58] : [0.36];
+      steps.forEach((frac, idx) => {
+        const deg = profile.melodyScale[(barIdx * 2 + idx * 3 + profile.variant) % profile.melodyScale.length];
+        const f = midiToFreq(profile.rootMidi + 12 + deg);
+        this.spawnWarmVoice({
+          out,
+          freq: f,
+          type: "sine",
+          startTime: t0 + barDur * frac,
+          attack: 0.35,
+          sustain: 0.75,
+          release: 2.1,
+          peakGain: 0.032,
+          cutoffHz: cutoff * 1.1,
+          vibratoHz: 4.1,
+          vibratoDepthHz: 2.2
+        });
+      });
+    }
+    /** Delicate harp / felt-piano arpeggios over soft chamber string swells */
+    playQuietClassicalBar(profile, out, chord, t0, barDur, barIdx) {
+      const cutoff = this.getEffectiveCutoff(profile.warmthHz);
+      [chord[0], chord[Math.min(2, chord.length - 1)]].forEach((semi, idx) => {
+        const f = midiToFreq(profile.rootMidi + semi);
+        this.spawnWarmVoice({
+          out,
+          freq: f,
+          type: "triangle",
+          startTime: t0,
+          attack: 1.6,
+          sustain: barDur * 0.45,
+          release: 2.4,
+          peakGain: idx === 0 ? 0.038 : 0.026,
+          cutoffHz: Math.min(780, cutoff),
+          detuneCents: idx === 0 ? -3 : 3
+        });
+      });
+      const arpOrder = profile.variant % 3 === 0 ? [0, 1, 2, 3, 2, 1] : profile.variant % 3 === 1 ? [0, 2, 1, 3, 4, 2] : [0, 1, 3, 2, 4, 3];
+      const stepDur = barDur / arpOrder.length;
+      arpOrder.forEach((chordPos, idx) => {
+        const semi = chord[chordPos % chord.length];
+        const octBoost = idx >= 4 && chord.length < 5 ? 12 : 0;
+        const f = midiToFreq(profile.rootMidi + semi + octBoost);
+        const jitter = (Math.random() - 0.5) * 0.035;
+        const start = Math.max(t0, t0 + idx * stepDur + jitter);
+        this.spawnWarmVoice({
+          out,
+          freq: f,
+          type: "sine",
+          startTime: start,
+          attack: 0.045,
+          sustain: 0.14,
+          release: 2.3,
+          peakGain: idx === 0 ? 0.052 : 0.038,
+          cutoffHz: cutoff
+        });
+        this.spawnWarmVoice({
+          out,
+          freq: f * 2,
+          type: "triangle",
+          startTime: start,
+          attack: 0.03,
+          sustain: 0.06,
+          release: 1,
+          peakGain: 9e-3,
+          cutoffHz: cutoff * 0.85
+        });
+      });
+      if ((barIdx + profile.variant) % 2 === 0) {
+        const deg = profile.melodyScale[(barIdx * 3 + profile.variant) % profile.melodyScale.length];
+        const f = midiToFreq(profile.rootMidi + 12 + deg);
+        this.spawnWarmVoice({
+          out,
+          freq: f,
+          type: "sine",
+          startTime: t0 + barDur * 0.5,
+          attack: 0.08,
+          sustain: 0.28,
+          release: 2.5,
+          peakGain: 0.032,
+          cutoffHz: cutoff
+        });
+      }
+    }
+    /** Warm sine/triangle harmonic drones with soft starlight shimmer */
+    playAmbientCosmicBar(profile, out, chord, t0, barDur, barIdx) {
+      const cutoff = this.getEffectiveCutoff(profile.warmthHz);
+      const subF = midiToFreq(profile.rootMidi + chord[0] - 12);
+      this.spawnWarmVoice({
+        out,
+        freq: subF,
+        type: "sine",
+        startTime: t0,
+        attack: 2,
+        sustain: barDur * 0.55,
+        release: 3.2,
+        peakGain: 0.09,
+        cutoffHz: 280
+      });
+      chord.slice(0, 4).forEach((semi, idx) => {
+        const f = midiToFreq(profile.rootMidi + semi);
+        this.spawnWarmVoice({
+          out,
+          freq: f,
+          type: idx % 2 === 0 ? "sine" : "triangle",
+          startTime: t0 + idx * 0.28,
+          attack: 2.1,
+          sustain: barDur * 0.48,
+          release: 3.4,
+          peakGain: 0.034,
+          cutoffHz: cutoff,
+          detuneCents: (idx % 2 === 0 ? 1 : -1) * (profile.detuneCents + 2)
+        });
+      });
+      if (profile.hasShimmer) {
+        const shimmerSlots = [0.24, 0.66];
+        shimmerSlots.forEach((frac, idx) => {
+          if (Math.random() > 0.72) return;
+          const deg = profile.melodyScale[(barIdx * 2 + idx * 3 + profile.variant) % profile.melodyScale.length];
+          const f = midiToFreq(profile.rootMidi + 24 + deg);
+          this.spawnWarmVoice({
+            out,
+            freq: f,
+            type: "sine",
+            startTime: t0 + barDur * frac,
+            attack: 0.55,
+            sustain: 0.4,
+            release: 3.2,
+            peakGain: 0.015,
+            cutoffHz: Math.min(1800, cutoff * 1.45)
+          });
+        });
+      }
+    }
+    spawnWarmVoice(opts) {
+      const ctx = this.ctx;
+      const osc = ctx.createOscillator();
+      const lp = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = opts.type;
+      osc.frequency.setValueAtTime(opts.freq, opts.startTime);
+      if (opts.detuneCents) {
+        osc.detune.setValueAtTime(opts.detuneCents, opts.startTime);
+      }
+      let lfo = null;
+      if (opts.vibratoHz && opts.vibratoDepthHz) {
+        lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.type = "sine";
+        lfo.frequency.setValueAtTime(opts.vibratoHz, opts.startTime);
+        lfoGain.gain.setValueAtTime(opts.vibratoDepthHz, opts.startTime);
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+      }
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(opts.cutoffHz, opts.startTime);
+      lp.Q.value = 0.55;
+      const t0 = opts.startTime;
+      const tPeak = t0 + opts.attack;
+      const tRel = tPeak + opts.sustain;
+      const tEnd = tRel + opts.release;
+      gain.gain.setValueAtTime(1e-4, t0);
+      gain.gain.linearRampToValueAtTime(Math.max(5e-4, opts.peakGain), tPeak);
+      gain.gain.setValueAtTime(Math.max(5e-4, opts.peakGain * 0.85), tRel);
+      gain.gain.exponentialRampToValueAtTime(1e-4, tEnd);
+      osc.connect(lp);
+      lp.connect(gain);
+      gain.connect(opts.out);
+      osc.start(t0);
+      osc.stop(tEnd + 0.05);
+      if (lfo) {
+        lfo.start(t0);
+        lfo.stop(tEnd + 0.05);
+      }
+    }
+  };
+
   // src/audio.ts
   var LOW_ACCURACY_NOVELTY_VOICE_RE = /eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|espeak|mbrola|festival/i;
   var MALE_JA_VOICE_RE = /otoya|hattori|keita|ichiro|daichi|naoki|takumi|kenji|masaru|show|male|男性|ja-jp-x-jad|ja-jp-x-htm/i;
@@ -4843,7 +5234,9 @@
     speechUnlocked = false;
     speechBlockedByAutoplay = false;
     failedVoiceNames = /* @__PURE__ */ new Set();
-    ttsEngine = "browser";
+    ttsEngine = isChibiTtsSupported() ? "chibi_tts" : "browser";
+    chibiVoice = DEFAULT_CHIBI_VOICE;
+    chibiTone = DEFAULT_CHIBI_TONE;
     googleCloudVoice = "auto";
     googleCloudApiKey = "";
     geminiApiKey = "";
@@ -4882,6 +5275,9 @@
     constructor() {
       this.initSpeechVoices();
       this.bindMobileGestureUnlock();
+      sharedChibiTtsClient.addStatusListener(() => {
+        this.onTtsStatusChange?.();
+      });
     }
     /**
      * iOS Safari & Android Chrome strictly require AudioContext creation/resume
@@ -5424,8 +5820,45 @@
           this.ttsAbortController = null;
         }
         this.inFlightTtsKey = null;
+        if (engine === "chibi_tts" && isChibiTtsSupported()) {
+          sharedChibiTtsClient.warmup();
+        }
         this.onTtsStatusChange?.();
       }
+    }
+    getChibiVoice() {
+      return this.chibiVoice;
+    }
+    setChibiVoice(voice, previewIfEnabled = false) {
+      if (!isValidChibiVoice(voice)) return;
+      if (this.chibiVoice !== voice) {
+        this.chibiVoice = voice;
+        this.lastTtsFallbackReason = null;
+        this.onTtsStatusChange?.();
+      }
+      if (previewIfEnabled && this.ttsEngine === "chibi_tts") {
+        this.previewCurrentNarrationVoice();
+      }
+    }
+    getChibiTone() {
+      return this.chibiTone;
+    }
+    setChibiTone(tone, previewIfEnabled = false) {
+      if (!isValidChibiTone(tone)) return;
+      if (this.chibiTone !== tone) {
+        this.chibiTone = tone;
+        this.lastTtsFallbackReason = null;
+        this.onTtsStatusChange?.();
+      }
+      if (previewIfEnabled && this.ttsEngine === "chibi_tts") {
+        this.previewCurrentNarrationVoice();
+      }
+    }
+    getChibiStatus() {
+      return sharedChibiTtsClient.getStatus();
+    }
+    warmupChibiTts() {
+      return sharedChibiTtsClient.warmup();
     }
     getGoogleCloudVoice() {
       return this.googleCloudVoice;
@@ -5625,6 +6058,15 @@
       return this.lastTtsFallbackReason;
     }
     getTtsActiveVoiceSummary() {
+      if (this.ttsEngine === "chibi_tts") {
+        return getExternalVoiceSummary(
+          "chibi_tts",
+          this.narrationPresetId,
+          this.googleCloudVoice,
+          null,
+          this.chibiVoice
+        );
+      }
       if (this.ttsEngine === "browser") {
         const info = this.getActiveNarrationVoiceInfo();
         return info.voiceName ? `\u30D6\u30E9\u30A6\u30B6\u6A19\u6E96 (${info.voiceName})` : "\u30D6\u30E9\u30A6\u30B6\u6A19\u6E96 (\u65E5\u672C\u8A9E)";
@@ -5760,7 +6202,7 @@
     }
     triggerVoicePreview(preset, immediate = false) {
       const isExternalConfigured = this.ttsEngine !== "browser" && this.hasConfiguredApiKey(this.ttsEngine);
-      if (this.ttsEngine === "aivisspeech") {
+      if (this.ttsEngine === "aivisspeech" || this.ttsEngine === "chibi_tts") {
         this.speakNow(preset.previewText, 5, void 0, true);
         return;
       }
@@ -6277,6 +6719,10 @@
       this.clearSpeechTimers();
       this.stopActiveExternalAudio();
       const token = ++this.speechToken;
+      if (this.ttsEngine === "chibi_tts") {
+        void this.speakWithChibiTtsPipeline(text, priority, ev, token);
+        return;
+      }
       if (this.ttsEngine === "aivisspeech") {
         void this.speakWithAivisSpeechPipeline(text, priority, ev, token);
         return;
@@ -6297,6 +6743,219 @@
         this.onTtsStatusChange?.();
       }
       this.speakWithBrowserTts(text, priority, ev, token, false);
+    }
+    /**
+     * 内蔵 chibi-tts (WASM SIMD / Web Worker) 向けの文単位分割＆先読みパイプライン再生。
+     * - 全TTS共通の誤読防止マスター辞書（normalizeJapaneseForTts mode: 'neural'）を適用してから合成する。
+     * - 初回モデルロード中に発話要求が来た場合はロード完了を待って chibi-tts で再生し、
+     *   非対応環境・タイムアウト・エラー時のみブラウザ標準 TTS へ自動フォールバックする。
+     */
+    async speakWithChibiTtsPipeline(text, priority, ev, token) {
+      const preset = NARRATION_VOICE_PRESETS[this.narrationPresetId];
+      const voice = this.chibiVoice;
+      const tone = this.chibiTone;
+      this.lastSpokenText = text;
+      this.lastSpokenReading = toJapaneseSpeechReading(text, { mode: "neural" }).spokenText || text;
+      this.currentNarratedEvent = ev ?? null;
+      this.isSpeaking = true;
+      this.duckBgmVolume();
+      this.clearSubtitleState(true);
+      this.onNarrationStateChange?.(true);
+      if (ev) {
+        this.onNarrationEventStart?.(ev);
+      }
+      const ac = new AbortController();
+      const prefetchAc = new AbortController();
+      this.ttsAbortController = ac;
+      this.aivisPrefetchAbortController = prefetchAc;
+      const fallbackToBrowser = (err, remainingText) => {
+        if (this.ttsAbortController === ac) this.ttsAbortController = null;
+        if (this.aivisPrefetchAbortController === prefetchAc) this.aivisPrefetchAbortController = null;
+        try {
+          prefetchAc.abort();
+        } catch {
+        }
+        this.ttsSynthesizing = false;
+        if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+          this.onTtsStatusChange?.();
+          return;
+        }
+        const detail = err instanceof Error ? err.message : String(err || "\u5408\u6210\u30A8\u30E9\u30FC");
+        this.lastTtsFallbackReason = `chibi-tts (${detail}) \u306E\u305F\u3081\u30D6\u30E9\u30A6\u30B6\u6A19\u6E96TTS\u3078\u30D5\u30A9\u30FC\u30EB\u30D0\u30C3\u30AF`;
+        this.onTtsStatusChange?.();
+        this.speakWithBrowserTts(remainingText || text, priority, ev, token, true);
+      };
+      if (!isChibiTtsSupported()) {
+        fallbackToBrowser(
+          new Error("\u975E\u5BFE\u5FDC\u74B0\u5883\uFF08WebAssembly SIMD \u307E\u305F\u306F https / localhost \u304C\u5FC5\u8981\uFF09"),
+          text
+        );
+        return;
+      }
+      const chibiParams = resolveChibiTtsParams(this.narrationPresetId, tone, this.nightMode);
+      const voiceVariant = `${voice}#${tone}#s${chibiParams.speed.toFixed(2)}`;
+      const segments = splitAivisSpeechSegments(text);
+      if (segments.length === 0) {
+        this.ttsSynthesizing = false;
+        this.clearSubtitleState(true);
+        this.isSpeaking = false;
+        this.advanceQueueOrRestore();
+        return;
+      }
+      const fetchSegment = async (segText, signal, isPrefetch) => {
+        const cacheKey = TtsAudioCache.buildKey(
+          "chibi_tts",
+          this.narrationPresetId,
+          this.nightMode,
+          segText,
+          voiceVariant
+        );
+        const cached = this.ttsAudioCache.get(cacheKey);
+        if (cached) {
+          if (!isPrefetch) {
+            this.ttsCacheHits++;
+            this.onTtsStatusChange?.();
+          }
+          return { ok: true, audio: cached };
+        }
+        const normalized = insertHalfWidthSpacePauses(
+          normalizeJapaneseForTts(segText, { mode: "neural" })
+        );
+        if (!normalized) {
+          return { ok: false, error: new Error("\u6717\u8AAD\u30C6\u30AD\u30B9\u30C8\u304C\u7A7A\u3067\u3059") };
+        }
+        try {
+          if (!isPrefetch) {
+            this.ttsSynthesizing = true;
+            this.ttsApiRequestCount++;
+            this.onTtsStatusChange?.();
+          } else {
+            this.ttsApiRequestCount++;
+          }
+          const audio = await sharedChibiTtsClient.synthesize({
+            text: normalized,
+            voice,
+            speed: chibiParams.speed,
+            pitchShift: chibiParams.pitchShift,
+            pitchRange: chibiParams.pitchRange,
+            volumeScale: chibiParams.volumeScale,
+            seed: 0,
+            signal
+          });
+          if (this.ttsEngine === "chibi_tts" && this.chibiVoice === voice && this.chibiTone === tone) {
+            this.ttsAudioCache.set(cacheKey, audio);
+          }
+          return { ok: true, audio };
+        } catch (err) {
+          return { ok: false, error: err };
+        } finally {
+          if (!isPrefetch) {
+            this.ttsSynthesizing = false;
+            this.onTtsStatusChange?.();
+          }
+        }
+      };
+      const nowMs = () => typeof performance !== "undefined" ? performance.now() : Date.now();
+      const gapParams = { pauseLengthScale: 1 };
+      let currentOutcome = await fetchSegment(segments[0], ac.signal, false);
+      let lastTrailingSilenceSec = 0.04;
+      for (let i = 0; i < segments.length; i++) {
+        if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+          return;
+        }
+        if (!currentOutcome.ok) {
+          const remainingText = segments.slice(i).join("");
+          fallbackToBrowser(currentOutcome.error, remainingText);
+          return;
+        }
+        if (this.lastTtsFallbackReason !== null) {
+          this.lastTtsFallbackReason = null;
+          this.onTtsStatusChange?.();
+        }
+        const currentSilence = measureWavEdgeSilenceSec(currentOutcome.audio.audioData);
+        const currentTrailingSec = currentSilence?.trailingSilenceSec ?? 0.04;
+        lastTrailingSilenceSec = currentTrailingSec;
+        let nextPromise = null;
+        if (i + 1 < segments.length) {
+          nextPromise = fetchSegment(segments[i + 1], prefetchAc.signal, true);
+        } else if (this.narrationQueue.length > 0) {
+          const nextEvText = this.narrationQueue[0]?.text;
+          if (nextEvText) {
+            const nextFirstSeg = splitAivisSpeechSegments(nextEvText)[0];
+            if (nextFirstSeg) {
+              void fetchSegment(nextFirstSeg, prefetchAc.signal, true);
+            }
+          }
+        }
+        try {
+          await this.playAivisSpeechSegmentBuffer(
+            currentOutcome.audio.audioData,
+            currentOutcome.audio.mimeType,
+            currentOutcome.audio.volumeScale,
+            segments[i],
+            text,
+            preset,
+            token
+          );
+        } catch (playErr) {
+          if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+            return;
+          }
+          const remainingText = segments.slice(i).join("");
+          this.lastTtsFallbackReason = `${formatTtsPlaybackError(playErr)}\u306E\u305F\u3081\u30D6\u30E9\u30A6\u30B6\u6A19\u6E96TTS\u3078\u30D5\u30A9\u30FC\u30EB\u30D0\u30C3\u30AF`;
+          this.onTtsStatusChange?.();
+          this.speakWithBrowserTts(remainingText || text, priority, ev, token, true);
+          return;
+        }
+        if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+          return;
+        }
+        if (nextPromise) {
+          const segEndedAt = nowMs();
+          const nextOutcome = await nextPromise;
+          if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+            return;
+          }
+          if (nextOutcome.ok) {
+            const elapsedWaitSec = Math.max(0, (nowMs() - segEndedAt) / 1e3);
+            const nextSilence = measureWavEdgeSilenceSec(nextOutcome.audio.audioData);
+            const nextLeadingSec = nextSilence?.leadingSilenceSec ?? 0.03;
+            const targetGapSec = computeAivisTargetInterSegmentGapSec(
+              segments[i],
+              gapParams,
+              this.nightMode
+            );
+            const remainingWaitSec = targetGapSec - (currentTrailingSec + elapsedWaitSec + nextLeadingSec);
+            if (remainingWaitSec >= 0.015) {
+              await this.waitAivisSegmentPause(Math.round(remainingWaitSec * 1e3), token);
+              if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+                return;
+              }
+            }
+          }
+          currentOutcome = nextOutcome;
+        }
+      }
+      if (token !== this.speechToken) return;
+      this.clearSpeechTimers();
+      this.stopActiveExternalAudio();
+      this.clearSubtitleState(true);
+      if (this.narrationQueue.length > 0 && this.narrationEnabled && !this.muted) {
+        const lastTargetGapSec = computeAivisTargetInterSegmentGapSec(
+          segments[segments.length - 1],
+          gapParams,
+          this.nightMode
+        );
+        const eventBoundaryWaitSec = lastTargetGapSec - (lastTrailingSilenceSec + 0.03);
+        if (eventBoundaryWaitSec >= 0.015) {
+          await this.waitAivisSegmentPause(Math.round(eventBoundaryWaitSec * 1e3), token);
+          if (token !== this.speechToken || !this.narrationEnabled || this.muted) {
+            return;
+          }
+        }
+      }
+      this.isSpeaking = false;
+      this.advanceQueueOrRestore();
     }
     /**
      * AivisSpeech Engine 向けの低遅延・文単位分割＆先読みパイプライン再生。
@@ -37686,6 +38345,11 @@
     ttsSettingsPopover = document.getElementById("tts-settings-popover");
     ttsEnginePills = document.getElementById("tts-engine-pills");
     ttsLocalNotice = document.getElementById("tts-local-notice");
+    ttsChibiSection = document.getElementById("tts-chibi-section");
+    ttsChibiVoiceSelect = document.getElementById("tts-chibi-voice-select");
+    btnTtsChibiPreview = document.getElementById("btn-tts-chibi-preview");
+    ttsChibiToneSelect = document.getElementById("tts-chibi-tone-select");
+    ttsChibiModelStatus = document.getElementById("tts-chibi-model-status");
     ttsBrowserNote = document.getElementById("tts-browser-note");
     ttsGoogleVoiceSection = document.getElementById("tts-google-voice-section");
     ttsGoogleVoiceSelect = document.getElementById("tts-google-voice-select");
@@ -37710,7 +38374,17 @@
     ttsStatusMsg = document.getElementById("tts-status-msg");
     btnTtsTest = document.getElementById("btn-tts-test");
     ttsSettingsPopoverOpen = false;
-    ttsEngine = "browser";
+    ttsEngine = "chibi_tts";
+    ttsChibiVoice = DEFAULT_CHIBI_VOICE;
+    ttsChibiTone = DEFAULT_CHIBI_TONE;
+    ttsChibiStatus = {
+      supported: true,
+      state: "idle",
+      progress: 0,
+      lastError: null,
+      availableVoices: ["shizuka", "kasumi", "mio", "genbu", "oboro", "yamato"]
+    };
+    ttsChibiVoicesSignature = "";
     ttsGoogleCloudVoice = "auto";
     ttsPresetId = "deep_male";
     ttsGoogleCloudApiKey = "";
@@ -38285,6 +38959,18 @@
         const engine = btn.dataset.ttsEngine;
         this.cb.onPlayClick();
         this.cb.onSetTtsEngine(engine);
+      });
+      this.ttsChibiVoiceSelect.addEventListener("change", () => {
+        this.cb.onPlayClick();
+        this.cb.onSetChibiVoice(this.ttsChibiVoiceSelect.value);
+      });
+      this.ttsChibiToneSelect.addEventListener("change", () => {
+        this.cb.onPlayClick();
+        this.cb.onSetChibiTone(this.ttsChibiToneSelect.value);
+      });
+      this.btnTtsChibiPreview.addEventListener("click", () => {
+        this.cb.onPlayClick();
+        this.cb.onTestTts();
       });
       this.ttsGoogleVoiceSelect.addEventListener("change", () => {
         this.cb.onPlayClick();
@@ -38997,6 +39683,9 @@
     }
     updateTtsSettingsState(state) {
       this.ttsEngine = state.engine;
+      if (state.chibiVoice) this.ttsChibiVoice = state.chibiVoice;
+      if (state.chibiTone) this.ttsChibiTone = state.chibiTone;
+      if (state.chibiStatus) this.ttsChibiStatus = state.chibiStatus;
       this.ttsGoogleCloudVoice = state.googleCloudVoice;
       if (typeof state.aivisSpeechUrl === "string") this.ttsAivisSpeechUrl = state.aivisSpeechUrl;
       if (typeof state.aivisSpeechSpeaker === "string") this.ttsAivisSpeechSpeaker = state.aivisSpeechSpeaker;
@@ -39075,13 +39764,37 @@
         btn.classList.toggle("active", isActive);
         btn.setAttribute("aria-pressed", isActive ? "true" : "false");
       });
+      const isChibi = engine === "chibi_tts";
       const isCloudKeyEngine = engine === "google_cloud" || engine === "gemini";
       const isAivis = engine === "aivisspeech";
+      const isExternalLocalRequired = isCloudKeyEngine || isAivis;
       const isNonBrowser = engine !== "browser";
       const activeKey = engine === "google_cloud" ? this.ttsGoogleCloudApiKey : engine === "gemini" ? this.ttsGeminiApiKey : "";
       const hasKey = activeKey.trim().length > 0;
-      this.ttsLocalNotice?.classList.toggle("highlighted", isNonBrowser);
-      this.ttsBrowserNote.style.display = isNonBrowser ? "none" : "";
+      this.ttsLocalNotice?.classList.toggle("highlighted", isExternalLocalRequired);
+      this.ttsChibiSection.style.display = isChibi ? "flex" : "none";
+      if (isChibi) {
+        this.syncChibiVoiceOptions();
+        if (this.ttsChibiVoiceSelect.value !== this.ttsChibiVoice) {
+          this.ttsChibiVoiceSelect.value = this.ttsChibiVoice;
+        }
+        if (this.ttsChibiToneSelect.value !== this.ttsChibiTone) {
+          this.ttsChibiToneSelect.value = this.ttsChibiTone;
+        }
+        const st = this.ttsChibiStatus;
+        if (!st.supported || st.state === "unsupported") {
+          this.ttsChibiModelStatus.textContent = "\u26A0 \u3053\u306E\u74B0\u5883\u306F chibi-tts\uFF08WebAssembly SIMD / https\u30FBlocalhost\uFF09\u975E\u5BFE\u5FDC\u306E\u305F\u3081\u3001\u30D6\u30E9\u30A6\u30B6\u6A19\u6E96TTS\u3078\u81EA\u52D5\u30D5\u30A9\u30FC\u30EB\u30D0\u30C3\u30AF\u3057\u307E\u3059\u3002";
+        } else if (st.state === "loading") {
+          this.ttsChibiModelStatus.textContent = `\u23F3 \u5185\u8535AI\u97F3\u58F0\u30E2\u30C7\u30EB\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D... ${st.progress}%\uFF08\u521D\u56DE\u306E\u307F\u6570\u79D2\u304B\u304B\u308A\u307E\u3059\uFF09`;
+        } else if (st.state === "ready") {
+          this.ttsChibiModelStatus.textContent = `\u2713 \u5185\u8535AI\u97F3\u58F0\u30E2\u30C7\u30EB\u6E96\u5099\u5B8C\u4E86\uFF08${st.availableVoices.length}\u8A71\u8005\u5229\u7528\u53EF\u80FD\u30FB\u5168TTS\u5171\u901A\u8AA4\u8AAD\u9632\u6B62\u8F9E\u66F8\u3092\u81EA\u52D5\u9069\u7528\uFF09`;
+        } else if (st.state === "error") {
+          this.ttsChibiModelStatus.textContent = `\u26A0 \u30E2\u30C7\u30EB\u8AAD\u307F\u8FBC\u307F\u30A8\u30E9\u30FC: ${st.lastError || "\u4E0D\u660E\u306A\u30A8\u30E9\u30FC"}\uFF08\u30D6\u30E9\u30A6\u30B6\u6A19\u6E96TTS\u3078\u81EA\u52D5\u30D5\u30A9\u30FC\u30EB\u30D0\u30C3\u30AF\uFF09`;
+        } else {
+          this.ttsChibiModelStatus.textContent = "\u30D6\u30E9\u30A6\u30B6\u5185 WebAssembly \u3067\u52D5\u4F5C\u3059\u308B\u8EFD\u91CF\u30CB\u30E5\u30FC\u30E9\u30EB\u65E5\u672C\u8A9E\u97F3\u58F0\u3067\u3059\uFF08API\u30AD\u30FC\u4E0D\u8981\u30FB\u5168TTS\u5171\u901A\u8AA4\u8AAD\u9632\u6B62\u8F9E\u66F8\u3092\u81EA\u52D5\u9069\u7528\uFF09\u3002";
+        }
+      }
+      this.ttsBrowserNote.style.display = engine === "browser" ? "" : "none";
       this.ttsGoogleVoiceSection.style.display = engine === "google_cloud" ? "flex" : "none";
       if (engine === "google_cloud" && this.ttsGoogleVoiceSelect.value !== this.ttsGoogleCloudVoice) {
         this.ttsGoogleVoiceSelect.value = this.ttsGoogleCloudVoice;
@@ -39116,7 +39829,7 @@
       if (isCloudKeyEngine && document.activeElement !== this.ttsApiKeyInput && this.ttsApiKeyInput.value !== activeKey) {
         this.ttsApiKeyInput.value = activeKey;
       }
-      this.btnTtsSettings.classList.toggle("active", isCloudKeyEngine && hasKey || isAivis);
+      this.btnTtsSettings.classList.toggle("active", isCloudKeyEngine && hasKey || isAivis || isChibi);
       this.btnTtsSettings.classList.toggle("needs-key", isCloudKeyEngine && !hasKey);
       if (isCloudKeyEngine && !hasKey) {
         this.btnTtsSettings.textContent = "\u{1F511} API\u30AD\u30FC\u672A\u8A2D\u5B9A";
@@ -39126,6 +39839,15 @@
         this.btnTtsSettings.textContent = "\u{1F511} Gemini\u8A2D\u5B9A\u6E08";
       } else if (isAivis) {
         this.btnTtsSettings.textContent = this.ttsAivisSpeechSpeakers.length > 0 ? "\u{1F399} Aivis\u63A5\u7D9A\u6E08" : "\u{1F399} Aivis\u8A2D\u5B9A";
+      } else if (isChibi) {
+        const st = this.ttsChibiStatus;
+        if (st.state === "loading") {
+          this.btnTtsSettings.textContent = `\u23F3 AI\u97F3\u58F0 ${st.progress}%`;
+        } else if (st.state === "ready") {
+          this.btnTtsSettings.textContent = `\u{1F399} ${this.ttsChibiVoice}`;
+        } else {
+          this.btnTtsSettings.textContent = "\u{1F399} TTS\u8A2D\u5B9A";
+        }
       } else {
         this.btnTtsSettings.textContent = "\u{1F511} TTS\u8A2D\u5B9A";
       }
@@ -39136,17 +39858,34 @@
       this.ttsStatusMsg.classList.remove("warn", "ok");
       if (this.ttsAivisSpeechLoading && isAivis) {
         this.ttsStatusMsg.textContent = "\u23F3 AivisSpeech Engine \u304B\u3089\u8A71\u8005\u4E00\u89A7\u3092\u53D6\u5F97\u4E2D...";
+      } else if (isChibi && this.ttsChibiStatus.state === "loading") {
+        this.ttsStatusMsg.textContent = `\u23F3 chibi-tts \u30E2\u30C7\u30EB\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D... ${this.ttsChibiStatus.progress}%`;
       } else if (this.ttsSynthesizing && isNonBrowser) {
         if (engine === "gemini") {
           this.ttsStatusMsg.textContent = "\u23F3 Gemini TTS \u3067\u97F3\u58F0\u3092\u5408\u6210\u4E2D...\uFF08\u521D\u56DE\u306F10\u301C30\u79D2\u307B\u3069\u304B\u304B\u308B\u5834\u5408\u304C\u3042\u308A\u307E\u3059\uFF09";
         } else if (isAivis) {
           this.ttsStatusMsg.textContent = "\u23F3 AivisSpeech \u3067\u97F3\u58F0\u3092\u5408\u6210\u4E2D...";
+        } else if (isChibi) {
+          this.ttsStatusMsg.textContent = `\u23F3 chibi-tts (${this.ttsChibiVoice}) \u3067\u97F3\u58F0\u3092\u5408\u6210\u4E2D...`;
         } else {
           this.ttsStatusMsg.textContent = "\u23F3 Google Cloud TTS \u3067\u97F3\u58F0\u3092\u5408\u6210\u4E2D...";
         }
       } else if (this.ttsFallbackReason) {
         this.ttsStatusMsg.textContent = `\u26A0 ${this.ttsFallbackReason}`;
         this.ttsStatusMsg.classList.add("warn");
+      } else if (isChibi && (!this.ttsChibiStatus.supported || this.ttsChibiStatus.state === "unsupported")) {
+        this.ttsStatusMsg.textContent = "\u26A0 chibi-tts \u975E\u5BFE\u5FDC\u74B0\u5883\u306E\u305F\u3081\u30D6\u30E9\u30A6\u30B6\u6A19\u6E96TTS\u306B\u30D5\u30A9\u30FC\u30EB\u30D0\u30C3\u30AF\u3057\u307E\u3059";
+        this.ttsStatusMsg.classList.add("warn");
+      } else if (isChibi && this.ttsChibiStatus.state === "error") {
+        this.ttsStatusMsg.textContent = `\u26A0 chibi-tts \u30A8\u30E9\u30FC: ${this.ttsChibiStatus.lastError || "\u8AAD\u307F\u8FBC\u307F\u5931\u6557"}`;
+        this.ttsStatusMsg.classList.add("warn");
+      } else if (isChibi) {
+        if (this.ttsChibiStatus.state === "ready") {
+          this.ttsStatusMsg.textContent = `\u2713 chibi-tts (${this.ttsChibiVoice}) \u6E96\u5099\u5B8C\u4E86${optSuffix}`;
+          this.ttsStatusMsg.classList.add("ok");
+        } else {
+          this.ttsStatusMsg.textContent = `chibi-tts (${this.ttsChibiVoice}) \u5F85\u6A5F\u4E2D\uFF08\u521D\u56DE\u6717\u8AAD\u307E\u305F\u306F\u8A66\u8074\u3067\u81EA\u52D5\u8AAD\u307F\u8FBC\u307F\uFF09`;
+        }
       } else if (isAivis && this.ttsAivisSpeechError) {
         this.ttsStatusMsg.textContent = `\u26A0 ${this.ttsAivisSpeechError}`;
         this.ttsStatusMsg.classList.add("warn");
@@ -39168,6 +39907,28 @@
         this.ttsStatusMsg.classList.add("ok");
       } else {
         this.ttsStatusMsg.textContent = "\u30B9\u30C6\u30FC\u30BF\u30B9: \u30D6\u30E9\u30A6\u30B6\u6A19\u6E96TTS\u3092\u4F7F\u7528\u4E2D";
+      }
+    }
+    syncChibiVoiceOptions() {
+      const avail = this.ttsChibiStatus.availableVoices;
+      const sig = avail.join(",");
+      if (sig === this.ttsChibiVoicesSignature) return;
+      this.ttsChibiVoicesSignature = sig;
+      const availSet = new Set(avail);
+      const filtered = CHIBI_VOICE_OPTIONS.filter((opt) => availSet.size === 0 || availSet.has(opt.id));
+      const list = filtered.length > 0 ? filtered : CHIBI_VOICE_OPTIONS;
+      const sel = this.ttsChibiVoiceSelect;
+      sel.innerHTML = "";
+      for (const opt of list) {
+        const el = document.createElement("option");
+        el.value = opt.id;
+        el.textContent = opt.label;
+        sel.appendChild(el);
+      }
+      if (list.some((o) => o.id === this.ttsChibiVoice)) {
+        sel.value = this.ttsChibiVoice;
+      } else {
+        sel.value = list[0].id;
       }
     }
     syncAivisSpeechSpeakerOptions() {
@@ -42003,9 +42764,27 @@
         audio.setTtsEngine(engine);
         saveSetting("tts_engine", engine).catch(() => {
         });
+        saveSetting("tts_default_migration_v1", "done").catch(() => {
+        });
         if (engine === "aivisspeech" && audio.getAivisSpeechSpeakers().length === 0) {
           void audio.refreshAivisSpeechSpeakers();
         }
+        syncTtsSettingsUi();
+        if (sim) syncWindowGame();
+      },
+      onSetChibiVoice: (voice) => {
+        audio.unlockAndStart();
+        audio.setChibiVoice(voice, false);
+        saveSetting("tts_chibi_voice", voice).catch(() => {
+        });
+        syncTtsSettingsUi();
+        if (sim) syncWindowGame();
+      },
+      onSetChibiTone: (tone) => {
+        audio.unlockAndStart();
+        audio.setChibiTone(tone, false);
+        saveSetting("tts_chibi_tone", tone).catch(() => {
+        });
         syncTtsSettingsUi();
         if (sim) syncWindowGame();
       },
@@ -42257,6 +43036,9 @@
       const dictStatus = audio.getAivisSpeechUserDictStatus();
       ui.updateTtsSettingsState({
         engine: audio.getTtsEngine(),
+        chibiVoice: audio.getChibiVoice(),
+        chibiTone: audio.getChibiTone(),
+        chibiStatus: audio.getChibiStatus(),
         googleCloudVoice: audio.getGoogleCloudVoice(),
         aivisSpeechUrl: audio.getAivisSpeechBaseUrl(),
         aivisSpeechSpeaker: audio.getAivisSpeechSpeaker(),
@@ -42506,6 +43288,9 @@
           narrationEnabled: audio.isNarrationEnabled(),
           narrationPreset: audio.getNarrationPreset(),
           ttsEngine: audio.getTtsEngine(),
+          ttsChibiVoice: audio.getChibiVoice(),
+          ttsChibiTone: audio.getChibiTone(),
+          ttsChibiStatus: audio.getChibiStatus(),
           ttsGoogleCloudVoice: audio.getGoogleCloudVoice(),
           ttsAivisSpeechUrl: audio.getAivisSpeechBaseUrl(),
           ttsAivisSpeechSpeaker: audio.getAivisSpeechSpeaker(),
@@ -42641,6 +43426,24 @@
           if (!isValidTtsEngine(engine)) return;
           audio.setTtsEngine(engine);
           saveSetting("tts_engine", engine).catch(() => {
+          });
+          saveSetting("tts_default_migration_v1", "done").catch(() => {
+          });
+          syncTtsSettingsUi();
+          syncWindowGame();
+        },
+        setChibiVoice: (voice) => {
+          if (!isValidChibiVoice(voice)) return;
+          audio.setChibiVoice(voice, false);
+          saveSetting("tts_chibi_voice", voice).catch(() => {
+          });
+          syncTtsSettingsUi();
+          syncWindowGame();
+        },
+        setChibiTone: (tone) => {
+          if (!isValidChibiTone(tone)) return;
+          audio.setChibiTone(tone, false);
+          saveSetting("tts_chibi_tone", tone).catch(() => {
           });
           syncTtsSettingsUi();
           syncWindowGame();
@@ -42871,8 +43674,11 @@
       loadSetting("tts_aivisspeech_url").catch(() => null),
       loadSetting("tts_aivisspeech_speaker").catch(() => null),
       loadSetting("tts_aivisspeech_params").catch(() => null),
-      loadSetting("tts_engine").catch(() => null)
-    ]).then(([savedUrl, savedSpeaker, savedParams, savedEngine]) => {
+      loadSetting("tts_engine").catch(() => null),
+      loadSetting("tts_chibi_voice").catch(() => null),
+      loadSetting("tts_chibi_tone").catch(() => null),
+      loadSetting("tts_default_migration_v1").catch(() => null)
+    ]).then(([savedUrl, savedSpeaker, savedParams, savedEngine, savedChibiVoice, savedChibiTone, migratedV1]) => {
       if (savedUrl) {
         audio.setAivisSpeechBaseUrl(savedUrl);
       } else if (typeof window !== "undefined" && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") && window.location.port === "8787") {
@@ -42888,11 +43694,33 @@
         } catch {
         }
       }
-      if (savedEngine && isValidTtsEngine(savedEngine)) {
+      if (savedChibiVoice && isValidChibiVoice(savedChibiVoice)) {
+        audio.setChibiVoice(savedChibiVoice, false);
+      }
+      if (savedChibiTone && isValidChibiTone(savedChibiTone)) {
+        audio.setChibiTone(savedChibiTone, false);
+      }
+      const chibiSupported = isChibiTtsSupported();
+      if (!migratedV1 && (!savedEngine || savedEngine === "browser")) {
+        if (chibiSupported) {
+          audio.setTtsEngine("chibi_tts");
+          saveSetting("tts_engine", "chibi_tts").catch(() => {
+          });
+          saveSetting("tts_default_migration_v1", "done").catch(() => {
+          });
+        } else {
+          audio.setTtsEngine("browser");
+        }
+      } else if (savedEngine && isValidTtsEngine(savedEngine)) {
         audio.setTtsEngine(savedEngine);
         if (savedEngine === "aivisspeech") {
           void audio.refreshAivisSpeechSpeakers();
         }
+      } else {
+        audio.setTtsEngine(chibiSupported ? "chibi_tts" : "browser");
+      }
+      if (audio.getTtsEngine() === "chibi_tts" && chibiSupported) {
+        audio.warmupChibiTts();
       }
       syncTtsSettingsUi();
       if (sim) syncWindowGame();

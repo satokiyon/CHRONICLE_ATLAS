@@ -272,3 +272,24 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-----------
+The following packages and model weights may be included in this product:
+
+chibi-tts / chibi-yomi / chibi-runtime (WebAssembly TTS & Reading Engine)
+
+The Web edition runs `chibi-tts` and `chibi-yomi` model weights developed by
+Simulacra Inc. on `chibi-runtime` WebAssembly modules:
+
+- https://github.com/simulacra-inc/chibi-tts
+- https://github.com/simulacra-inc/chibi-yomi
+- https://github.com/simulacra-inc/chibi-runtime
+
+Licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+Custom fine-tuned 6-voice weights (`chibi/models/suiko-chibi-tts-int4.gguf`)
+are trained with `chibi-tts add-voice` using synthetic voice designs generated
+by Irodori-TTS (https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small, MIT
+License) and/or CC0-1.0 Japanese speech corpora, and are distributed under the
+Apache License, Version 2.0.

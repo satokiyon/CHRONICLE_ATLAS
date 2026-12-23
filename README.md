@@ -30,9 +30,10 @@
   - 観測するだけでなく、国家や英雄に対して「神の奇跡」で介入できます。
   - 栄枯盛衰グラフ、英雄録、歴史年表、過去の世界アーカイブ、表示フィルタ、ナイトモード、文字サイズ切替（100%〜260%）を備えています。
 - **音声朗読（TTS）＆字幕同期**
-  - ブラウザ標準 TTS に加え、ローカル PC で動作する **AivisSpeech Engine**（および VOICEVOX 互換 API）に対応しています。
+  - デフォルトで **chibi-tts（内蔵 AI 音声・既定話者 `shizuka` / 6 話者対応）** を搭載し、API キーや外部サーバー不要でブラウザ内 WebAssembly 上で高品質な日本語朗読が行えます（非対応環境や `index.html` 直開き時はブラウザ標準 TTS へ自動フォールバック）。
+  - さらに、ローカル PC で動作する **AivisSpeech Engine**（および VOICEVOX 互換 API）、Google Cloud TTS、Gemini TTS にも対応しています。
   - 文単位の先読み合成パイプラインにより低遅延で朗読し、イベント単位で音声と字幕が同期します。
-  - **784語** の難読語・歴史用語・架空名称向けユーザー辞書を内蔵し、起動時に AivisSpeech へ自動同期されます。
+  - **784語** の難読語・歴史用語・架空名称向け共通誤読防止辞書を内蔵し、chibi-tts・ブラウザ標準・クラウド TTS へ自動適用されるほか、AivisSpeech 接続時にも自動同期されます。
 
 ---
 
@@ -59,11 +60,12 @@ GitHub Pages 上でそのままブラウザプレイできます（BGM・ブラ�
 > - **AivisSpeech Engine の CORS 設定を `All` にする** ことで、方法1のまま接続先 URL に `http://127.0.0.1:10101` を指定して利用できます。  
 > - CORS を `All` にすると他の Web サイトからもローカルの AivisSpeech へアクセス可能になるため、セキュリティを重視する場合は下の **方法2**（同梱プロキシ経由・CORS 設定不要）での起動をおすすめします。
 
-### 方法2：AivisSpeech Engine 連携を使う場合（同梱サーバーで起動）
+### 方法2：chibi-tts（内蔵AI音声）や AivisSpeech Engine 連携をローカルで使う場合（同梱サーバーで起動）
 
-Node.js がインストールされていれば、同梱のローカルサーバーを起動するだけでアプリ配信と AivisSpeech Engine の CORS 回避プロキシが同時に立ち上がります。
+Node.js がインストールされていれば、初回のみ chibi-tts ランタイムを配置したうえで同梱ローカルサーバーを起動することで、chibi-tts（`shizuka` ほか6話者）と AivisSpeech Engine の CORS 回避プロキシが同時に利用できます。
 
 ```bash
+npm run prepare:chibi
 node tools/aivis-proxy-server.mjs
 ```
 

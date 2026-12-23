@@ -1,5 +1,13 @@
 import { buildAivisUserDictImportPayload } from './aivisUserDict';
-import { AtlasAudio, isValidGoogleCloudVoice, isValidNarrationPreset, isValidTtsEngine } from './audio';
+import {
+  AtlasAudio,
+  isChibiTtsSupported,
+  isValidChibiTone,
+  isValidChibiVoice,
+  isValidGoogleCloudVoice,
+  isValidNarrationPreset,
+  isValidTtsEngine,
+} from './audio';
 import { loadSetting, saveSetting } from './platform';
 import { AtlasRenderer, type AtlasSprites } from './renderer';
 import { MAX_YEAR, WorldSimulation } from './simulation';
@@ -16,6 +24,8 @@ import {
   type AivisSpeechSpeakerSelection,
   type AivisSpeechUserAdjustments,
   type AutoFocusViewportInsets,
+  type ChibiTtsToneId,
+  type ChibiTtsVoiceId,
   type ChronicleEvent,
   type DivineMiracleChoice,
   type EventCategory,
@@ -1137,9 +1147,24 @@ async function boot(): Promise<void> {
       audio.unlockAndStart();
       audio.setTtsEngine(engine);
       saveSetting('tts_engine', engine).catch(() => {});
+      saveSetting('tts_default_migration_v1', 'done').catch(() => {});
       if (engine === 'aivisspeech' && audio.getAivisSpeechSpeakers().length === 0) {
         void audio.refreshAivisSpeechSpeakers();
       }
+      syncTtsSettingsUi();
+      if (sim) syncWindowGame();
+    },
+    onSetChibiVoice: (voice: ChibiTtsVoiceId) => {
+      audio.unlockAndStart();
+      audio.setChibiVoice(voice, false);
+      saveSetting('tts_chibi_voice', voice).catch(() => {});
+      syncTtsSettingsUi();
+      if (sim) syncWindowGame();
+    },
+    onSetChibiTone: (tone: ChibiTtsToneId) => {
+      audio.unlockAndStart();
+      audio.setChibiTone(tone, false);
+      saveSetting('tts_chibi_tone', tone).catch(() => {});
       syncTtsSettingsUi();
       if (sim) syncWindowGame();
     },
@@ -1390,6 +1415,9 @@ async function boot(): Promise<void> {
     const dictStatus = audio.getAivisSpeechUserDictStatus();
     ui.updateTtsSettingsState({
       engine: audio.getTtsEngine(),
+      chibiVoice: audio.getChibiVoice(),
+      chibiTone: audio.getChibiTone(),
+      chibiStatus: audio.getChibiStatus(),
       googleCloudVoice: audio.getGoogleCloudVoice(),
       aivisSpeechUrl: audio.getAivisSpeechBaseUrl(),
       aivisSpeechSpeaker: audio.getAivisSpeechSpeaker(),
@@ -1660,6 +1688,9 @@ async function boot(): Promise<void> {
         narrationEnabled: audio.isNarrationEnabled(),
         narrationPreset: audio.getNarrationPreset(),
         ttsEngine: audio.getTtsEngine(),
+        ttsChibiVoice: audio.getChibiVoice(),
+        ttsChibiTone: audio.getChibiTone(),
+        ttsChibiStatus: audio.getChibiStatus(),
         ttsGoogleCloudVoice: audio.getGoogleCloudVoice(),
         ttsAivisSpeechUrl: audio.getAivisSpeechBaseUrl(),
         ttsAivisSpeechSpeaker: audio.getAivisSpeechSpeaker(),
@@ -1794,6 +1825,21 @@ async function boot(): Promise<void> {
         if (!isValidTtsEngine(engine)) return;
         audio.setTtsEngine(engine);
         saveSetting('tts_engine', engine).catch(() => {});
+        saveSetting('tts_default_migration_v1', 'done').catch(() => {});
+        syncTtsSettingsUi();
+        syncWindowGame();
+      },
+      setChibiVoice: (voice: ChibiTtsVoiceId) => {
+        if (!isValidChibiVoice(voice)) return;
+        audio.setChibiVoice(voice, false);
+        saveSetting('tts_chibi_voice', voice).catch(() => {});
+        syncTtsSettingsUi();
+        syncWindowGame();
+      },
+      setChibiTone: (tone: ChibiTtsToneId) => {
+        if (!isValidChibiTone(tone)) return;
+        audio.setChibiTone(tone, false);
+        saveSetting('tts_chibi_tone', tone).catch(() => {});
         syncTtsSettingsUi();
         syncWindowGame();
       },
@@ -2022,8 +2068,11 @@ async function boot(): Promise<void> {
     loadSetting('tts_aivisspeech_speaker').catch(() => null),
     loadSetting('tts_aivisspeech_params').catch(() => null),
     loadSetting('tts_engine').catch(() => null),
+    loadSetting('tts_chibi_voice').catch(() => null),
+    loadSetting('tts_chibi_tone').catch(() => null),
+    loadSetting('tts_default_migration_v1').catch(() => null),
   ])
-    .then(([savedUrl, savedSpeaker, savedParams, savedEngine]) => {
+    .then(([savedUrl, savedSpeaker, savedParams, savedEngine, savedChibiVoice, savedChibiTone, migratedV1]) => {
       if (savedUrl) {
         audio.setAivisSpeechBaseUrl(savedUrl);
       } else if (
@@ -2045,11 +2094,35 @@ async function boot(): Promise<void> {
           // 破損データは無視してデフォルト値を使用
         }
       }
-      if (savedEngine && isValidTtsEngine(savedEngine)) {
+      if (savedChibiVoice && isValidChibiVoice(savedChibiVoice)) {
+        audio.setChibiVoice(savedChibiVoice, false);
+      }
+      if (savedChibiTone && isValidChibiTone(savedChibiTone)) {
+        audio.setChibiTone(savedChibiTone, false);
+      }
+
+      const chibiSupported = isChibiTtsSupported();
+      // 未設定または過去にブラウザ標準が保存されていた既存ユーザーを初回のみ chibi-tts (shizuka) へ自動移行する
+      if (!migratedV1 && (!savedEngine || savedEngine === 'browser')) {
+        if (chibiSupported) {
+          audio.setTtsEngine('chibi_tts');
+          saveSetting('tts_engine', 'chibi_tts').catch(() => {});
+          saveSetting('tts_default_migration_v1', 'done').catch(() => {});
+        } else {
+          audio.setTtsEngine('browser');
+        }
+      } else if (savedEngine && isValidTtsEngine(savedEngine)) {
         audio.setTtsEngine(savedEngine);
         if (savedEngine === 'aivisspeech') {
           void audio.refreshAivisSpeechSpeakers();
         }
+      } else {
+        audio.setTtsEngine(chibiSupported ? 'chibi_tts' : 'browser');
+      }
+
+      // 起動時に chibi-tts 選択中かつ対応環境ならバックグラウンドでモデルをウォームアップする
+      if (audio.getTtsEngine() === 'chibi_tts' && chibiSupported) {
+        audio.warmupChibiTts();
       }
       syncTtsSettingsUi();
       if (sim) syncWindowGame();

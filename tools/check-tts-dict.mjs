@@ -9,6 +9,7 @@
  *   node tools/check-tts-dict.mjs --unused        # 全辞書語のうちソース内で直接参照0件の語を棚卸し
  *   node tools/check-tts-dict.mjs --scan          # 全朗読テキストから未登録の誤読候補を網羅スキャン
  *   オプション: --aivis http://127.0.0.1:10101    # AivisSpeech Engine の接続先 URL
+ *   オプション: --chibi                           # ローカル chibi-yomi (WASM int4) で読みを実測検証
  */
 
 import { execFileSync } from 'node:child_process';
@@ -28,6 +29,7 @@ const SRC_DIR = path.join(ROOT_DIR, 'src');
 // 朗読テキストを含まない辞書・設定・純粋ロジック系ファイル
 const SCAN_EXCLUDE_FILES = new Set([
   'aivisUserDict.ts',
+  'chibiTtsClient.ts',
   'jaPronunciation.ts',
   'ttsProviders.ts',
   'platform.ts',
@@ -366,7 +368,7 @@ function runSync() {
 /**
  * git diff の追加・更新・削除行を対象に、未登録の誤読候補と未使用化した辞書語を検出する。
  */
-async function runDiffCheck(baseRef, aivisUrl) {
+async function runDiffCheck(baseRef, aivisUrl, useChibi = false) {
   const { entries } = parseAivisUserDictTs();
   const registered = new Set(entries.map((e) => e.surface));
 
@@ -446,6 +448,19 @@ async function runDiffCheck(baseRef, aivisUrl) {
         const mark = flagged.includes(item) ? '[要確認] ' : '         ';
         console.log(`  ${mark}${item.w}\t=>\t${item.kana}\t[${item.cat}] (${item.sample})`);
       }
+    } else if (useChibi) {
+      const probed = queryChibiYomiReadings(list);
+      if (probed) {
+        console.log(`\n=== 追加・更新行の未登録候補（chibi-yomi 実測確認: ${probed.length}語） ===`);
+        for (const item of probed) {
+          console.log(`  ${item.w}\t=>\t${item.kana}\t[${item.cat}] (${item.sample})`);
+        }
+      } else {
+        console.log('[注意] chibi-yomi の実測に失敗しました。静的解析で抽出した候補を確認してください:');
+        for (const [w, info] of list) {
+          console.log(`  - [${info.cat}] ${w} (${info.sample})`);
+        }
+      }
     } else {
       console.log(
         `[注意] AivisSpeech (${aivisUrl}) は未起動のため実機未裏取りです。静的解析で抽出した候補を確認してください:`
@@ -517,9 +532,40 @@ function runUnusedReport() {
 }
 
 /**
- * 全朗読テキストから未登録の誤読リスク候補を抽出し、AivisSpeech が起動していれば実機裏取りする。
+ * tools/chibi-yomi-batch.mjs を呼び出し、本番と同一の chibi-yomi (WASM int4) で候補語の読みを一括実測する。
  */
-async function runScan(aivisUrl) {
+function queryChibiYomiReadings(candidatesList) {
+  const batchScript = path.join(ROOT_DIR, 'tools', 'chibi-yomi-batch.mjs');
+  if (!fs.existsSync(batchScript)) {
+    console.error(`[chibi-yomi] スクリプトが見つかりません: ${batchScript}`);
+    return null;
+  }
+  const texts = candidatesList.map(([w]) => w);
+  try {
+    const out = execFileSync(process.execPath, [batchScript], {
+      cwd: ROOT_DIR,
+      input: JSON.stringify({ texts }),
+      encoding: 'utf8',
+      maxBuffer: 32 * 1024 * 1024,
+      stdio: ['pipe', 'pipe', 'inherit'],
+    });
+    const parsed = JSON.parse(out);
+    const map = parsed?.results || {};
+    return candidatesList.map(([w, info]) => {
+      const r = map[w];
+      const kana = r?.reading || r?.tokens || '(読み取得不可)';
+      return { w, kana, ...info };
+    });
+  } catch (err) {
+    console.error(`[chibi-yomi] 実測実行エラー: ${err?.message || err}`);
+    return null;
+  }
+}
+
+/**
+ * 全朗読テキストから未登録の誤読リスク候補を抽出し、AivisSpeech または chibi-yomi で実測確認する。
+ */
+async function runScan(aivisUrl, useChibi = false) {
   const { entries } = parseAivisUserDictTs();
   const registered = new Set(entries.map((e) => e.surface));
   const files = getSpeechTargetFiles();
@@ -535,6 +581,19 @@ async function runScan(aivisUrl) {
   console.log(`[全体スキャン] 対象ファイル: ${files.length}件 / 未登録候補: ${candidates.size}語`);
 
   const list = [...candidates.entries()].sort((a, b) => b[1].count - a[1].count);
+
+  if (useChibi) {
+    console.log(`[chibi-yomi] 上位 ${Math.min(list.length, 80)}語 の読みをローカル WASM で実測します...`);
+    const probed = queryChibiYomiReadings(list.slice(0, 80));
+    if (probed) {
+      console.log(`\n=== chibi-yomi 実測読み一覧（上位 ${probed.length}語） ===`);
+      for (const item of probed) {
+        console.log(`  ${item.w}\t=>\t${item.kana}\t[${item.cat}] (${item.count}回, ${item.sample})`);
+      }
+      return;
+    }
+  }
+
   const speaker = await probeAivisSpeaker(aivisUrl);
 
   if (!speaker) {
@@ -562,6 +621,7 @@ const args = process.argv.slice(2);
 const doSync = args.includes('--sync');
 const doScan = args.includes('--scan');
 const doUnused = args.includes('--unused');
+const useChibi = args.includes('--chibi');
 const diffIdx = args.indexOf('--diff');
 const doDiff = diffIdx !== -1;
 const diffBase =
@@ -577,13 +637,13 @@ if (doSync) {
   runSync();
 }
 if (doDiff) {
-  await runDiffCheck(diffBase, aivisUrl);
+  await runDiffCheck(diffBase, aivisUrl, useChibi);
 }
 if (doUnused) {
   runUnusedReport();
 }
 if (doScan) {
-  await runScan(aivisUrl);
+  await runScan(aivisUrl, useChibi);
 }
 if (!doSync && !doDiff && !doUnused && !doScan) {
   const ok = runCheck();

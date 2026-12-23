@@ -8,11 +8,88 @@ import type {
   AivisSpeechSpeakerSelection,
   AivisSpeechStyleOption,
   AivisSpeechUserAdjustments,
+  ChibiTtsToneId,
+  ChibiTtsVoiceId,
   GoogleCloudVoiceId,
   GoogleCloudVoiceSelection,
   NarrationVoicePresetId,
   TtsEngineId,
 } from './types';
+
+export interface ChibiVoiceOption {
+  id: ChibiTtsVoiceId;
+  label: string;
+  gender: 'female' | 'male';
+}
+
+export interface ChibiToneOption {
+  id: ChibiTtsToneId;
+  label: string;
+  pitchShift: number;
+  pitchRange: number;
+}
+
+export interface ChibiTtsEffectiveParams {
+  speed: number;
+  pitchShift: number;
+  pitchRange: number;
+  volumeScale: number;
+}
+
+export const DEFAULT_CHIBI_VOICE: ChibiTtsVoiceId = 'shizuka';
+export const DEFAULT_CHIBI_TONE: ChibiTtsToneId = 'standard';
+
+export const CHIBI_VOICE_OPTIONS: readonly ChibiVoiceOption[] = [
+  { id: 'shizuka', label: '女性：shizuka（落ち着いた大人の声・標準）', gender: 'female' },
+  { id: 'kasumi', label: '女性：kasumi（ささやく柔らかな声・夜更け向き）', gender: 'female' },
+  { id: 'mio', label: '女性：mio（若く澄んだ声）', gender: 'female' },
+  { id: 'genbu', label: '男性：genbu（渋く深みのある声・歴史語り向き）', gender: 'male' },
+  { id: 'oboro', label: '男性：oboro（ささやく静かな声・夜更け向き）', gender: 'male' },
+  { id: 'yamato', label: '男性：yamato（若く明瞭な声）', gender: 'male' },
+] as const;
+
+export const CHIBI_TONE_OPTIONS: readonly ChibiToneOption[] = [
+  { id: 'standard', label: '標準（自然な朗読）', pitchShift: 0.0, pitchRange: 0.95 },
+  { id: 'dignified', label: '落ち着いた語り（やや低め・重厚）', pitchShift: -0.05, pitchRange: 0.85 },
+  { id: 'gentle', label: '穏やか・静か（抑揚控えめ・夜更け向き）', pitchShift: -0.02, pitchRange: 0.8 },
+  { id: 'clear', label: 'くっきり朗読（やや明るめ・明瞭）', pitchShift: 0.03, pitchRange: 1.05 },
+] as const;
+
+const CHIBI_VOICE_SET = new Set<string>(CHIBI_VOICE_OPTIONS.map((v) => v.id));
+const CHIBI_TONE_SET = new Set<string>(CHIBI_TONE_OPTIONS.map((t) => t.id));
+
+const CHIBI_PRESET_SPEED_MAP: Record<NarrationVoicePresetId, { speed: number; volumeScale: number }> = {
+  deep_male: { speed: 0.94, volumeScale: 1.0 },
+  calm_female: { speed: 0.96, volumeScale: 0.96 },
+  sleep_whisper: { speed: 0.86, volumeScale: 0.74 },
+  historian: { speed: 0.98, volumeScale: 1.0 },
+  midnight_dj: { speed: 1.03, volumeScale: 0.96 },
+};
+
+export function isValidChibiVoice(val: string): val is ChibiTtsVoiceId {
+  return CHIBI_VOICE_SET.has(val);
+}
+
+export function isValidChibiTone(val: string): val is ChibiTtsToneId {
+  return CHIBI_TONE_SET.has(val);
+}
+
+export function resolveChibiTtsParams(
+  presetId: NarrationVoicePresetId,
+  toneId: ChibiTtsToneId,
+  nightMode: boolean
+): ChibiTtsEffectiveParams {
+  const presetBase = CHIBI_PRESET_SPEED_MAP[presetId] ?? CHIBI_PRESET_SPEED_MAP.calm_female;
+  const tone = CHIBI_TONE_OPTIONS.find((t) => t.id === toneId) ?? CHIBI_TONE_OPTIONS[0];
+  const speed = clampFinite(nightMode ? presetBase.speed * 0.94 : presetBase.speed, 0.96, 0.5, 1.6, 2);
+  const pitchRange = clampFinite(nightMode ? tone.pitchRange * 0.92 : tone.pitchRange, 0.95, 0.4, 1.8, 2);
+  return {
+    speed,
+    pitchShift: tone.pitchShift,
+    pitchRange,
+    volumeScale: presetBase.volumeScale,
+  };
+}
 
 export interface GoogleCloudVoiceConfig {
   name: GoogleCloudVoiceId;
@@ -434,7 +511,13 @@ export function computeAivisTargetInterSegmentGapSec(
 }
 
 export function isValidTtsEngine(val: string): val is TtsEngineId {
-  return val === 'browser' || val === 'google_cloud' || val === 'gemini' || val === 'aivisspeech';
+  return (
+    val === 'chibi_tts' ||
+    val === 'browser' ||
+    val === 'google_cloud' ||
+    val === 'gemini' ||
+    val === 'aivisspeech'
+  );
 }
 
 export function normalizeAivisSpeechBaseUrl(raw: string): string {
@@ -498,8 +581,12 @@ export function getExternalVoiceSummary(
   engine: TtsEngineId,
   presetId: NarrationVoicePresetId,
   googleCloudVoice: GoogleCloudVoiceSelection = 'auto',
-  aivisVoiceLabel?: string | null
+  aivisVoiceLabel?: string | null,
+  chibiVoice: ChibiTtsVoiceId = DEFAULT_CHIBI_VOICE
 ): string {
+  if (engine === 'chibi_tts') {
+    return `chibi-tts (${chibiVoice})`;
+  }
   if (engine === 'google_cloud') {
     const cfg = resolveGoogleCloudVoiceConfig(presetId, googleCloudVoice);
     return googleCloudVoice === 'auto' ? `${cfg.name}（自動）` : cfg.name;
@@ -617,7 +704,7 @@ export class TtsAudioCache {
   }
 
   public static buildKey(
-    engine: 'google_cloud' | 'gemini' | 'aivisspeech',
+    engine: 'chibi_tts' | 'google_cloud' | 'gemini' | 'aivisspeech',
     presetId: NarrationVoicePresetId,
     nightMode: boolean,
     text: string,

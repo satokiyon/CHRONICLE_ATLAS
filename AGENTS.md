@@ -9,13 +9,15 @@
 1. **差分チェックを実行する**
    ```bash
    node tools/check-tts-dict.mjs --diff
+   # AivisSpeech 未起動時はローカルの chibi-yomi (WASM int4) で読みを実測検証可能
+   node tools/check-tts-dict.mjs --diff --chibi
    ```
-   - **追加・更新行**: 未登録の誤読候補を確認する。ローカルで AivisSpeech Engine（`http://127.0.0.1:10101`）が起動していれば自動で実機読み（`/audio_query`）が裏取りされる。
-   - **AivisSpeech 未起動時**: 静的解析結果と自身の判断で辞書メンテナンスを完了し、**完了報告時に「AivisSpeech 未起動のため実機未裏取り」である旨を必ずユーザーへ伝えること**。
+   - **追加・更新行**: 未登録の誤読候補を確認する。ローカルで AivisSpeech Engine（`http://127.0.0.1:10101`）が起動していれば自動で実機読み（`/audio_query`）が裏取りされる。`--chibi` を付けると本番と同一の `chibi-yomi`（WASM int4）で読みを実測確認できる（事前に `npm run prepare:chibi` が必要）。
+   - **AivisSpeech 未起動時**: 静的解析結果（または `--chibi` の実測結果）と自身の判断で辞書メンテナンスを完了し、**完了報告時に「AivisSpeech 未起動のため実機未裏取り」である旨を必ずユーザーへ伝えること**。
    - **削除・更新行**: ソース内で参照が 0 件になった未使用辞書語候補を確認する。国名パーツや「〜朝」等の動的合成語・過去アーカイブ互換語でないことを確認したうえで、不要な語を削除する。
 
-2. **`src/aivisUserDict.ts` を更新する**
-   - 誤読リスクが高い語、および世界観に沿った和語・詩的読みが必要な語を `RAW_AIVIS_USER_DICT` に追加する。
+2. **`src/aivisUserDict.ts`（全 TTS 共通マスター辞書）を更新する**
+   - 誤読リスクが高い語、および世界観に沿った和語・詩的読みが必要な語を `RAW_AIVIS_USER_DICT` に追加する（AivisSpeech・chibi-tts・ブラウザ標準・Google Cloud・Gemini の全エンジンで共通利用される）。
    - 重複エントリを作らないこと。
 
 3. **JSON と README の語数を同期する**

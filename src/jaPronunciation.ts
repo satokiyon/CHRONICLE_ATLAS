@@ -1095,10 +1095,17 @@ function buildDictMatcher(entries: ReadonlyArray<readonly [string, string]>): {
   };
 }
 
-const FULL_DICT_MATCHER = buildDictMatcher(JA_READING_DICT);
+// 全TTSエンジン共通のマスター辞書（src/aivisUserDict.ts）を最優先で統合し、
+// ブラウザ標準・Google Cloud・Gemini・chibi-tts・AivisSpeech未同期時で一貫した読みを適用する
+const COMMON_USER_DICT_PAIRS = getAivisUserDictFallbackReadingPairs();
+
+const FULL_DICT_MATCHER = buildDictMatcher([
+  ...COMMON_USER_DICT_PAIRS,
+  ...JA_READING_DICT,
+]);
 const NEURAL_DICT_MATCHER = buildDictMatcher([
+  ...COMMON_USER_DICT_PAIRS,
   ...NEURAL_TRICKY_READING_DICT,
-  ...getAivisUserDictFallbackReadingPairs(),
 ]);
 
 /** Convert a non-negative integer (0..99,999,999) into natural Japanese kana. */
