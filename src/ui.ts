@@ -1797,7 +1797,7 @@ export class AtlasUI {
       const st = this.ttsChibiStatus;
       if (!st.supported || st.state === 'unsupported') {
         this.ttsChibiModelStatus.textContent =
-          '⚠ この環境は chibi-tts（WebAssembly SIMD / https・localhost）非対応のため、ブラウザ標準TTSへ自動フォールバックします。';
+          '⚠ このブラウザ環境は chibi-tts（WebAssembly SIMD）非対応のため、ブラウザ標準TTSへ自動フォールバックします。';
       } else if (st.state === 'loading') {
         this.ttsChibiModelStatus.textContent = `⏳ 内蔵AI音声モデルを読み込み中... ${st.progress}%（初回のみ数秒かかります）`;
       } else if (st.state === 'ready') {

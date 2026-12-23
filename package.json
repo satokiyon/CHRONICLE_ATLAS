@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "build": "esbuild src/main.ts --bundle --outfile=dist/bundle.js",
+    "build:chibi-local": "node tools/build-chibi-local.mjs",
     "prepare:chibi": "node tools/prepare-web-chibi.mjs",
     "start": "node tools/aivis-proxy-server.mjs",
     "check:tts": "node tools/check-tts-dict.mjs",

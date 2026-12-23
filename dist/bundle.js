@@ -3527,6 +3527,9 @@
       return false;
     }
   }
+  function isFileProtocol() {
+    return typeof window !== "undefined" && window.location?.protocol === "file:";
+  }
   var cachedSupport = null;
   function isChibiTtsSupported() {
     if (cachedSupport !== null) return cachedSupport;
@@ -3534,15 +3537,15 @@
       cachedSupport = false;
       return false;
     }
-    if (typeof Worker !== "function") {
-      cachedSupport = false;
-      return false;
-    }
-    if (window.location?.protocol === "file:") {
-      cachedSupport = false;
-      return false;
-    }
     if (!hasWasmSimd()) {
+      cachedSupport = false;
+      return false;
+    }
+    if (isFileProtocol()) {
+      cachedSupport = true;
+      return true;
+    }
+    if (typeof Worker !== "function") {
       cachedSupport = false;
       return false;
     }
@@ -3555,6 +3558,10 @@
   }
   var ChibiTtsClient = class {
     worker = null;
+    workerBlobUrl = null;
+    localBundlePromise = null;
+    fileUseMainThread = false;
+    mainThreadQueue = Promise.resolve();
     state = isChibiTtsSupported() ? "idle" : "unsupported";
     progress = 0;
     lastError = null;
@@ -3564,7 +3571,7 @@
     listeners = /* @__PURE__ */ new Set();
     manifestProbed = false;
     constructor() {
-      if (isChibiTtsSupported()) {
+      if (isChibiTtsSupported() && !isFileProtocol()) {
         this.probeCustomManifest();
       }
     }
@@ -3610,6 +3617,36 @@
       } catch {
       }
     }
+    loadLocalBundle() {
+      if (window.__CHRONICLE_CHIBI_LOCAL__) {
+        return Promise.resolve(window.__CHRONICLE_CHIBI_LOCAL__);
+      }
+      if (this.localBundlePromise) {
+        return this.localBundlePromise;
+      }
+      this.localBundlePromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "./dist/chibi-local-bundle.js";
+        script.async = true;
+        script.onload = () => {
+          if (window.__CHRONICLE_CHIBI_LOCAL__) {
+            if (Array.isArray(window.__CHRONICLE_CHIBI_LOCAL__.voices) && window.__CHRONICLE_CHIBI_LOCAL__.voices.length > 0) {
+              this.availableVoices = window.__CHRONICLE_CHIBI_LOCAL__.voices.slice();
+            }
+            resolve(window.__CHRONICLE_CHIBI_LOCAL__);
+          } else {
+            this.localBundlePromise = null;
+            reject(new Error("chibi-local-bundle.js \u306E\u521D\u671F\u5316\u306B\u5931\u6557\u3057\u307E\u3057\u305F"));
+          }
+        };
+        script.onerror = () => {
+          this.localBundlePromise = null;
+          reject(new Error("dist/chibi-local-bundle.js \u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\uFF08npm run build:chibi-local \u3067\u751F\u6210\u3057\u3066\u304F\u3060\u3055\u3044\uFF09"));
+        };
+        document.head.appendChild(script);
+      });
+      return this.localBundlePromise;
+    }
     failAllPending(message) {
       const entries = Array.from(this.pending.entries());
       this.pending.clear();
@@ -3626,11 +3663,15 @@
         }
         this.worker = null;
       }
+      if (this.workerBlobUrl) {
+        try {
+          URL.revokeObjectURL(this.workerBlobUrl);
+        } catch {
+        }
+        this.workerBlobUrl = null;
+      }
     }
-    ensureWorker() {
-      if (this.worker) return this.worker;
-      const workerUrl = this.resolveChibiUrl("./chibi/chibi_tts_worker.mjs");
-      const w = new Worker(workerUrl, { type: "module" });
+    attachWorkerHandlers(w) {
       w.onmessage = (event) => {
         const msg = event.data || {};
         if (msg.type === "status") {
@@ -3686,6 +3727,10 @@
       };
       w.onerror = (err) => {
         const msg = String(err && err.message || "chibi-tts Worker \u3067\u30A8\u30E9\u30FC\u304C\u767A\u751F\u3057\u307E\u3057\u305F");
+        if (isFileProtocol() && !this.fileUseMainThread) {
+          this.fileUseMainThread = true;
+          this.resetWorker();
+        }
         this.state = "error";
         this.progress = 0;
         this.lastError = msg;
@@ -3693,8 +3738,53 @@
         this.emitStatus();
         this.failAllPending(msg);
       };
+    }
+    ensureHttpWorker() {
+      if (this.worker) return this.worker;
+      const workerUrl = this.resolveChibiUrl("./chibi/chibi_tts_worker.mjs");
+      const w = new Worker(workerUrl, { type: "module" });
+      this.attachWorkerHandlers(w);
       this.worker = w;
       return w;
+    }
+    async ensureFileWorkerOrNull() {
+      if (this.fileUseMainThread) return null;
+      if (this.worker) return this.worker;
+      const bundle = await this.loadLocalBundle();
+      if (typeof Worker !== "function" || typeof Blob !== "function") {
+        this.fileUseMainThread = true;
+        return null;
+      }
+      try {
+        const blob = bundle.createWorkerBlob();
+        const blobUrl = URL.createObjectURL(blob);
+        const w = new Worker(blobUrl);
+        this.workerBlobUrl = blobUrl;
+        this.attachWorkerHandlers(w);
+        this.worker = w;
+        return w;
+      } catch {
+        this.fileUseMainThread = true;
+        this.resetWorker();
+        return null;
+      }
+    }
+    async warmupFileMainThread() {
+      const bundle = await this.loadLocalBundle();
+      const engine = bundle.getMainThreadEngine();
+      const loaded = await engine.load((pct) => {
+        this.state = "loading";
+        this.progress = pct;
+        this.lastError = null;
+        this.emitStatus();
+      });
+      this.state = "ready";
+      this.progress = 100;
+      this.lastError = null;
+      if (Array.isArray(loaded.voices) && loaded.voices.length > 0) {
+        this.availableVoices = loaded.voices.slice();
+      }
+      this.emitStatus();
     }
     /**
      * バックグラウンドでモデルロードと WASM ウォームアップを開始する。
@@ -3702,7 +3792,7 @@
     warmup() {
       if (!isChibiTtsSupported()) {
         this.state = "unsupported";
-        this.lastError = "\u3053\u306E\u30D6\u30E9\u30A6\u30B6\u74B0\u5883\u306F WebAssembly SIMD \u307E\u305F\u306F\u30BB\u30AD\u30E5\u30A2\u30B3\u30F3\u30C6\u30AD\u30B9\u30C8\uFF08https / localhost\uFF09\u306B\u975E\u5BFE\u5FDC\u3067\u3059";
+        this.lastError = "\u3053\u306E\u30D6\u30E9\u30A6\u30B6\u74B0\u5883\u306F WebAssembly SIMD \u306B\u975E\u5BFE\u5FDC\u3067\u3059";
         this.emitStatus();
         return false;
       }
@@ -3710,12 +3800,30 @@
         this.emitStatus();
         return true;
       }
+      this.state = "loading";
+      this.progress = 0;
+      this.lastError = null;
+      this.emitStatus();
+      if (isFileProtocol()) {
+        void (async () => {
+          try {
+            const w = await this.ensureFileWorkerOrNull();
+            if (w) {
+              w.postMessage({ type: "load" });
+            } else {
+              await this.warmupFileMainThread();
+            }
+          } catch (err) {
+            this.state = "error";
+            this.progress = 0;
+            this.lastError = err instanceof Error ? err.message : String(err);
+            this.emitStatus();
+          }
+        })();
+        return true;
+      }
       try {
-        this.state = "loading";
-        this.progress = 0;
-        this.lastError = null;
-        this.emitStatus();
-        const w = this.ensureWorker();
+        const w = this.ensureHttpWorker();
         w.postMessage({ type: "load" });
         return true;
       } catch (err) {
@@ -3725,14 +3833,59 @@
         return false;
       }
     }
+    synthesizeViaMainThread(params) {
+      const run = async () => {
+        if (params.signal?.aborted) {
+          const abortErr = new Error("\u5408\u6210\u304C\u30AD\u30E3\u30F3\u30BB\u30EB\u3055\u308C\u307E\u3057\u305F");
+          abortErr.name = "AbortError";
+          throw abortErr;
+        }
+        await new Promise((r) => window.setTimeout(r, 0));
+        const bundle = await this.loadLocalBundle();
+        const engine = bundle.getMainThreadEngine();
+        const res = await engine.speak(
+          {
+            text: params.text,
+            voice: params.voice,
+            speed: params.speed,
+            pitchShift: params.pitchShift,
+            pitchRange: params.pitchRange,
+            seed: params.seed ?? 0
+          },
+          (pct) => {
+            this.state = "loading";
+            this.progress = pct;
+            this.lastError = null;
+            this.emitStatus();
+          }
+        );
+        if (this.state !== "ready") {
+          this.state = "ready";
+          this.progress = 100;
+          this.lastError = null;
+          this.emitStatus();
+        }
+        const sampleRate = Math.max(8e3, Math.min(96e3, Number(res.sampleRate) || 24e3));
+        const wavData = wrapPcmAsWav(new Uint8Array(res.pcmBuffer), sampleRate, 1, 16);
+        return {
+          audioData: wavData,
+          mimeType: "audio/wav",
+          volumeScale: params.volumeScale
+        };
+      };
+      const resultPromise = this.mainThreadQueue.then(run, run);
+      this.mainThreadQueue = resultPromise.then(
+        () => void 0,
+        () => void 0
+      );
+      return resultPromise;
+    }
     /**
      * 1セグメントの日本語テキストを chibi-tts で音声合成し、WAV ArrayBuffer を返す。
      */
     synthesize(params) {
       if (!isChibiTtsSupported()) {
-        return Promise.reject(
-          new Error("\u3053\u306E\u30D6\u30E9\u30A6\u30B6\u74B0\u5883\u306F chibi-tts\uFF08WebAssembly SIMD / https\u30FBlocalhost\uFF09\u306B\u975E\u5BFE\u5FDC\u3067\u3059")
-        );
+        return Promise.reject(new Error("\u3053\u306E\u30D6\u30E9\u30A6\u30B6\u74B0\u5883\u306F chibi-tts\uFF08WebAssembly SIMD\uFF09\u306B\u975E\u5BFE\u5FDC\u3067\u3059"));
       }
       if (params.signal?.aborted) {
         const abortErr = new Error("\u5408\u6210\u304C\u30AD\u30E3\u30F3\u30BB\u30EB\u3055\u308C\u307E\u3057\u305F");
@@ -3744,6 +3897,26 @@
         this.state = "idle";
         this.lastError = null;
       }
+      if (isFileProtocol()) {
+        return (async () => {
+          const w2 = await this.ensureFileWorkerOrNull();
+          if (!w2) {
+            return this.synthesizeViaMainThread(params);
+          }
+          try {
+            return await this.synthesizeWithWorker(w2, params);
+          } catch (err) {
+            if (this.fileUseMainThread && !params.signal?.aborted) {
+              return this.synthesizeViaMainThread(params);
+            }
+            throw err;
+          }
+        })();
+      }
+      const w = this.ensureHttpWorker();
+      return this.synthesizeWithWorker(w, params);
+    }
+    synthesizeWithWorker(w, params) {
       const reqId = this.nextReqId++;
       const timeoutMs = this.state === "ready" ? CHIBI_SYNTH_TIMEOUT_MS : CHIBI_LOAD_TIMEOUT_MS;
       return new Promise((resolve, reject) => {
@@ -3784,7 +3957,6 @@
           cleanup
         });
         try {
-          const w = this.ensureWorker();
           if (this.state === "idle") {
             this.state = "loading";
             this.progress = 0;
@@ -39783,7 +39955,7 @@
         }
         const st = this.ttsChibiStatus;
         if (!st.supported || st.state === "unsupported") {
-          this.ttsChibiModelStatus.textContent = "\u26A0 \u3053\u306E\u74B0\u5883\u306F chibi-tts\uFF08WebAssembly SIMD / https\u30FBlocalhost\uFF09\u975E\u5BFE\u5FDC\u306E\u305F\u3081\u3001\u30D6\u30E9\u30A6\u30B6\u6A19\u6E96TTS\u3078\u81EA\u52D5\u30D5\u30A9\u30FC\u30EB\u30D0\u30C3\u30AF\u3057\u307E\u3059\u3002";
+          this.ttsChibiModelStatus.textContent = "\u26A0 \u3053\u306E\u30D6\u30E9\u30A6\u30B6\u74B0\u5883\u306F chibi-tts\uFF08WebAssembly SIMD\uFF09\u975E\u5BFE\u5FDC\u306E\u305F\u3081\u3001\u30D6\u30E9\u30A6\u30B6\u6A19\u6E96TTS\u3078\u81EA\u52D5\u30D5\u30A9\u30FC\u30EB\u30D0\u30C3\u30AF\u3057\u307E\u3059\u3002";
         } else if (st.state === "loading") {
           this.ttsChibiModelStatus.textContent = `\u23F3 \u5185\u8535AI\u97F3\u58F0\u30E2\u30C7\u30EB\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D... ${st.progress}%\uFF08\u521D\u56DE\u306E\u307F\u6570\u79D2\u304B\u304B\u308A\u307E\u3059\uFF09`;
         } else if (st.state === "ready") {

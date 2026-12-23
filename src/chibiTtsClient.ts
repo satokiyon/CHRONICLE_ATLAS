@@ -4,6 +4,31 @@ import type { ChibiTtsLoadState, ChibiTtsStatus, ChibiTtsVoiceId } from './types
 const CHIBI_LOAD_TIMEOUT_MS = 45000;
 const CHIBI_SYNTH_TIMEOUT_MS = 15000;
 
+interface ChibiLocalBundleApi {
+  voices?: string[];
+  createWorkerBlob: () => Blob;
+  getMainThreadEngine: () => {
+    load: (onProgress?: (pct: number) => void) => Promise<{ voices: string[]; sampleRate: number }>;
+    speak: (
+      req: {
+        text: string;
+        voice?: string;
+        speed?: number;
+        pitchShift?: number;
+        pitchRange?: number;
+        seed?: number;
+      },
+      onProgress?: (pct: number) => void
+    ) => Promise<{ pcmBuffer: ArrayBuffer; sampleRate: number; samples: number }>;
+  };
+}
+
+declare global {
+  interface Window {
+    __CHRONICLE_CHIBI_LOCAL__?: ChibiLocalBundleApi;
+  }
+}
+
 /**
  * ブラウザが WebAssembly SIMD (v128) をサポートしているかを最小バイト列で判定する。
  */
@@ -28,10 +53,16 @@ function hasWasmSimd(): boolean {
   }
 }
 
+function isFileProtocol(): boolean {
+  return typeof window !== 'undefined' && window.location?.protocol === 'file:';
+}
+
 let cachedSupport: boolean | null = null;
 
 /**
- * 現在のブラウザ環境が chibi-tts (Web Worker + WASM SIMD + Secure Context) に対応しているか判定する。
+ * 現在のブラウザ環境が chibi-tts に対応しているか判定する。
+ * - https / localhost: Web Worker + WASM SIMD + crypto.subtle が必要
+ * - file:// 直開き: WASM SIMD があれば専用ローカルバンドル（純 JS SHA-256 + Blob Worker/メインスレッド）で動作可能
  */
 export function isChibiTtsSupported(): boolean {
   if (cachedSupport !== null) return cachedSupport;
@@ -39,16 +70,15 @@ export function isChibiTtsSupported(): boolean {
     cachedSupport = false;
     return false;
   }
-  if (typeof Worker !== 'function') {
-    cachedSupport = false;
-    return false;
-  }
-  // file:// 直開きでは ES Module Worker / fetch がセキュリティ制限されるため非対応扱いとする
-  if (window.location?.protocol === 'file:') {
-    cachedSupport = false;
-    return false;
-  }
   if (!hasWasmSimd()) {
+    cachedSupport = false;
+    return false;
+  }
+  if (isFileProtocol()) {
+    cachedSupport = true;
+    return true;
+  }
+  if (typeof Worker !== 'function') {
     cachedSupport = false;
     return false;
   }
@@ -79,10 +109,16 @@ interface PendingRequest {
 }
 
 /**
- * chibi-tts Web Worker (./chibi/chibi_tts_worker.mjs) を管理するブラウザクライアント。
+ * chibi-tts クライアント。
+ * - https / localhost: ./chibi/chibi_tts_worker.mjs (Module Worker) を使用
+ * - file:// 直開き: ./dist/chibi-local-bundle.js を動的ロードし、Blob Worker（不可時はメインスレッド）で実行
  */
 export class ChibiTtsClient {
   private worker: Worker | null = null;
+  private workerBlobUrl: string | null = null;
+  private localBundlePromise: Promise<ChibiLocalBundleApi> | null = null;
+  private fileUseMainThread = false;
+  private mainThreadQueue: Promise<void> = Promise.resolve();
   private state: ChibiTtsLoadState = isChibiTtsSupported() ? 'idle' : 'unsupported';
   private progress = 0;
   private lastError: string | null = null;
@@ -93,7 +129,7 @@ export class ChibiTtsClient {
   private manifestProbed = false;
 
   constructor() {
-    if (isChibiTtsSupported()) {
+    if (isChibiTtsSupported() && !isFileProtocol()) {
       this.probeCustomManifest();
     }
   }
@@ -151,6 +187,37 @@ export class ChibiTtsClient {
     }
   }
 
+  private loadLocalBundle(): Promise<ChibiLocalBundleApi> {
+    if (window.__CHRONICLE_CHIBI_LOCAL__) {
+      return Promise.resolve(window.__CHRONICLE_CHIBI_LOCAL__);
+    }
+    if (this.localBundlePromise) {
+      return this.localBundlePromise;
+    }
+    this.localBundlePromise = new Promise<ChibiLocalBundleApi>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = './dist/chibi-local-bundle.js';
+      script.async = true;
+      script.onload = () => {
+        if (window.__CHRONICLE_CHIBI_LOCAL__) {
+          if (Array.isArray(window.__CHRONICLE_CHIBI_LOCAL__.voices) && window.__CHRONICLE_CHIBI_LOCAL__.voices.length > 0) {
+            this.availableVoices = window.__CHRONICLE_CHIBI_LOCAL__.voices.slice();
+          }
+          resolve(window.__CHRONICLE_CHIBI_LOCAL__);
+        } else {
+          this.localBundlePromise = null;
+          reject(new Error('chibi-local-bundle.js の初期化に失敗しました'));
+        }
+      };
+      script.onerror = () => {
+        this.localBundlePromise = null;
+        reject(new Error('dist/chibi-local-bundle.js が見つかりません（npm run build:chibi-local で生成してください）'));
+      };
+      document.head.appendChild(script);
+    });
+    return this.localBundlePromise;
+  }
+
   private failAllPending(message: string): void {
     const entries = Array.from(this.pending.entries());
     this.pending.clear();
@@ -169,13 +236,17 @@ export class ChibiTtsClient {
       }
       this.worker = null;
     }
+    if (this.workerBlobUrl) {
+      try {
+        URL.revokeObjectURL(this.workerBlobUrl);
+      } catch {
+        // 無視
+      }
+      this.workerBlobUrl = null;
+    }
   }
 
-  private ensureWorker(): Worker {
-    if (this.worker) return this.worker;
-    const workerUrl = this.resolveChibiUrl('./chibi/chibi_tts_worker.mjs');
-    const w = new Worker(workerUrl, { type: 'module' });
-
+  private attachWorkerHandlers(w: Worker): void {
     w.onmessage = (event: MessageEvent) => {
       const msg = (event.data || {}) as {
         type?: string;
@@ -247,6 +318,11 @@ export class ChibiTtsClient {
 
     w.onerror = (err: ErrorEvent) => {
       const msg = String((err && err.message) || 'chibi-tts Worker でエラーが発生しました');
+      if (isFileProtocol() && !this.fileUseMainThread) {
+        // file:// で Blob Worker がブロックされた場合はメインスレッド実行へ切り替え
+        this.fileUseMainThread = true;
+        this.resetWorker();
+      }
       this.state = 'error';
       this.progress = 0;
       this.lastError = msg;
@@ -254,9 +330,56 @@ export class ChibiTtsClient {
       this.emitStatus();
       this.failAllPending(msg);
     };
+  }
 
+  private ensureHttpWorker(): Worker {
+    if (this.worker) return this.worker;
+    const workerUrl = this.resolveChibiUrl('./chibi/chibi_tts_worker.mjs');
+    const w = new Worker(workerUrl, { type: 'module' });
+    this.attachWorkerHandlers(w);
     this.worker = w;
     return w;
+  }
+
+  private async ensureFileWorkerOrNull(): Promise<Worker | null> {
+    if (this.fileUseMainThread) return null;
+    if (this.worker) return this.worker;
+    const bundle = await this.loadLocalBundle();
+    if (typeof Worker !== 'function' || typeof Blob !== 'function') {
+      this.fileUseMainThread = true;
+      return null;
+    }
+    try {
+      const blob = bundle.createWorkerBlob();
+      const blobUrl = URL.createObjectURL(blob);
+      const w = new Worker(blobUrl);
+      this.workerBlobUrl = blobUrl;
+      this.attachWorkerHandlers(w);
+      this.worker = w;
+      return w;
+    } catch {
+      this.fileUseMainThread = true;
+      this.resetWorker();
+      return null;
+    }
+  }
+
+  private async warmupFileMainThread(): Promise<void> {
+    const bundle = await this.loadLocalBundle();
+    const engine = bundle.getMainThreadEngine();
+    const loaded = await engine.load((pct) => {
+      this.state = 'loading';
+      this.progress = pct;
+      this.lastError = null;
+      this.emitStatus();
+    });
+    this.state = 'ready';
+    this.progress = 100;
+    this.lastError = null;
+    if (Array.isArray(loaded.voices) && loaded.voices.length > 0) {
+      this.availableVoices = loaded.voices.slice();
+    }
+    this.emitStatus();
   }
 
   /**
@@ -265,7 +388,7 @@ export class ChibiTtsClient {
   public warmup(): boolean {
     if (!isChibiTtsSupported()) {
       this.state = 'unsupported';
-      this.lastError = 'このブラウザ環境は WebAssembly SIMD またはセキュアコンテキスト（https / localhost）に非対応です';
+      this.lastError = 'このブラウザ環境は WebAssembly SIMD に非対応です';
       this.emitStatus();
       return false;
     }
@@ -273,12 +396,32 @@ export class ChibiTtsClient {
       this.emitStatus();
       return true;
     }
+    this.state = 'loading';
+    this.progress = 0;
+    this.lastError = null;
+    this.emitStatus();
+
+    if (isFileProtocol()) {
+      void (async () => {
+        try {
+          const w = await this.ensureFileWorkerOrNull();
+          if (w) {
+            w.postMessage({ type: 'load' });
+          } else {
+            await this.warmupFileMainThread();
+          }
+        } catch (err) {
+          this.state = 'error';
+          this.progress = 0;
+          this.lastError = err instanceof Error ? err.message : String(err);
+          this.emitStatus();
+        }
+      })();
+      return true;
+    }
+
     try {
-      this.state = 'loading';
-      this.progress = 0;
-      this.lastError = null;
-      this.emitStatus();
-      const w = this.ensureWorker();
+      const w = this.ensureHttpWorker();
       w.postMessage({ type: 'load' });
       return true;
     } catch (err) {
@@ -289,14 +432,62 @@ export class ChibiTtsClient {
     }
   }
 
+  private synthesizeViaMainThread(params: ChibiSynthesizeParams): Promise<SynthesizedAudioResult> {
+    const run = async (): Promise<SynthesizedAudioResult> => {
+      if (params.signal?.aborted) {
+        const abortErr = new Error('合成がキャンセルされました');
+        abortErr.name = 'AbortError';
+        throw abortErr;
+      }
+      // UI 描画を詰まらせないようイベントループへ一度譲る
+      await new Promise((r) => window.setTimeout(r, 0));
+      const bundle = await this.loadLocalBundle();
+      const engine = bundle.getMainThreadEngine();
+      const res = await engine.speak(
+        {
+          text: params.text,
+          voice: params.voice,
+          speed: params.speed,
+          pitchShift: params.pitchShift,
+          pitchRange: params.pitchRange,
+          seed: params.seed ?? 0,
+        },
+        (pct) => {
+          this.state = 'loading';
+          this.progress = pct;
+          this.lastError = null;
+          this.emitStatus();
+        }
+      );
+      if (this.state !== 'ready') {
+        this.state = 'ready';
+        this.progress = 100;
+        this.lastError = null;
+        this.emitStatus();
+      }
+      const sampleRate = Math.max(8000, Math.min(96000, Number(res.sampleRate) || 24000));
+      const wavData = wrapPcmAsWav(new Uint8Array(res.pcmBuffer), sampleRate, 1, 16);
+      return {
+        audioData: wavData,
+        mimeType: 'audio/wav',
+        volumeScale: params.volumeScale,
+      };
+    };
+
+    const resultPromise = this.mainThreadQueue.then(run, run);
+    this.mainThreadQueue = resultPromise.then(
+      () => undefined,
+      () => undefined
+    );
+    return resultPromise;
+  }
+
   /**
    * 1セグメントの日本語テキストを chibi-tts で音声合成し、WAV ArrayBuffer を返す。
    */
   public synthesize(params: ChibiSynthesizeParams): Promise<SynthesizedAudioResult> {
     if (!isChibiTtsSupported()) {
-      return Promise.reject(
-        new Error('このブラウザ環境は chibi-tts（WebAssembly SIMD / https・localhost）に非対応です')
-      );
+      return Promise.reject(new Error('このブラウザ環境は chibi-tts（WebAssembly SIMD）に非対応です'));
     }
     if (params.signal?.aborted) {
       const abortErr = new Error('合成がキャンセルされました');
@@ -310,6 +501,28 @@ export class ChibiTtsClient {
       this.lastError = null;
     }
 
+    if (isFileProtocol()) {
+      return (async () => {
+        const w = await this.ensureFileWorkerOrNull();
+        if (!w) {
+          return this.synthesizeViaMainThread(params);
+        }
+        try {
+          return await this.synthesizeWithWorker(w, params);
+        } catch (err) {
+          if (this.fileUseMainThread && !params.signal?.aborted) {
+            return this.synthesizeViaMainThread(params);
+          }
+          throw err;
+        }
+      })();
+    }
+
+    const w = this.ensureHttpWorker();
+    return this.synthesizeWithWorker(w, params);
+  }
+
+  private synthesizeWithWorker(w: Worker, params: ChibiSynthesizeParams): Promise<SynthesizedAudioResult> {
     const reqId = this.nextReqId++;
     const timeoutMs = this.state === 'ready' ? CHIBI_SYNTH_TIMEOUT_MS : CHIBI_LOAD_TIMEOUT_MS;
 
@@ -357,7 +570,6 @@ export class ChibiTtsClient {
       });
 
       try {
-        const w = this.ensureWorker();
         if (this.state === 'idle') {
           this.state = 'loading';
           this.progress = 0;

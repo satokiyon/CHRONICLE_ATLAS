@@ -29,6 +29,7 @@ const SRC_DIR = path.join(ROOT_DIR, 'src');
 // 朗読テキストを含まない辞書・設定・純粋ロジック系ファイル
 const SCAN_EXCLUDE_FILES = new Set([
   'aivisUserDict.ts',
+  'chibiLocalEngine.ts',
   'chibiTtsClient.ts',
   'jaPronunciation.ts',
   'ttsProviders.ts',
