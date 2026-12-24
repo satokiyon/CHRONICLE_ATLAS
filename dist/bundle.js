@@ -814,7 +814,11 @@
     ["\u6C34\u6676\u9418", "\u30B9\u30A4\u30B7\u30E7\u30A6\u30B7\u30E7\u30A6", 4, "COMMON_NOUN", 9],
     ["\u767D\u9280\u7B1B", "\u30CF\u30AF\u30AE\u30F3\u30D6\u30A8", 4, "COMMON_NOUN", 9],
     ["\u5B88\u8B77\u5927\u76FE", "\u30B7\u30E5\u30B4\u30AA\u30AA\u30C0\u30C6", 4, "COMMON_NOUN", 9],
-    ["\u711A\u304D\u706B\u306E\u8B21", "\u30BF\u30AD\u30D3\u30CE\u30A6\u30BF", 5, "COMMON_NOUN", 9]
+    ["\u711A\u304D\u706B\u306E\u8B21", "\u30BF\u30AD\u30D3\u30CE\u30A6\u30BF", 5, "COMMON_NOUN", 9],
+    // --- 個別追加（星人系） ---
+    ["\u661F\u4EBA", "\u30BB\u30A4\u30B8\u30F3", 0, "COMMON_NOUN", 9],
+    ["\u7570\u661F\u4EBA", "\u30A4\u30BB\u30A4\u30B8\u30F3", 2, "COMMON_NOUN", 9],
+    ["\u5916\u661F\u4EBA", "\u30AC\u30A4\u30BB\u30A4\u30B8\u30F3", 3, "COMMON_NOUN", 9]
   ];
   var seenSurfaces = /* @__PURE__ */ new Set();
   var AIVIS_USER_DICT_ENTRIES = RAW_AIVIS_USER_DICT.filter(
@@ -1677,7 +1681,10 @@
     ["\u53E4\u58B3", "\u3053\u3075\u3093"],
     ["\u6170\u970A", "\u3044\u308C\u3044"],
     ["\u93AE\u9B42", "\u3061\u3093\u3053\u3093"],
-    ["\u7826", "\u3068\u308A\u3067"]
+    ["\u7826", "\u3068\u308A\u3067"],
+    ["\u7570\u661F\u4EBA", "\u3044\u305B\u3044\u3058\u3093"],
+    ["\u5916\u661F\u4EBA", "\u304C\u3044\u305B\u3044\u3058\u3093"],
+    ["\u661F\u4EBA", "\u305B\u3044\u3058\u3093"]
   ];
   var NEURAL_TRICKY_READING_DICT = [
     // 時代名・複合造語
@@ -2109,6 +2116,12 @@
     {
       re: /([ァ-ヶー]{2,}|[一-龥]{2,})朝(?![鮮陽日夕飯])/g,
       replace: (m) => `${m[1]}\u3061\u3087\u3046`
+    },
+    // 「〜の民」（例: の民、／の民。／の民は／の民たち／の民達）を「のたみ」と読み、
+    // 「〜の民族」「〜の民衆」「〜の民間」など後続漢字との複合語への誤変換を防ぐ
+    {
+      re: /の民(?=達|(?![一-龥々ヶ]))/g,
+      replace: () => "\u306E\u305F\u307F"
     }
   ];
   function toAsciiDigits(s) {

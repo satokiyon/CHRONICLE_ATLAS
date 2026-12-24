@@ -867,6 +867,11 @@ const RAW_AIVIS_USER_DICT: ReadonlyArray<RawEntry> = [
   ['白銀笛', 'ハクギンブエ', 4, 'COMMON_NOUN', 9],
   ['守護大盾', 'シュゴオオダテ', 4, 'COMMON_NOUN', 9],
   ['焚き火の謡', 'タキビノウタ', 5, 'COMMON_NOUN', 9],
+
+  // --- 個別追加（星人系） ---
+  ['星人', 'セイジン', 0, 'COMMON_NOUN', 9],
+  ['異星人', 'イセイジン', 2, 'COMMON_NOUN', 9],
+  ['外星人', 'ガイセイジン', 3, 'COMMON_NOUN', 9],
 ];
 
 // 重複を排除した正規リストを構築

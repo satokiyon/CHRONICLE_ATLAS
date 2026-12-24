@@ -5486,5 +5486,26 @@
     "accent_type": 5,
     "word_type": "COMMON_NOUN",
     "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-000000000311": {
+    "surface": "星人",
+    "pronunciation": "セイジン",
+    "accent_type": 0,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-000000000312": {
+    "surface": "異星人",
+    "pronunciation": "イセイジン",
+    "accent_type": 2,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
+  },
+  "c4a71a50-0001-4000-8000-000000000313": {
+    "surface": "外星人",
+    "pronunciation": "ガイセイジン",
+    "accent_type": 3,
+    "word_type": "COMMON_NOUN",
+    "priority": 9
   }
 }
